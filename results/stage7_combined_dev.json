@@ -1,0 +1,9 @@
+{
+  "whitelist": false,
+  "psm13": true,
+  "nodict": false,
+  "scale": 0,
+  "border": false,
+  "ensemble": true,
+  "name": "combined"
+}
