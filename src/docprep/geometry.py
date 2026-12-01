@@ -339,3 +339,29 @@ def sharpness(canvas: NDArray[np.uint8]) -> float:
     """
     gray = cv2.cvtColor(canvas, cv2.COLOR_BGR2GRAY) if canvas.ndim == 3 else canvas
     return float(cv2.Laplacian(gray, cv2.CV_64F, ksize=3).var())
+
+
+# --------------------------------------------------------------------------- frozen pipeline
+
+@dataclass(frozen=True)
+class Located:
+    quad: Quad          # document order (TL, TR, BR, BL of the document)
+    source: str         # "kp" or "edge"
+    score: float        # masked template correlation
+
+
+def locate_document(image: NDArray[np.uint8], template: Template) -> Located | None:
+    """Frozen Stage 3 geometry (`s3_best`): keypoints and refined edges, keep the candidate
+    whose rectification agrees better with the masked template. No ECC."""
+    from .localize import localize
+    cands: list[Located] = []
+    kp = locate_by_keypoints(image, template)
+    if kp is not None:
+        cands.append(Located(kp[0], "kp", verify(image, kp[0], template)))
+    loc = localize(image)
+    if loc is not None:
+        o = orient_by_template(image, refine_corners(image, loc.quad), template)
+        cands.append(Located(o.quad, "edge", verify(image, o.quad, template)))
+    if not cands:
+        return None
+    return max(cands, key=lambda c: (c.score, c.source == "edge"))   # ties -> edge, as in Stage 3
