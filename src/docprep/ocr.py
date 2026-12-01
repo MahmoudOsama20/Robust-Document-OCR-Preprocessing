@@ -27,9 +27,13 @@ def ocr(image: NDArray[np.uint8], psm: int = 11, lang: str = DEFAULT_LANG) -> st
     return pytesseract.image_to_string(image, lang=lang, config=f"--oem 1 --psm {psm}")
 
 
-def ocr_line(image: NDArray[np.uint8], psm: int = 7, lang: str = "eng") -> tuple[str, float]:
-    """Text and mean word confidence (0-100, -1 if no words) for a single-line field crop."""
-    d = pytesseract.image_to_data(image, lang=lang, config=f"--oem 1 --psm {psm}",
+def ocr_line(image: NDArray[np.uint8], psm: int = 7, lang: str = "eng",
+             extra: str = "") -> tuple[str, float]:
+    """Text and mean word confidence (0-100, -1 if no words) for a single-line field crop.
+
+    `extra` is appended to the Tesseract config, e.g. "-c thresholding_method=2".
+    """
+    d = pytesseract.image_to_data(image, lang=lang, config=f"--oem 1 --psm {psm} {extra}".strip(),
                                   output_type=pytesseract.Output.DICT)
     words = [(w, float(c)) for w, c in zip(d["text"], d["conf"])
              if str(w).strip() and float(c) >= 0]

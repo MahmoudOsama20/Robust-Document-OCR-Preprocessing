@@ -1,0 +1,7323 @@
+{
+  "phase": "eval",
+  "n_frames": 700,
+  "tesseract": "5.4.0.20240606",
+  "opencv": "5.0.0",
+  "lang": "eng",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seconds": 1657.7,
+  "tuned": {
+    "otsu": {
+      "params": {},
+      "tune_cer": 0.3533,
+      "at_grid_edge": [],
+      "grid": [
+        {
+          "params": {},
+          "mean_cer": 0.3533
+        }
+      ]
+    },
+    "adapt_mean": {
+      "params": {
+        "w": 25,
+        "c": 10
+      },
+      "tune_cer": 0.3361,
+      "at_grid_edge": [
+        "c"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "c": 10
+          },
+          "mean_cer": 0.353
+        },
+        {
+          "params": {
+            "w": 15,
+            "c": 15
+          },
+          "mean_cer": 0.3891
+        },
+        {
+          "params": {
+            "w": 15,
+            "c": 20
+          },
+          "mean_cer": 0.4376
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 10
+          },
+          "mean_cer": 0.3361
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 15
+          },
+          "mean_cer": 0.3519
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 20
+          },
+          "mean_cer": 0.3927
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 10
+          },
+          "mean_cer": 0.3713
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 15
+          },
+          "mean_cer": 0.3666
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 20
+          },
+          "mean_cer": 0.3735
+        }
+      ]
+    },
+    "adapt_gauss": {
+      "params": {
+        "w": 41,
+        "c": 5
+      },
+      "tune_cer": 0.3154,
+      "at_grid_edge": [
+        "w"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "c": 2
+          },
+          "mean_cer": 0.5071
+        },
+        {
+          "params": {
+            "w": 15,
+            "c": 5
+          },
+          "mean_cer": 0.3914
+        },
+        {
+          "params": {
+            "w": 15,
+            "c": 10
+          },
+          "mean_cer": 0.4319
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 2
+          },
+          "mean_cer": 0.3874
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 5
+          },
+          "mean_cer": 0.3332
+        },
+        {
+          "params": {
+            "w": 25,
+            "c": 10
+          },
+          "mean_cer": 0.3578
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 2
+          },
+          "mean_cer": 0.3394
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 5
+          },
+          "mean_cer": 0.3154
+        },
+        {
+          "params": {
+            "w": 41,
+            "c": 10
+          },
+          "mean_cer": 0.3256
+        }
+      ]
+    },
+    "niblack": {
+      "params": {
+        "w": 25,
+        "k": -0.4
+      },
+      "tune_cer": 0.3405,
+      "at_grid_edge": [
+        "k"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "k": -0.4
+          },
+          "mean_cer": 0.4199
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": -0.6
+          },
+          "mean_cer": 0.4378
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": -0.8
+          },
+          "mean_cer": 0.4817
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": -0.4
+          },
+          "mean_cer": 0.3405
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": -0.6
+          },
+          "mean_cer": 0.3569
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": -0.8
+          },
+          "mean_cer": 0.3992
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": -0.4
+          },
+          "mean_cer": 0.3617
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": -0.6
+          },
+          "mean_cer": 0.3586
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": -0.8
+          },
+          "mean_cer": 0.3682
+        }
+      ]
+    },
+    "sauvola": {
+      "params": {
+        "w": 25,
+        "k": 0.05
+      },
+      "tune_cer": 0.3331,
+      "at_grid_edge": [
+        "k"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "k": 0.05
+          },
+          "mean_cer": 0.3443
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": 0.1
+          },
+          "mean_cer": 0.423
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": 0.2
+          },
+          "mean_cer": 0.5501
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.05
+          },
+          "mean_cer": 0.3331
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.1
+          },
+          "mean_cer": 0.3833
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.2
+          },
+          "mean_cer": 0.4973
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.05
+          },
+          "mean_cer": 0.3823
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.1
+          },
+          "mean_cer": 0.3789
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.2
+          },
+          "mean_cer": 0.4667
+        }
+      ]
+    },
+    "wolf": {
+      "params": {
+        "w": 15,
+        "k": 0.1
+      },
+      "tune_cer": 0.3242,
+      "at_grid_edge": [
+        "w",
+        "k"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "k": 0.1
+          },
+          "mean_cer": 0.3242
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": 0.2
+          },
+          "mean_cer": 0.3473
+        },
+        {
+          "params": {
+            "w": 15,
+            "k": 0.35
+          },
+          "mean_cer": 0.4263
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.1
+          },
+          "mean_cer": 0.3333
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.2
+          },
+          "mean_cer": 0.3458
+        },
+        {
+          "params": {
+            "w": 25,
+            "k": 0.35
+          },
+          "mean_cer": 0.389
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.1
+          },
+          "mean_cer": 0.3916
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.2
+          },
+          "mean_cer": 0.3661
+        },
+        {
+          "params": {
+            "w": 41,
+            "k": 0.35
+          },
+          "mean_cer": 0.3837
+        }
+      ]
+    },
+    "bradley": {
+      "params": {
+        "w": 25,
+        "t": 0.02
+      },
+      "tune_cer": 0.3377,
+      "at_grid_edge": [
+        "t"
+      ],
+      "grid": [
+        {
+          "params": {
+            "w": 15,
+            "t": 0.02
+          },
+          "mean_cer": 0.3409
+        },
+        {
+          "params": {
+            "w": 15,
+            "t": 0.05
+          },
+          "mean_cer": 0.3603
+        },
+        {
+          "params": {
+            "w": 15,
+            "t": 0.1
+          },
+          "mean_cer": 0.4533
+        },
+        {
+          "params": {
+            "w": 25,
+            "t": 0.02
+          },
+          "mean_cer": 0.3377
+        },
+        {
+          "params": {
+            "w": 25,
+            "t": 0.05
+          },
+          "mean_cer": 0.3417
+        },
+        {
+          "params": {
+            "w": 25,
+            "t": 0.1
+          },
+          "mean_cer": 0.4114
+        },
+        {
+          "params": {
+            "w": 41,
+            "t": 0.02
+          },
+          "mean_cer": 0.4015
+        },
+        {
+          "params": {
+            "w": 41,
+            "t": 0.05
+          },
+          "mean_cer": 0.3712
+        },
+        {
+          "params": {
+            "w": 41,
+            "t": 0.1
+          },
+          "mean_cer": 0.3854
+        }
+      ]
+    }
+  },
+  "ranking": [
+    "adapt_gauss",
+    "tess_lep_otsu",
+    "wolf",
+    "tess_otsu",
+    "bradley",
+    "sauvola",
+    "adapt_mean",
+    "niblack",
+    "otsu",
+    "tess_sauvola"
+  ],
+  "paired_vs_color_div31": {
+    "tess_otsu": {
+      "a": "tess_otsu",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0055,
+      "ci95": [
+        0.0013,
+        0.0095
+      ]
+    },
+    "tess_lep_otsu": {
+      "a": "tess_lep_otsu",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0003,
+      "ci95": [
+        -0.0041,
+        0.0048
+      ]
+    },
+    "tess_sauvola": {
+      "a": "tess_sauvola",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.1206,
+      "ci95": [
+        0.1059,
+        0.1356
+      ]
+    },
+    "otsu": {
+      "a": "otsu",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0405,
+      "ci95": [
+        0.0335,
+        0.0479
+      ]
+    },
+    "adapt_mean": {
+      "a": "adapt_mean",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0135,
+      "ci95": [
+        0.0071,
+        0.0201
+      ]
+    },
+    "adapt_gauss": {
+      "a": "adapt_gauss",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": -0.0094,
+      "ci95": [
+        -0.016,
+        -0.0025
+      ]
+    },
+    "niblack": {
+      "a": "niblack",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0207,
+      "ci95": [
+        0.0139,
+        0.0283
+      ]
+    },
+    "sauvola": {
+      "a": "sauvola",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0106,
+      "ci95": [
+        0.004,
+        0.0173
+      ]
+    },
+    "wolf": {
+      "a": "wolf",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0024,
+      "ci95": [
+        -0.0044,
+        0.0096
+      ]
+    },
+    "bradley": {
+      "a": "bradley",
+      "b": "color_div31",
+      "n_fields": 7004,
+      "mean_diff": 0.0101,
+      "ci95": [
+        0.0032,
+        0.0169
+      ]
+    }
+  },
+  "paired_best_vs_runner_up": {
+    "a": "adapt_gauss",
+    "b": "tess_lep_otsu",
+    "n_fields": 7004,
+    "mean_diff": -0.0097,
+    "ci95": [
+      -0.0166,
+      -0.003
+    ]
+  },
+  "settings": {
+    "adapt_gauss": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3593,
+        "cer_ci95": [
+          0.3324,
+          0.3867
+        ],
+        "exact_rate": 0.3732,
+        "exact_ci95": [
+          0.3472,
+          0.3998
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3394,
+          "cer_ci95": [
+            0.2881,
+            0.3929
+          ],
+          "exact_rate": 0.3564,
+          "exact_ci95": [
+            0.3051,
+            0.4078
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3344,
+          "cer_ci95": [
+            0.2796,
+            0.3918
+          ],
+          "exact_rate": 0.4132,
+          "exact_ci95": [
+            0.3561,
+            0.4705
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3194,
+          "cer_ci95": [
+            0.2741,
+            0.3711
+          ],
+          "exact_rate": 0.4105,
+          "exact_ci95": [
+            0.3557,
+            0.4653
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5431,
+          "cer_ci95": [
+            0.4779,
+            0.613
+          ],
+          "exact_rate": 0.2329,
+          "exact_ci95": [
+            0.1821,
+            0.2843
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2783,
+          "cer_ci95": [
+            0.2235,
+            0.3376
+          ],
+          "exact_rate": 0.4392,
+          "exact_ci95": [
+            0.3734,
+            0.5
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.3979,
+          "cer_ci95": [
+            0.3576,
+            0.4421
+          ],
+          "exact_rate": 0.3536,
+          "exact_ci95": [
+            0.3138,
+            0.3955
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3211,
+          "cer_ci95": [
+            0.2891,
+            0.3536
+          ],
+          "exact_rate": 0.3926,
+          "exact_ci95": [
+            0.3586,
+            0.4272
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.3857,
+          "cer_ci95": [
+            0.2564,
+            0.499
+          ],
+          "exact_rate": 0.3119,
+          "exact_ci95": [
+            0.2,
+            0.4312
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4648,
+          "cer_ci95": [
+            0.3067,
+            0.6262
+          ],
+          "exact_rate": 0.2889,
+          "exact_ci95": [
+            0.1278,
+            0.4778
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3871,
+          "cer_ci95": [
+            0.2629,
+            0.5296
+          ],
+          "exact_rate": 0.3657,
+          "exact_ci95": [
+            0.2143,
+            0.5214
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2658,
+          "cer_ci95": [
+            0.1743,
+            0.3658
+          ],
+          "exact_rate": 0.3978,
+          "exact_ci95": [
+            0.2642,
+            0.537
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.5076,
+          "cer_ci95": [
+            0.3906,
+            0.6142
+          ],
+          "exact_rate": 0.13,
+          "exact_ci95": [
+            0.06,
+            0.22
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3113,
+          "cer_ci95": [
+            0.1678,
+            0.4905
+          ],
+          "exact_rate": 0.4278,
+          "exact_ci95": [
+            0.2973,
+            0.545
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.3814,
+          "cer_ci95": [
+            0.2071,
+            0.5797
+          ],
+          "exact_rate": 0.3212,
+          "exact_ci95": [
+            0.185,
+            0.47
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.245,
+          "cer_ci95": [
+            0.1368,
+            0.3743
+          ],
+          "exact_rate": 0.5287,
+          "exact_ci95": [
+            0.4012,
+            0.6611
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2404,
+          "cer_ci95": [
+            0.1692,
+            0.3256
+          ],
+          "exact_rate": 0.5099,
+          "exact_ci95": [
+            0.4192,
+            0.6015
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6464,
+          "cer_ci95": [
+            0.6097,
+            0.699
+          ],
+          "exact_rate": 0.1226,
+          "exact_ci95": [
+            0.0901,
+            0.1556
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.607,
+          "cer_ci95": [
+            0.4894,
+            0.7327
+          ],
+          "exact_rate": 0.1182,
+          "exact_ci95": [
+            0.0636,
+            0.1727
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3589,
+          "cer_ci95": [
+            0.2375,
+            0.4904
+          ],
+          "exact_rate": 0.325,
+          "exact_ci95": [
+            0.2437,
+            0.4064
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.272,
+          "cer_ci95": [
+            0.146,
+            0.4393
+          ],
+          "exact_rate": 0.4573,
+          "exact_ci95": [
+            0.301,
+            0.61
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3022,
+          "cer_ci95": [
+            0.2146,
+            0.4051
+          ],
+          "exact_rate": 0.3559,
+          "exact_ci95": [
+            0.2486,
+            0.4633
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2765,
+          "cer_ci95": [
+            0.1799,
+            0.378
+          ],
+          "exact_rate": 0.4116,
+          "exact_ci95": [
+            0.3442,
+            0.4818
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3113,
+          "cer_ci95": [
+            0.1786,
+            0.4658
+          ],
+          "exact_rate": 0.432,
+          "exact_ci95": [
+            0.2939,
+            0.5604
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2668,
+          "cer_ci95": [
+            0.1532,
+            0.4403
+          ],
+          "exact_rate": 0.545,
+          "exact_ci95": [
+            0.405,
+            0.66
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3017,
+          "cer_ci95": [
+            0.1333,
+            0.4704
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.325,
+            0.8
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2548,
+          "cer_ci95": [
+            0.1562,
+            0.3799
+          ],
+          "exact_rate": 0.5576,
+          "exact_ci95": [
+            0.4154,
+            0.6824
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3224,
+          "cer_ci95": [
+            0.1817,
+            0.4852
+          ],
+          "exact_rate": 0.4571,
+          "exact_ci95": [
+            0.3163,
+            0.5831
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5537,
+          "cer_ci95": [
+            0.3997,
+            0.6974
+          ],
+          "exact_rate": 0.2278,
+          "exact_ci95": [
+            0.1056,
+            0.3667
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.4953,
+          "cer_ci95": [
+            0.3717,
+            0.6072
+          ],
+          "exact_rate": 0.2043,
+          "exact_ci95": [
+            0.1167,
+            0.3021
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4184,
+          "cer_ci95": [
+            0.2734,
+            0.5812
+          ],
+          "exact_rate": 0.2611,
+          "exact_ci95": [
+            0.1778,
+            0.3389
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3952,
+          "cer_ci95": [
+            0.2579,
+            0.5361
+          ],
+          "exact_rate": 0.19,
+          "exact_ci95": [
+            0.11,
+            0.28
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7689,
+          "cer_ci95": [
+            0.6377,
+            0.8921
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2427,
+          "cer_ci95": [
+            0.0579,
+            0.4568
+          ],
+          "exact_rate": 0.4875,
+          "exact_ci95": [
+            0.3,
+            0.675
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4086,
+          "cer_ci95": [
+            0.2933,
+            0.5381
+          ],
+          "exact_rate": 0.2574,
+          "exact_ci95": [
+            0.1538,
+            0.3588
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2736,
+          "cer_ci95": [
+            0.1495,
+            0.4176
+          ],
+          "exact_rate": 0.58,
+          "exact_ci95": [
+            0.425,
+            0.72
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3544,
+          "cer_ci95": [
+            0.1808,
+            0.5349
+          ],
+          "exact_rate": 0.4177,
+          "exact_ci95": [
+            0.2484,
+            0.5912
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.235,
+          "cer_ci95": [
+            0.0486,
+            0.4547
+          ],
+          "exact_rate": 0.6917,
+          "exact_ci95": [
+            0.475,
+            0.8917
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3497,
+          "cer_ci95": [
+            0.2341,
+            0.4964
+          ],
+          "exact_rate": 0.4015,
+          "exact_ci95": [
+            0.2581,
+            0.5075
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3219,
+          "cer_ci95": [
+            0.2032,
+            0.442
+          ],
+          "exact_rate": 0.3533,
+          "exact_ci95": [
+            0.2567,
+            0.4567
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2415,
+          "cer_ci95": [
+            0.1486,
+            0.3444
+          ],
+          "exact_rate": 0.474,
+          "exact_ci95": [
+            0.3799,
+            0.5682
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.2803,
+          "cer_ci95": [
+            0.1914,
+            0.3829
+          ],
+          "exact_rate": 0.386,
+          "exact_ci95": [
+            0.3095,
+            0.47
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.2748,
+          "cer_ci95": [
+            0.1121,
+            0.454
+          ],
+          "exact_rate": 0.5111,
+          "exact_ci95": [
+            0.35,
+            0.6667
+          ]
+        }
+      }
+    },
+    "adapt_mean": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3821,
+        "cer_ci95": [
+          0.3546,
+          0.4097
+        ],
+        "exact_rate": 0.3512,
+        "exact_ci95": [
+          0.3248,
+          0.3773
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3648,
+          "cer_ci95": [
+            0.3111,
+            0.4202
+          ],
+          "exact_rate": 0.3382,
+          "exact_ci95": [
+            0.2861,
+            0.3917
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3457,
+          "cer_ci95": [
+            0.2885,
+            0.405
+          ],
+          "exact_rate": 0.3907,
+          "exact_ci95": [
+            0.3319,
+            0.4495
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3531,
+          "cer_ci95": [
+            0.3047,
+            0.4051
+          ],
+          "exact_rate": 0.3762,
+          "exact_ci95": [
+            0.3231,
+            0.4328
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.562,
+          "cer_ci95": [
+            0.497,
+            0.6312
+          ],
+          "exact_rate": 0.2127,
+          "exact_ci95": [
+            0.1609,
+            0.2633
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.3028,
+          "cer_ci95": [
+            0.246,
+            0.3642
+          ],
+          "exact_rate": 0.4246,
+          "exact_ci95": [
+            0.3585,
+            0.486
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4215,
+          "cer_ci95": [
+            0.3803,
+            0.466
+          ],
+          "exact_rate": 0.3284,
+          "exact_ci95": [
+            0.2883,
+            0.3679
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3431,
+          "cer_ci95": [
+            0.3097,
+            0.3769
+          ],
+          "exact_rate": 0.3738,
+          "exact_ci95": [
+            0.3387,
+            0.4093
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4293,
+          "cer_ci95": [
+            0.2941,
+            0.5429
+          ],
+          "exact_rate": 0.2798,
+          "exact_ci95": [
+            0.1743,
+            0.3982
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5246,
+          "cer_ci95": [
+            0.3596,
+            0.6765
+          ],
+          "exact_rate": 0.2611,
+          "exact_ci95": [
+            0.1,
+            0.4556
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3874,
+          "cer_ci95": [
+            0.2348,
+            0.5516
+          ],
+          "exact_rate": 0.3582,
+          "exact_ci95": [
+            0.2049,
+            0.5072
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2766,
+          "cer_ci95": [
+            0.1811,
+            0.3893
+          ],
+          "exact_rate": 0.4088,
+          "exact_ci95": [
+            0.2714,
+            0.5373
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4733,
+          "cer_ci95": [
+            0.3225,
+            0.6076
+          ],
+          "exact_rate": 0.24,
+          "exact_ci95": [
+            0.13,
+            0.3702
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3372,
+          "cer_ci95": [
+            0.1961,
+            0.5136
+          ],
+          "exact_rate": 0.4332,
+          "exact_ci95": [
+            0.299,
+            0.5569
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.4088,
+          "cer_ci95": [
+            0.2407,
+            0.5954
+          ],
+          "exact_rate": 0.2902,
+          "exact_ci95": [
+            0.1499,
+            0.455
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2807,
+          "cer_ci95": [
+            0.171,
+            0.4133
+          ],
+          "exact_rate": 0.546,
+          "exact_ci95": [
+            0.4197,
+            0.6833
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2579,
+          "cer_ci95": [
+            0.1786,
+            0.3475
+          ],
+          "exact_rate": 0.4822,
+          "exact_ci95": [
+            0.3794,
+            0.5822
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.658,
+          "cer_ci95": [
+            0.6219,
+            0.7093
+          ],
+          "exact_rate": 0.0891,
+          "exact_ci95": [
+            0.0618,
+            0.1141
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6397,
+          "cer_ci95": [
+            0.5316,
+            0.7624
+          ],
+          "exact_rate": 0.1136,
+          "exact_ci95": [
+            0.0545,
+            0.1727
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3605,
+          "cer_ci95": [
+            0.2456,
+            0.479
+          ],
+          "exact_rate": 0.2812,
+          "exact_ci95": [
+            0.2,
+            0.35
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2906,
+          "cer_ci95": [
+            0.1559,
+            0.4552
+          ],
+          "exact_rate": 0.4422,
+          "exact_ci95": [
+            0.2792,
+            0.605
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3512,
+          "cer_ci95": [
+            0.2629,
+            0.4466
+          ],
+          "exact_rate": 0.2938,
+          "exact_ci95": [
+            0.1988,
+            0.4068
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2631,
+          "cer_ci95": [
+            0.1691,
+            0.3719
+          ],
+          "exact_rate": 0.4368,
+          "exact_ci95": [
+            0.3633,
+            0.5125
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.342,
+          "cer_ci95": [
+            0.1925,
+            0.5103
+          ],
+          "exact_rate": 0.3741,
+          "exact_ci95": [
+            0.2241,
+            0.5267
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3049,
+          "cer_ci95": [
+            0.1916,
+            0.4733
+          ],
+          "exact_rate": 0.465,
+          "exact_ci95": [
+            0.33,
+            0.575
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3221,
+          "cer_ci95": [
+            0.145,
+            0.495
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.325,
+            0.8
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2691,
+          "cer_ci95": [
+            0.1553,
+            0.4016
+          ],
+          "exact_rate": 0.5265,
+          "exact_ci95": [
+            0.3874,
+            0.6568
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3545,
+          "cer_ci95": [
+            0.2167,
+            0.5117
+          ],
+          "exact_rate": 0.3937,
+          "exact_ci95": [
+            0.273,
+            0.5031
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5888,
+          "cer_ci95": [
+            0.4313,
+            0.736
+          ],
+          "exact_rate": 0.1889,
+          "exact_ci95": [
+            0.0776,
+            0.3278
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.522,
+          "cer_ci95": [
+            0.4049,
+            0.6286
+          ],
+          "exact_rate": 0.1957,
+          "exact_ci95": [
+            0.1208,
+            0.2792
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.471,
+          "cer_ci95": [
+            0.3434,
+            0.6125
+          ],
+          "exact_rate": 0.1722,
+          "exact_ci95": [
+            0.1167,
+            0.2333
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4045,
+          "cer_ci95": [
+            0.2583,
+            0.5595
+          ],
+          "exact_rate": 0.17,
+          "exact_ci95": [
+            0.095,
+            0.26
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7689,
+          "cer_ci95": [
+            0.6328,
+            0.895
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2165,
+          "cer_ci95": [
+            0.0347,
+            0.4172
+          ],
+          "exact_rate": 0.625,
+          "exact_ci95": [
+            0.4375,
+            0.8
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4223,
+          "cer_ci95": [
+            0.2853,
+            0.5744
+          ],
+          "exact_rate": 0.2485,
+          "exact_ci95": [
+            0.142,
+            0.3559
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2992,
+          "cer_ci95": [
+            0.1622,
+            0.4562
+          ],
+          "exact_rate": 0.54,
+          "exact_ci95": [
+            0.395,
+            0.6751
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3839,
+          "cer_ci95": [
+            0.2062,
+            0.5595
+          ],
+          "exact_rate": 0.3797,
+          "exact_ci95": [
+            0.2187,
+            0.55
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2523,
+          "cer_ci95": [
+            0.0816,
+            0.447
+          ],
+          "exact_rate": 0.5917,
+          "exact_ci95": [
+            0.3833,
+            0.8083
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3595,
+          "cer_ci95": [
+            0.2287,
+            0.5204
+          ],
+          "exact_rate": 0.4242,
+          "exact_ci95": [
+            0.2761,
+            0.5606
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3751,
+          "cer_ci95": [
+            0.2613,
+            0.4845
+          ],
+          "exact_rate": 0.32,
+          "exact_ci95": [
+            0.22,
+            0.4267
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2459,
+          "cer_ci95": [
+            0.1439,
+            0.3565
+          ],
+          "exact_rate": 0.474,
+          "exact_ci95": [
+            0.3563,
+            0.5819
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3128,
+          "cer_ci95": [
+            0.2256,
+            0.4072
+          ],
+          "exact_rate": 0.4,
+          "exact_ci95": [
+            0.2917,
+            0.5273
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.2939,
+          "cer_ci95": [
+            0.1206,
+            0.4773
+          ],
+          "exact_rate": 0.4833,
+          "exact_ci95": [
+            0.3276,
+            0.6444
+          ]
+        }
+      }
+    },
+    "bradley": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3787,
+        "cer_ci95": [
+          0.3515,
+          0.4056
+        ],
+        "exact_rate": 0.3382,
+        "exact_ci95": [
+          0.3126,
+          0.3639
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3601,
+          "cer_ci95": [
+            0.3088,
+            0.4124
+          ],
+          "exact_rate": 0.3256,
+          "exact_ci95": [
+            0.2745,
+            0.3756
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3527,
+          "cer_ci95": [
+            0.2969,
+            0.4114
+          ],
+          "exact_rate": 0.376,
+          "exact_ci95": [
+            0.3195,
+            0.4338
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3413,
+          "cer_ci95": [
+            0.2947,
+            0.3914
+          ],
+          "exact_rate": 0.3713,
+          "exact_ci95": [
+            0.3197,
+            0.4246
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5578,
+          "cer_ci95": [
+            0.4963,
+            0.6219
+          ],
+          "exact_rate": 0.2034,
+          "exact_ci95": [
+            0.1571,
+            0.2477
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2994,
+          "cer_ci95": [
+            0.2458,
+            0.3575
+          ],
+          "exact_rate": 0.4015,
+          "exact_ci95": [
+            0.339,
+            0.4624
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4135,
+          "cer_ci95": [
+            0.3736,
+            0.4566
+          ],
+          "exact_rate": 0.3272,
+          "exact_ci95": [
+            0.289,
+            0.3655
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3444,
+          "cer_ci95": [
+            0.3129,
+            0.3764
+          ],
+          "exact_rate": 0.3491,
+          "exact_ci95": [
+            0.3162,
+            0.3838
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4442,
+          "cer_ci95": [
+            0.3149,
+            0.5586
+          ],
+          "exact_rate": 0.2477,
+          "exact_ci95": [
+            0.1448,
+            0.3545
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4881,
+          "cer_ci95": [
+            0.3283,
+            0.6444
+          ],
+          "exact_rate": 0.2667,
+          "exact_ci95": [
+            0.1222,
+            0.4278
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.4253,
+          "cer_ci95": [
+            0.2974,
+            0.5626
+          ],
+          "exact_rate": 0.3284,
+          "exact_ci95": [
+            0.1791,
+            0.4851
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2793,
+          "cer_ci95": [
+            0.1849,
+            0.3814
+          ],
+          "exact_rate": 0.3759,
+          "exact_ci95": [
+            0.2571,
+            0.4964
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.5043,
+          "cer_ci95": [
+            0.3985,
+            0.6073
+          ],
+          "exact_rate": 0.13,
+          "exact_ci95": [
+            0.06,
+            0.22
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.344,
+          "cer_ci95": [
+            0.2132,
+            0.5056
+          ],
+          "exact_rate": 0.3797,
+          "exact_ci95": [
+            0.2629,
+            0.4974
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.4029,
+          "cer_ci95": [
+            0.2356,
+            0.595
+          ],
+          "exact_rate": 0.2694,
+          "exact_ci95": [
+            0.1399,
+            0.4086
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2451,
+          "cer_ci95": [
+            0.1391,
+            0.3716
+          ],
+          "exact_rate": 0.5115,
+          "exact_ci95": [
+            0.4023,
+            0.6222
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2454,
+          "cer_ci95": [
+            0.1782,
+            0.3212
+          ],
+          "exact_rate": 0.4862,
+          "exact_ci95": [
+            0.4085,
+            0.5668
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6475,
+          "cer_ci95": [
+            0.6101,
+            0.7004
+          ],
+          "exact_rate": 0.0947,
+          "exact_ci95": [
+            0.0735,
+            0.115
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6429,
+          "cer_ci95": [
+            0.5333,
+            0.765
+          ],
+          "exact_rate": 0.1045,
+          "exact_ci95": [
+            0.05,
+            0.1592
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3804,
+          "cer_ci95": [
+            0.2734,
+            0.4882
+          ],
+          "exact_rate": 0.3063,
+          "exact_ci95": [
+            0.25,
+            0.3688
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2921,
+          "cer_ci95": [
+            0.1621,
+            0.4569
+          ],
+          "exact_rate": 0.4322,
+          "exact_ci95": [
+            0.27,
+            0.595
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3351,
+          "cer_ci95": [
+            0.2509,
+            0.4322
+          ],
+          "exact_rate": 0.3672,
+          "exact_ci95": [
+            0.2611,
+            0.4859
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2582,
+          "cer_ci95": [
+            0.1733,
+            0.3603
+          ],
+          "exact_rate": 0.4296,
+          "exact_ci95": [
+            0.3732,
+            0.4875
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3136,
+          "cer_ci95": [
+            0.1763,
+            0.4663
+          ],
+          "exact_rate": 0.4184,
+          "exact_ci95": [
+            0.2751,
+            0.5647
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3282,
+          "cer_ci95": [
+            0.2063,
+            0.491
+          ],
+          "exact_rate": 0.455,
+          "exact_ci95": [
+            0.335,
+            0.555
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.2642,
+          "cer_ci95": [
+            0.112,
+            0.4292
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.325,
+            0.775
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2508,
+          "cer_ci95": [
+            0.1451,
+            0.3768
+          ],
+          "exact_rate": 0.514,
+          "exact_ci95": [
+            0.3554,
+            0.6595
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3477,
+          "cer_ci95": [
+            0.2095,
+            0.5011
+          ],
+          "exact_rate": 0.4,
+          "exact_ci95": [
+            0.2707,
+            0.5205
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5596,
+          "cer_ci95": [
+            0.4216,
+            0.6971
+          ],
+          "exact_rate": 0.1889,
+          "exact_ci95": [
+            0.0889,
+            0.3
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.5419,
+          "cer_ci95": [
+            0.4201,
+            0.6494
+          ],
+          "exact_rate": 0.1489,
+          "exact_ci95": [
+            0.0723,
+            0.234
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4873,
+          "cer_ci95": [
+            0.3605,
+            0.6221
+          ],
+          "exact_rate": 0.2111,
+          "exact_ci95": [
+            0.1444,
+            0.2778
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4191,
+          "cer_ci95": [
+            0.2884,
+            0.5558
+          ],
+          "exact_rate": 0.125,
+          "exact_ci95": [
+            0.05,
+            0.21
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7575,
+          "cer_ci95": [
+            0.6151,
+            0.8938
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2453,
+          "cer_ci95": [
+            0.0626,
+            0.4419
+          ],
+          "exact_rate": 0.4625,
+          "exact_ci95": [
+            0.325,
+            0.5875
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.427,
+          "cer_ci95": [
+            0.3019,
+            0.5585
+          ],
+          "exact_rate": 0.2367,
+          "exact_ci95": [
+            0.1353,
+            0.3423
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2979,
+          "cer_ci95": [
+            0.1703,
+            0.4526
+          ],
+          "exact_rate": 0.515,
+          "exact_ci95": [
+            0.37,
+            0.655
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3622,
+          "cer_ci95": [
+            0.1926,
+            0.5403
+          ],
+          "exact_rate": 0.3671,
+          "exact_ci95": [
+            0.2215,
+            0.522
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2401,
+          "cer_ci95": [
+            0.0561,
+            0.455
+          ],
+          "exact_rate": 0.6333,
+          "exact_ci95": [
+            0.4248,
+            0.8333
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3348,
+          "cer_ci95": [
+            0.2243,
+            0.4616
+          ],
+          "exact_rate": 0.3864,
+          "exact_ci95": [
+            0.2615,
+            0.5149
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3483,
+          "cer_ci95": [
+            0.2335,
+            0.4678
+          ],
+          "exact_rate": 0.3167,
+          "exact_ci95": [
+            0.2167,
+            0.4233
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2503,
+          "cer_ci95": [
+            0.1508,
+            0.3628
+          ],
+          "exact_rate": 0.4451,
+          "exact_ci95": [
+            0.3678,
+            0.5119
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3348,
+          "cer_ci95": [
+            0.2512,
+            0.4187
+          ],
+          "exact_rate": 0.3209,
+          "exact_ci95": [
+            0.2441,
+            0.4121
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.2935,
+          "cer_ci95": [
+            0.1272,
+            0.4663
+          ],
+          "exact_rate": 0.4611,
+          "exact_ci95": [
+            0.3111,
+            0.6056
+          ]
+        }
+      }
+    },
+    "color_div31": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3686,
+        "cer_ci95": [
+          0.3416,
+          0.3963
+        ],
+        "exact_rate": 0.4003,
+        "exact_ci95": [
+          0.3721,
+          0.4304
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3519,
+          "cer_ci95": [
+            0.3002,
+            0.4058
+          ],
+          "exact_rate": 0.3816,
+          "exact_ci95": [
+            0.3224,
+            0.4413
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3417,
+          "cer_ci95": [
+            0.2868,
+            0.3978
+          ],
+          "exact_rate": 0.4462,
+          "exact_ci95": [
+            0.384,
+            0.51
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3265,
+          "cer_ci95": [
+            0.2812,
+            0.3774
+          ],
+          "exact_rate": 0.4392,
+          "exact_ci95": [
+            0.3783,
+            0.498
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5536,
+          "cer_ci95": [
+            0.4851,
+            0.6236
+          ],
+          "exact_rate": 0.2422,
+          "exact_ci95": [
+            0.1836,
+            0.3003
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2877,
+          "cer_ci95": [
+            0.2315,
+            0.3482
+          ],
+          "exact_rate": 0.477,
+          "exact_ci95": [
+            0.4049,
+            0.5441
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4125,
+          "cer_ci95": [
+            0.372,
+            0.4573
+          ],
+          "exact_rate": 0.36,
+          "exact_ci95": [
+            0.3162,
+            0.4041
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3252,
+          "cer_ci95": [
+            0.2925,
+            0.3591
+          ],
+          "exact_rate": 0.4402,
+          "exact_ci95": [
+            0.4007,
+            0.479
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4272,
+          "cer_ci95": [
+            0.308,
+            0.5296
+          ],
+          "exact_rate": 0.3165,
+          "exact_ci95": [
+            0.2217,
+            0.4274
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4691,
+          "cer_ci95": [
+            0.3204,
+            0.6137
+          ],
+          "exact_rate": 0.3111,
+          "exact_ci95": [
+            0.1556,
+            0.4778
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3848,
+          "cer_ci95": [
+            0.2287,
+            0.5511
+          ],
+          "exact_rate": 0.4403,
+          "exact_ci95": [
+            0.2536,
+            0.6287
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2566,
+          "cer_ci95": [
+            0.1601,
+            0.3659
+          ],
+          "exact_rate": 0.4854,
+          "exact_ci95": [
+            0.3603,
+            0.6051
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4149,
+          "cer_ci95": [
+            0.2856,
+            0.5354
+          ],
+          "exact_rate": 0.21,
+          "exact_ci95": [
+            0.11,
+            0.33
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3301,
+          "cer_ci95": [
+            0.1895,
+            0.5001
+          ],
+          "exact_rate": 0.492,
+          "exact_ci95": [
+            0.3405,
+            0.65
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.3997,
+          "cer_ci95": [
+            0.2365,
+            0.5871
+          ],
+          "exact_rate": 0.3264,
+          "exact_ci95": [
+            0.1774,
+            0.4851
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2086,
+          "cer_ci95": [
+            0.1128,
+            0.3225
+          ],
+          "exact_rate": 0.592,
+          "exact_ci95": [
+            0.4423,
+            0.7529
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2264,
+          "cer_ci95": [
+            0.1586,
+            0.2917
+          ],
+          "exact_rate": 0.5494,
+          "exact_ci95": [
+            0.4624,
+            0.6412
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6124,
+          "cer_ci95": [
+            0.584,
+            0.6628
+          ],
+          "exact_rate": 0.1504,
+          "exact_ci95": [
+            0.1242,
+            0.1751
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6555,
+          "cer_ci95": [
+            0.5263,
+            0.7933
+          ],
+          "exact_rate": 0.1227,
+          "exact_ci95": [
+            0.0591,
+            0.1864
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3729,
+          "cer_ci95": [
+            0.2449,
+            0.5093
+          ],
+          "exact_rate": 0.4125,
+          "exact_ci95": [
+            0.3,
+            0.525
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2876,
+          "cer_ci95": [
+            0.1449,
+            0.4642
+          ],
+          "exact_rate": 0.4774,
+          "exact_ci95": [
+            0.3046,
+            0.6432
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3176,
+          "cer_ci95": [
+            0.2297,
+            0.4218
+          ],
+          "exact_rate": 0.4294,
+          "exact_ci95": [
+            0.2994,
+            0.5556
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2873,
+          "cer_ci95": [
+            0.1964,
+            0.4018
+          ],
+          "exact_rate": 0.4585,
+          "exact_ci95": [
+            0.3516,
+            0.5612
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3269,
+          "cer_ci95": [
+            0.1745,
+            0.4977
+          ],
+          "exact_rate": 0.4252,
+          "exact_ci95": [
+            0.2671,
+            0.5705
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.326,
+          "cer_ci95": [
+            0.2051,
+            0.4968
+          ],
+          "exact_rate": 0.56,
+          "exact_ci95": [
+            0.3849,
+            0.715
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3113,
+          "cer_ci95": [
+            0.1496,
+            0.4642
+          ],
+          "exact_rate": 0.575,
+          "exact_ci95": [
+            0.35,
+            0.8
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2357,
+          "cer_ci95": [
+            0.1402,
+            0.3531
+          ],
+          "exact_rate": 0.595,
+          "exact_ci95": [
+            0.4545,
+            0.7235
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3035,
+          "cer_ci95": [
+            0.1724,
+            0.4465
+          ],
+          "exact_rate": 0.454,
+          "exact_ci95": [
+            0.3163,
+            0.5813
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5849,
+          "cer_ci95": [
+            0.4019,
+            0.7549
+          ],
+          "exact_rate": 0.2833,
+          "exact_ci95": [
+            0.1167,
+            0.4722
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.5308,
+          "cer_ci95": [
+            0.3921,
+            0.659
+          ],
+          "exact_rate": 0.1915,
+          "exact_ci95": [
+            0.0894,
+            0.3087
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4437,
+          "cer_ci95": [
+            0.2955,
+            0.6035
+          ],
+          "exact_rate": 0.2833,
+          "exact_ci95": [
+            0.1778,
+            0.4
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3976,
+          "cer_ci95": [
+            0.2585,
+            0.5396
+          ],
+          "exact_rate": 0.165,
+          "exact_ci95": [
+            0.075,
+            0.26
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7526,
+          "cer_ci95": [
+            0.6125,
+            0.8842
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2231,
+          "cer_ci95": [
+            0.04,
+            0.4382
+          ],
+          "exact_rate": 0.6875,
+          "exact_ci95": [
+            0.5,
+            0.8625
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4394,
+          "cer_ci95": [
+            0.3223,
+            0.5739
+          ],
+          "exact_rate": 0.2722,
+          "exact_ci95": [
+            0.1449,
+            0.3935
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2641,
+          "cer_ci95": [
+            0.1337,
+            0.4142
+          ],
+          "exact_rate": 0.625,
+          "exact_ci95": [
+            0.4599,
+            0.775
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3465,
+          "cer_ci95": [
+            0.1679,
+            0.5298
+          ],
+          "exact_rate": 0.4241,
+          "exact_ci95": [
+            0.2307,
+            0.6226
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2363,
+          "cer_ci95": [
+            0.0407,
+            0.4569
+          ],
+          "exact_rate": 0.675,
+          "exact_ci95": [
+            0.4581,
+            0.875
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3275,
+          "cer_ci95": [
+            0.2254,
+            0.4623
+          ],
+          "exact_rate": 0.4091,
+          "exact_ci95": [
+            0.2769,
+            0.5147
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.372,
+          "cer_ci95": [
+            0.2655,
+            0.48
+          ],
+          "exact_rate": 0.33,
+          "exact_ci95": [
+            0.2066,
+            0.4667
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.236,
+          "cer_ci95": [
+            0.1221,
+            0.3579
+          ],
+          "exact_rate": 0.578,
+          "exact_ci95": [
+            0.4637,
+            0.6941
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3346,
+          "cer_ci95": [
+            0.2334,
+            0.4405
+          ],
+          "exact_rate": 0.3628,
+          "exact_ci95": [
+            0.2535,
+            0.5001
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3271,
+          "cer_ci95": [
+            0.1412,
+            0.5201
+          ],
+          "exact_rate": 0.5056,
+          "exact_ci95": [
+            0.3221,
+            0.689
+          ]
+        }
+      }
+    },
+    "niblack": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3894,
+        "cer_ci95": [
+          0.3623,
+          0.4175
+        ],
+        "exact_rate": 0.3302,
+        "exact_ci95": [
+          0.3042,
+          0.3565
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3748,
+          "cer_ci95": [
+            0.32,
+            0.4307
+          ],
+          "exact_rate": 0.3103,
+          "exact_ci95": [
+            0.2594,
+            0.3617
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3589,
+          "cer_ci95": [
+            0.2991,
+            0.417
+          ],
+          "exact_rate": 0.3788,
+          "exact_ci95": [
+            0.3208,
+            0.4378
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3517,
+          "cer_ci95": [
+            0.3036,
+            0.4049
+          ],
+          "exact_rate": 0.3573,
+          "exact_ci95": [
+            0.3028,
+            0.4142
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5689,
+          "cer_ci95": [
+            0.5054,
+            0.6349
+          ],
+          "exact_rate": 0.1863,
+          "exact_ci95": [
+            0.1416,
+            0.2312
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.3104,
+          "cer_ci95": [
+            0.253,
+            0.3721
+          ],
+          "exact_rate": 0.4043,
+          "exact_ci95": [
+            0.3411,
+            0.4649
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4281,
+          "cer_ci95": [
+            0.3884,
+            0.4718
+          ],
+          "exact_rate": 0.3062,
+          "exact_ci95": [
+            0.2688,
+            0.343
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3511,
+          "cer_ci95": [
+            0.3181,
+            0.3854
+          ],
+          "exact_rate": 0.354,
+          "exact_ci95": [
+            0.3168,
+            0.3899
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4248,
+          "cer_ci95": [
+            0.2991,
+            0.5322
+          ],
+          "exact_rate": 0.289,
+          "exact_ci95": [
+            0.1852,
+            0.4
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4859,
+          "cer_ci95": [
+            0.3239,
+            0.6393
+          ],
+          "exact_rate": 0.2778,
+          "exact_ci95": [
+            0.1,
+            0.4722
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3941,
+          "cer_ci95": [
+            0.2523,
+            0.5504
+          ],
+          "exact_rate": 0.3209,
+          "exact_ci95": [
+            0.1857,
+            0.4627
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.3007,
+          "cer_ci95": [
+            0.2024,
+            0.4056
+          ],
+          "exact_rate": 0.3321,
+          "exact_ci95": [
+            0.2096,
+            0.4529
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.5145,
+          "cer_ci95": [
+            0.3713,
+            0.6408
+          ],
+          "exact_rate": 0.15,
+          "exact_ci95": [
+            0.08,
+            0.23
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3294,
+          "cer_ci95": [
+            0.1777,
+            0.5117
+          ],
+          "exact_rate": 0.4225,
+          "exact_ci95": [
+            0.2699,
+            0.5821
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.4107,
+          "cer_ci95": [
+            0.2434,
+            0.5965
+          ],
+          "exact_rate": 0.2642,
+          "exact_ci95": [
+            0.1399,
+            0.395
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2816,
+          "cer_ci95": [
+            0.1698,
+            0.405
+          ],
+          "exact_rate": 0.4483,
+          "exact_ci95": [
+            0.321,
+            0.5667
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2891,
+          "cer_ci95": [
+            0.2031,
+            0.3874
+          ],
+          "exact_rate": 0.415,
+          "exact_ci95": [
+            0.3143,
+            0.5161
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.681,
+          "cer_ci95": [
+            0.65,
+            0.729
+          ],
+          "exact_rate": 0.078,
+          "exact_ci95": [
+            0.0561,
+            0.1
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6469,
+          "cer_ci95": [
+            0.526,
+            0.774
+          ],
+          "exact_rate": 0.1045,
+          "exact_ci95": [
+            0.0545,
+            0.1591
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3591,
+          "cer_ci95": [
+            0.2482,
+            0.4781
+          ],
+          "exact_rate": 0.3625,
+          "exact_ci95": [
+            0.275,
+            0.45
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.296,
+          "cer_ci95": [
+            0.1585,
+            0.4687
+          ],
+          "exact_rate": 0.4422,
+          "exact_ci95": [
+            0.2914,
+            0.595
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3452,
+          "cer_ci95": [
+            0.2669,
+            0.4426
+          ],
+          "exact_rate": 0.2712,
+          "exact_ci95": [
+            0.1833,
+            0.3559
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.3176,
+          "cer_ci95": [
+            0.2155,
+            0.4235
+          ],
+          "exact_rate": 0.3502,
+          "exact_ci95": [
+            0.278,
+            0.4296
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3464,
+          "cer_ci95": [
+            0.198,
+            0.5139
+          ],
+          "exact_rate": 0.3844,
+          "exact_ci95": [
+            0.2395,
+            0.5333
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2731,
+          "cer_ci95": [
+            0.1551,
+            0.4498
+          ],
+          "exact_rate": 0.505,
+          "exact_ci95": [
+            0.36,
+            0.63
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3096,
+          "cer_ci95": [
+            0.1429,
+            0.4867
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.325,
+            0.8
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2452,
+          "cer_ci95": [
+            0.1466,
+            0.3675
+          ],
+          "exact_rate": 0.5202,
+          "exact_ci95": [
+            0.3863,
+            0.6353
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3983,
+          "cer_ci95": [
+            0.261,
+            0.5471
+          ],
+          "exact_rate": 0.3524,
+          "exact_ci95": [
+            0.2362,
+            0.4669
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5819,
+          "cer_ci95": [
+            0.42,
+            0.7281
+          ],
+          "exact_rate": 0.2111,
+          "exact_ci95": [
+            0.0778,
+            0.3667
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.549,
+          "cer_ci95": [
+            0.4289,
+            0.6581
+          ],
+          "exact_rate": 0.1447,
+          "exact_ci95": [
+            0.0792,
+            0.2217
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.455,
+          "cer_ci95": [
+            0.325,
+            0.6094
+          ],
+          "exact_rate": 0.1944,
+          "exact_ci95": [
+            0.1278,
+            0.2611
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4163,
+          "cer_ci95": [
+            0.2537,
+            0.575
+          ],
+          "exact_rate": 0.145,
+          "exact_ci95": [
+            0.065,
+            0.24
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7921,
+          "cer_ci95": [
+            0.6694,
+            0.9053
+          ],
+          "exact_rate": 0.1316,
+          "exact_ci95": [
+            0.0278,
+            0.2368
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2198,
+          "cer_ci95": [
+            0.0366,
+            0.4203
+          ],
+          "exact_rate": 0.5875,
+          "exact_ci95": [
+            0.4,
+            0.775
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4386,
+          "cer_ci95": [
+            0.308,
+            0.5859
+          ],
+          "exact_rate": 0.2189,
+          "exact_ci95": [
+            0.1065,
+            0.3412
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2951,
+          "cer_ci95": [
+            0.1671,
+            0.4462
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.375,
+            0.705
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3951,
+          "cer_ci95": [
+            0.2221,
+            0.5743
+          ],
+          "exact_rate": 0.3418,
+          "exact_ci95": [
+            0.1987,
+            0.4906
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2334,
+          "cer_ci95": [
+            0.0556,
+            0.4395
+          ],
+          "exact_rate": 0.6417,
+          "exact_ci95": [
+            0.425,
+            0.8417
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3322,
+          "cer_ci95": [
+            0.1969,
+            0.5148
+          ],
+          "exact_rate": 0.4242,
+          "exact_ci95": [
+            0.2742,
+            0.5435
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.4049,
+          "cer_ci95": [
+            0.2989,
+            0.5159
+          ],
+          "exact_rate": 0.27,
+          "exact_ci95": [
+            0.1833,
+            0.3667
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2457,
+          "cer_ci95": [
+            0.1472,
+            0.3523
+          ],
+          "exact_rate": 0.4451,
+          "exact_ci95": [
+            0.3352,
+            0.5497
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3047,
+          "cer_ci95": [
+            0.215,
+            0.3883
+          ],
+          "exact_rate": 0.386,
+          "exact_ci95": [
+            0.2824,
+            0.5048
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3029,
+          "cer_ci95": [
+            0.123,
+            0.4924
+          ],
+          "exact_rate": 0.4556,
+          "exact_ci95": [
+            0.3,
+            0.6056
+          ]
+        }
+      }
+    },
+    "otsu": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.4092,
+        "cer_ci95": [
+          0.3809,
+          0.4367
+        ],
+        "exact_rate": 0.3255,
+        "exact_ci95": [
+          0.2984,
+          0.3539
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.4031,
+          "cer_ci95": [
+            0.345,
+            0.4602
+          ],
+          "exact_rate": 0.3019,
+          "exact_ci95": [
+            0.2454,
+            0.36
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3716,
+          "cer_ci95": [
+            0.3154,
+            0.4297
+          ],
+          "exact_rate": 0.3781,
+          "exact_ci95": [
+            0.3169,
+            0.4402
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3751,
+          "cer_ci95": [
+            0.3266,
+            0.4264
+          ],
+          "exact_rate": 0.3406,
+          "exact_ci95": [
+            0.284,
+            0.4006
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5882,
+          "cer_ci95": [
+            0.5256,
+            0.6524
+          ],
+          "exact_rate": 0.1933,
+          "exact_ci95": [
+            0.1444,
+            0.2424
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.3255,
+          "cer_ci95": [
+            0.2673,
+            0.3899
+          ],
+          "exact_rate": 0.4008,
+          "exact_ci95": [
+            0.3316,
+            0.4673
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.445,
+          "cer_ci95": [
+            0.4043,
+            0.4882
+          ],
+          "exact_rate": 0.2965,
+          "exact_ci95": [
+            0.2565,
+            0.3376
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3737,
+          "cer_ci95": [
+            0.339,
+            0.4083
+          ],
+          "exact_rate": 0.3542,
+          "exact_ci95": [
+            0.3161,
+            0.393
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4956,
+          "cer_ci95": [
+            0.3722,
+            0.606
+          ],
+          "exact_rate": 0.1927,
+          "exact_ci95": [
+            0.1204,
+            0.2727
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5294,
+          "cer_ci95": [
+            0.3684,
+            0.6813
+          ],
+          "exact_rate": 0.2556,
+          "exact_ci95": [
+            0.0889,
+            0.4389
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.4145,
+          "cer_ci95": [
+            0.2423,
+            0.5925
+          ],
+          "exact_rate": 0.3134,
+          "exact_ci95": [
+            0.1557,
+            0.4857
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2814,
+          "cer_ci95": [
+            0.1749,
+            0.4021
+          ],
+          "exact_rate": 0.4161,
+          "exact_ci95": [
+            0.279,
+            0.5478
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.3951,
+          "cer_ci95": [
+            0.2406,
+            0.5349
+          ],
+          "exact_rate": 0.28,
+          "exact_ci95": [
+            0.13,
+            0.44
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3803,
+          "cer_ci95": [
+            0.2243,
+            0.5628
+          ],
+          "exact_rate": 0.3743,
+          "exact_ci95": [
+            0.2239,
+            0.5238
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.4099,
+          "cer_ci95": [
+            0.2424,
+            0.5932
+          ],
+          "exact_rate": 0.3005,
+          "exact_ci95": [
+            0.1658,
+            0.4456
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2687,
+          "cer_ci95": [
+            0.166,
+            0.3826
+          ],
+          "exact_rate": 0.5402,
+          "exact_ci95": [
+            0.4055,
+            0.6725
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2554,
+          "cer_ci95": [
+            0.1758,
+            0.335
+          ],
+          "exact_rate": 0.5415,
+          "exact_ci95": [
+            0.4407,
+            0.6434
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.69,
+          "cer_ci95": [
+            0.6554,
+            0.7373
+          ],
+          "exact_rate": 0.0836,
+          "exact_ci95": [
+            0.059,
+            0.1085
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6837,
+          "cer_ci95": [
+            0.5824,
+            0.7899
+          ],
+          "exact_rate": 0.0818,
+          "exact_ci95": [
+            0.0364,
+            0.1273
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.4333,
+          "cer_ci95": [
+            0.3411,
+            0.531
+          ],
+          "exact_rate": 0.2188,
+          "exact_ci95": [
+            0.1437,
+            0.2875
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.3209,
+          "cer_ci95": [
+            0.1895,
+            0.4767
+          ],
+          "exact_rate": 0.3166,
+          "exact_ci95": [
+            0.1608,
+            0.49
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.386,
+          "cer_ci95": [
+            0.3049,
+            0.4806
+          ],
+          "exact_rate": 0.2768,
+          "exact_ci95": [
+            0.2147,
+            0.3279
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2717,
+          "cer_ci95": [
+            0.192,
+            0.3706
+          ],
+          "exact_rate": 0.4693,
+          "exact_ci95": [
+            0.3823,
+            0.5504
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.4069,
+          "cer_ci95": [
+            0.2736,
+            0.5555
+          ],
+          "exact_rate": 0.3197,
+          "exact_ci95": [
+            0.1944,
+            0.443
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3827,
+          "cer_ci95": [
+            0.255,
+            0.5416
+          ],
+          "exact_rate": 0.435,
+          "exact_ci95": [
+            0.3049,
+            0.555
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.2883,
+          "cer_ci95": [
+            0.1283,
+            0.4484
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.325,
+            0.8
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2442,
+          "cer_ci95": [
+            0.1346,
+            0.3752
+          ],
+          "exact_rate": 0.5452,
+          "exact_ci95": [
+            0.3762,
+            0.6974
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3139,
+          "cer_ci95": [
+            0.1943,
+            0.4498
+          ],
+          "exact_rate": 0.4349,
+          "exact_ci95": [
+            0.3119,
+            0.5517
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.591,
+          "cer_ci95": [
+            0.4029,
+            0.7589
+          ],
+          "exact_rate": 0.2389,
+          "exact_ci95": [
+            0.0943,
+            0.4278
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.6167,
+          "cer_ci95": [
+            0.501,
+            0.7245
+          ],
+          "exact_rate": 0.1149,
+          "exact_ci95": [
+            0.0622,
+            0.175
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5385,
+          "cer_ci95": [
+            0.3972,
+            0.6805
+          ],
+          "exact_rate": 0.1278,
+          "exact_ci95": [
+            0.0667,
+            0.2
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4889,
+          "cer_ci95": [
+            0.3661,
+            0.6085
+          ],
+          "exact_rate": 0.04,
+          "exact_ci95": [
+            0.0,
+            0.09
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.75,
+          "cer_ci95": [
+            0.6118,
+            0.8842
+          ],
+          "exact_rate": 0.1842,
+          "exact_ci95": [
+            0.0526,
+            0.325
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2341,
+          "cer_ci95": [
+            0.0497,
+            0.4438
+          ],
+          "exact_rate": 0.6125,
+          "exact_ci95": [
+            0.4375,
+            0.7753
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4988,
+          "cer_ci95": [
+            0.3856,
+            0.619
+          ],
+          "exact_rate": 0.1746,
+          "exact_ci95": [
+            0.0947,
+            0.2574
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2803,
+          "cer_ci95": [
+            0.1557,
+            0.4266
+          ],
+          "exact_rate": 0.54,
+          "exact_ci95": [
+            0.385,
+            0.68
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3638,
+          "cer_ci95": [
+            0.1935,
+            0.5402
+          ],
+          "exact_rate": 0.3544,
+          "exact_ci95": [
+            0.2062,
+            0.5096
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2851,
+          "cer_ci95": [
+            0.0986,
+            0.4953
+          ],
+          "exact_rate": 0.5333,
+          "exact_ci95": [
+            0.35,
+            0.7085
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.333,
+          "cer_ci95": [
+            0.2255,
+            0.4679
+          ],
+          "exact_rate": 0.4242,
+          "exact_ci95": [
+            0.2857,
+            0.5373
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.4087,
+          "cer_ci95": [
+            0.2938,
+            0.5153
+          ],
+          "exact_rate": 0.29,
+          "exact_ci95": [
+            0.19,
+            0.4033
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2847,
+          "cer_ci95": [
+            0.1642,
+            0.4142
+          ],
+          "exact_rate": 0.4509,
+          "exact_ci95": [
+            0.3111,
+            0.5876
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3803,
+          "cer_ci95": [
+            0.2846,
+            0.4671
+          ],
+          "exact_rate": 0.2837,
+          "exact_ci95": [
+            0.1972,
+            0.3779
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3429,
+          "cer_ci95": [
+            0.1619,
+            0.5344
+          ],
+          "exact_rate": 0.4611,
+          "exact_ci95": [
+            0.2833,
+            0.639
+          ]
+        }
+      }
+    },
+    "sauvola": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3793,
+        "cer_ci95": [
+          0.352,
+          0.4074
+        ],
+        "exact_rate": 0.3477,
+        "exact_ci95": [
+          0.3212,
+          0.3744
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3655,
+          "cer_ci95": [
+            0.3125,
+            0.4193
+          ],
+          "exact_rate": 0.3277,
+          "exact_ci95": [
+            0.2797,
+            0.3765
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3447,
+          "cer_ci95": [
+            0.2871,
+            0.4046
+          ],
+          "exact_rate": 0.3893,
+          "exact_ci95": [
+            0.3294,
+            0.448
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3465,
+          "cer_ci95": [
+            0.2958,
+            0.402
+          ],
+          "exact_rate": 0.379,
+          "exact_ci95": [
+            0.3231,
+            0.4391
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.554,
+          "cer_ci95": [
+            0.4883,
+            0.624
+          ],
+          "exact_rate": 0.212,
+          "exact_ci95": [
+            0.1605,
+            0.2637
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.3029,
+          "cer_ci95": [
+            0.2472,
+            0.3642
+          ],
+          "exact_rate": 0.4169,
+          "exact_ci95": [
+            0.3534,
+            0.4771
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4208,
+          "cer_ci95": [
+            0.3801,
+            0.4657
+          ],
+          "exact_rate": 0.3255,
+          "exact_ci95": [
+            0.285,
+            0.3665
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3383,
+          "cer_ci95": [
+            0.3058,
+            0.3714
+          ],
+          "exact_rate": 0.3696,
+          "exact_ci95": [
+            0.334,
+            0.4041
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4142,
+          "cer_ci95": [
+            0.2849,
+            0.5246
+          ],
+          "exact_rate": 0.2569,
+          "exact_ci95": [
+            0.1681,
+            0.3611
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5296,
+          "cer_ci95": [
+            0.363,
+            0.6842
+          ],
+          "exact_rate": 0.2611,
+          "exact_ci95": [
+            0.0889,
+            0.4611
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.4261,
+          "cer_ci95": [
+            0.2872,
+            0.5795
+          ],
+          "exact_rate": 0.3433,
+          "exact_ci95": [
+            0.1865,
+            0.5071
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.277,
+          "cer_ci95": [
+            0.1814,
+            0.383
+          ],
+          "exact_rate": 0.4051,
+          "exact_ci95": [
+            0.2681,
+            0.5362
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4696,
+          "cer_ci95": [
+            0.3201,
+            0.6128
+          ],
+          "exact_rate": 0.24,
+          "exact_ci95": [
+            0.15,
+            0.35
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3212,
+          "cer_ci95": [
+            0.1736,
+            0.5015
+          ],
+          "exact_rate": 0.4599,
+          "exact_ci95": [
+            0.3224,
+            0.595
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.4021,
+          "cer_ci95": [
+            0.2333,
+            0.5904
+          ],
+          "exact_rate": 0.2798,
+          "exact_ci95": [
+            0.1398,
+            0.44
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2837,
+          "cer_ci95": [
+            0.1726,
+            0.4132
+          ],
+          "exact_rate": 0.546,
+          "exact_ci95": [
+            0.4138,
+            0.6833
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2521,
+          "cer_ci95": [
+            0.1844,
+            0.3248
+          ],
+          "exact_rate": 0.4822,
+          "exact_ci95": [
+            0.3915,
+            0.572
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6589,
+          "cer_ci95": [
+            0.6289,
+            0.707
+          ],
+          "exact_rate": 0.078,
+          "exact_ci95": [
+            0.0616,
+            0.0947
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6252,
+          "cer_ci95": [
+            0.5059,
+            0.7579
+          ],
+          "exact_rate": 0.1227,
+          "exact_ci95": [
+            0.0591,
+            0.1864
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3664,
+          "cer_ci95": [
+            0.2605,
+            0.4773
+          ],
+          "exact_rate": 0.275,
+          "exact_ci95": [
+            0.1875,
+            0.3625
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2956,
+          "cer_ci95": [
+            0.1653,
+            0.4594
+          ],
+          "exact_rate": 0.392,
+          "exact_ci95": [
+            0.2424,
+            0.5578
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3505,
+          "cer_ci95": [
+            0.2646,
+            0.4406
+          ],
+          "exact_rate": 0.2938,
+          "exact_ci95": [
+            0.2126,
+            0.3833
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2571,
+          "cer_ci95": [
+            0.1624,
+            0.3728
+          ],
+          "exact_rate": 0.4477,
+          "exact_ci95": [
+            0.3768,
+            0.5143
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3531,
+          "cer_ci95": [
+            0.1928,
+            0.5323
+          ],
+          "exact_rate": 0.3639,
+          "exact_ci95": [
+            0.2083,
+            0.5204
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2869,
+          "cer_ci95": [
+            0.1733,
+            0.4547
+          ],
+          "exact_rate": 0.505,
+          "exact_ci95": [
+            0.365,
+            0.62
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3075,
+          "cer_ci95": [
+            0.1467,
+            0.4734
+          ],
+          "exact_rate": 0.525,
+          "exact_ci95": [
+            0.325,
+            0.725
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2581,
+          "cer_ci95": [
+            0.1395,
+            0.3984
+          ],
+          "exact_rate": 0.5358,
+          "exact_ci95": [
+            0.3793,
+            0.6805
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3388,
+          "cer_ci95": [
+            0.204,
+            0.4937
+          ],
+          "exact_rate": 0.4,
+          "exact_ci95": [
+            0.2834,
+            0.5047
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5852,
+          "cer_ci95": [
+            0.4379,
+            0.7228
+          ],
+          "exact_rate": 0.1944,
+          "exact_ci95": [
+            0.0889,
+            0.3111
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.5405,
+          "cer_ci95": [
+            0.4227,
+            0.6476
+          ],
+          "exact_rate": 0.166,
+          "exact_ci95": [
+            0.0954,
+            0.2479
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4563,
+          "cer_ci95": [
+            0.3225,
+            0.6035
+          ],
+          "exact_rate": 0.2,
+          "exact_ci95": [
+            0.1222,
+            0.2778
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4116,
+          "cer_ci95": [
+            0.2616,
+            0.5715
+          ],
+          "exact_rate": 0.15,
+          "exact_ci95": [
+            0.09,
+            0.21
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7763,
+          "cer_ci95": [
+            0.6447,
+            0.9
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2213,
+          "cer_ci95": [
+            0.0357,
+            0.4279
+          ],
+          "exact_rate": 0.65,
+          "exact_ci95": [
+            0.4625,
+            0.8128
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4256,
+          "cer_ci95": [
+            0.2968,
+            0.5708
+          ],
+          "exact_rate": 0.2396,
+          "exact_ci95": [
+            0.1441,
+            0.3363
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2782,
+          "cer_ci95": [
+            0.1452,
+            0.4296
+          ],
+          "exact_rate": 0.55,
+          "exact_ci95": [
+            0.39,
+            0.695
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3773,
+          "cer_ci95": [
+            0.1928,
+            0.5629
+          ],
+          "exact_rate": 0.3734,
+          "exact_ci95": [
+            0.2138,
+            0.5472
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2753,
+          "cer_ci95": [
+            0.1039,
+            0.4687
+          ],
+          "exact_rate": 0.5583,
+          "exact_ci95": [
+            0.3583,
+            0.7667
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3224,
+          "cer_ci95": [
+            0.1995,
+            0.4728
+          ],
+          "exact_rate": 0.4318,
+          "exact_ci95": [
+            0.2803,
+            0.5715
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3735,
+          "cer_ci95": [
+            0.26,
+            0.4885
+          ],
+          "exact_rate": 0.3133,
+          "exact_ci95": [
+            0.2267,
+            0.4067
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.237,
+          "cer_ci95": [
+            0.1339,
+            0.3522
+          ],
+          "exact_rate": 0.4798,
+          "exact_ci95": [
+            0.3611,
+            0.589
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3113,
+          "cer_ci95": [
+            0.2192,
+            0.4095
+          ],
+          "exact_rate": 0.3581,
+          "exact_ci95": [
+            0.2562,
+            0.4725
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.297,
+          "cer_ci95": [
+            0.1232,
+            0.4776
+          ],
+          "exact_rate": 0.4778,
+          "exact_ci95": [
+            0.3167,
+            0.6389
+          ]
+        }
+      }
+    },
+    "tess_lep_otsu": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.369,
+        "cer_ci95": [
+          0.3412,
+          0.3961
+        ],
+        "exact_rate": 0.3965,
+        "exact_ci95": [
+          0.3672,
+          0.4265
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3575,
+          "cer_ci95": [
+            0.3053,
+            0.4119
+          ],
+          "exact_rate": 0.3774,
+          "exact_ci95": [
+            0.3181,
+            0.4373
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3388,
+          "cer_ci95": [
+            0.2829,
+            0.3963
+          ],
+          "exact_rate": 0.4357,
+          "exact_ci95": [
+            0.3722,
+            0.5012
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3254,
+          "cer_ci95": [
+            0.2791,
+            0.3764
+          ],
+          "exact_rate": 0.4371,
+          "exact_ci95": [
+            0.381,
+            0.495
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5516,
+          "cer_ci95": [
+            0.4819,
+            0.6223
+          ],
+          "exact_rate": 0.243,
+          "exact_ci95": [
+            0.1847,
+            0.2999
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2897,
+          "cer_ci95": [
+            0.2351,
+            0.3483
+          ],
+          "exact_rate": 0.4742,
+          "exact_ci95": [
+            0.4051,
+            0.5385
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4131,
+          "cer_ci95": [
+            0.3716,
+            0.4576
+          ],
+          "exact_rate": 0.3614,
+          "exact_ci95": [
+            0.3188,
+            0.4048
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3254,
+          "cer_ci95": [
+            0.2942,
+            0.358
+          ],
+          "exact_rate": 0.4312,
+          "exact_ci95": [
+            0.3927,
+            0.4708
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4129,
+          "cer_ci95": [
+            0.2905,
+            0.525
+          ],
+          "exact_rate": 0.344,
+          "exact_ci95": [
+            0.2569,
+            0.4404
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4845,
+          "cer_ci95": [
+            0.3341,
+            0.63
+          ],
+          "exact_rate": 0.2889,
+          "exact_ci95": [
+            0.1389,
+            0.4556
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3999,
+          "cer_ci95": [
+            0.2586,
+            0.5583
+          ],
+          "exact_rate": 0.3955,
+          "exact_ci95": [
+            0.2422,
+            0.5448
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2714,
+          "cer_ci95": [
+            0.1802,
+            0.3667
+          ],
+          "exact_rate": 0.4818,
+          "exact_ci95": [
+            0.3633,
+            0.5993
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4304,
+          "cer_ci95": [
+            0.2988,
+            0.547
+          ],
+          "exact_rate": 0.21,
+          "exact_ci95": [
+            0.14,
+            0.29
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3275,
+          "cer_ci95": [
+            0.1823,
+            0.5072
+          ],
+          "exact_rate": 0.4973,
+          "exact_ci95": [
+            0.3425,
+            0.6508
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.405,
+          "cer_ci95": [
+            0.2383,
+            0.5926
+          ],
+          "exact_rate": 0.3264,
+          "exact_ci95": [
+            0.1899,
+            0.465
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2118,
+          "cer_ci95": [
+            0.1185,
+            0.3198
+          ],
+          "exact_rate": 0.5575,
+          "exact_ci95": [
+            0.4222,
+            0.7056
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.256,
+          "cer_ci95": [
+            0.179,
+            0.3289
+          ],
+          "exact_rate": 0.5138,
+          "exact_ci95": [
+            0.419,
+            0.6107
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6054,
+          "cer_ci95": [
+            0.5685,
+            0.6593
+          ],
+          "exact_rate": 0.1393,
+          "exact_ci95": [
+            0.1124,
+            0.164
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6678,
+          "cer_ci95": [
+            0.5428,
+            0.8001
+          ],
+          "exact_rate": 0.1182,
+          "exact_ci95": [
+            0.05,
+            0.1955
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3224,
+          "cer_ci95": [
+            0.1939,
+            0.4607
+          ],
+          "exact_rate": 0.4188,
+          "exact_ci95": [
+            0.3,
+            0.5312
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2882,
+          "cer_ci95": [
+            0.1521,
+            0.4576
+          ],
+          "exact_rate": 0.4523,
+          "exact_ci95": [
+            0.2727,
+            0.6251
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3028,
+          "cer_ci95": [
+            0.2149,
+            0.4102
+          ],
+          "exact_rate": 0.452,
+          "exact_ci95": [
+            0.3333,
+            0.5722
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2887,
+          "cer_ci95": [
+            0.2009,
+            0.3997
+          ],
+          "exact_rate": 0.491,
+          "exact_ci95": [
+            0.3913,
+            0.5857
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3341,
+          "cer_ci95": [
+            0.1822,
+            0.5098
+          ],
+          "exact_rate": 0.4218,
+          "exact_ci95": [
+            0.2655,
+            0.5667
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3195,
+          "cer_ci95": [
+            0.2014,
+            0.4865
+          ],
+          "exact_rate": 0.54,
+          "exact_ci95": [
+            0.385,
+            0.685
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3458,
+          "cer_ci95": [
+            0.1591,
+            0.5417
+          ],
+          "exact_rate": 0.525,
+          "exact_ci95": [
+            0.3,
+            0.75
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2033,
+          "cer_ci95": [
+            0.1005,
+            0.3314
+          ],
+          "exact_rate": 0.648,
+          "exact_ci95": [
+            0.5,
+            0.7819
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3188,
+          "cer_ci95": [
+            0.1774,
+            0.4773
+          ],
+          "exact_rate": 0.4254,
+          "exact_ci95": [
+            0.3,
+            0.5429
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5735,
+          "cer_ci95": [
+            0.4049,
+            0.7347
+          ],
+          "exact_rate": 0.2833,
+          "exact_ci95": [
+            0.1167,
+            0.4667
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.54,
+          "cer_ci95": [
+            0.407,
+            0.6643
+          ],
+          "exact_rate": 0.1915,
+          "exact_ci95": [
+            0.0851,
+            0.3083
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4343,
+          "cer_ci95": [
+            0.2875,
+            0.598
+          ],
+          "exact_rate": 0.3056,
+          "exact_ci95": [
+            0.2,
+            0.4167
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4229,
+          "cer_ci95": [
+            0.2881,
+            0.5622
+          ],
+          "exact_rate": 0.11,
+          "exact_ci95": [
+            0.04,
+            0.19
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7474,
+          "cer_ci95": [
+            0.6111,
+            0.88
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.224,
+          "cer_ci95": [
+            0.0437,
+            0.4329
+          ],
+          "exact_rate": 0.6625,
+          "exact_ci95": [
+            0.475,
+            0.85
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4162,
+          "cer_ci95": [
+            0.2922,
+            0.5556
+          ],
+          "exact_rate": 0.2811,
+          "exact_ci95": [
+            0.1471,
+            0.4147
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2871,
+          "cer_ci95": [
+            0.1531,
+            0.4341
+          ],
+          "exact_rate": 0.575,
+          "exact_ci95": [
+            0.405,
+            0.735
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3442,
+          "cer_ci95": [
+            0.1665,
+            0.5272
+          ],
+          "exact_rate": 0.4177,
+          "exact_ci95": [
+            0.2357,
+            0.6188
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2379,
+          "cer_ci95": [
+            0.0445,
+            0.4561
+          ],
+          "exact_rate": 0.6917,
+          "exact_ci95": [
+            0.4667,
+            0.9
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.2985,
+          "cer_ci95": [
+            0.1812,
+            0.4474
+          ],
+          "exact_rate": 0.4697,
+          "exact_ci95": [
+            0.3143,
+            0.5956
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3717,
+          "cer_ci95": [
+            0.2537,
+            0.4892
+          ],
+          "exact_rate": 0.3333,
+          "exact_ci95": [
+            0.2133,
+            0.4667
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2213,
+          "cer_ci95": [
+            0.1101,
+            0.3403
+          ],
+          "exact_rate": 0.5723,
+          "exact_ci95": [
+            0.4686,
+            0.678
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3394,
+          "cer_ci95": [
+            0.2546,
+            0.4216
+          ],
+          "exact_rate": 0.3628,
+          "exact_ci95": [
+            0.2558,
+            0.4908
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3564,
+          "cer_ci95": [
+            0.1885,
+            0.5307
+          ],
+          "exact_rate": 0.4722,
+          "exact_ci95": [
+            0.3056,
+            0.6333
+          ]
+        }
+      }
+    },
+    "tess_otsu": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.3741,
+        "cer_ci95": [
+          0.3461,
+          0.4017
+        ],
+        "exact_rate": 0.3968,
+        "exact_ci95": [
+          0.3676,
+          0.4269
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3593,
+          "cer_ci95": [
+            0.3039,
+            0.4154
+          ],
+          "exact_rate": 0.3767,
+          "exact_ci95": [
+            0.3168,
+            0.4352
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3436,
+          "cer_ci95": [
+            0.2912,
+            0.3997
+          ],
+          "exact_rate": 0.4441,
+          "exact_ci95": [
+            0.3814,
+            0.507
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3276,
+          "cer_ci95": [
+            0.2821,
+            0.3773
+          ],
+          "exact_rate": 0.4392,
+          "exact_ci95": [
+            0.3848,
+            0.496
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5624,
+          "cer_ci95": [
+            0.4927,
+            0.6334
+          ],
+          "exact_rate": 0.2399,
+          "exact_ci95": [
+            0.1812,
+            0.2991
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2963,
+          "cer_ci95": [
+            0.2412,
+            0.3567
+          ],
+          "exact_rate": 0.4686,
+          "exact_ci95": [
+            0.3978,
+            0.5349
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4147,
+          "cer_ci95": [
+            0.3737,
+            0.4596
+          ],
+          "exact_rate": 0.36,
+          "exact_ci95": [
+            0.3158,
+            0.404
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3339,
+          "cer_ci95": [
+            0.3011,
+            0.3689
+          ],
+          "exact_rate": 0.4332,
+          "exact_ci95": [
+            0.3946,
+            0.4728
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.4327,
+          "cer_ci95": [
+            0.302,
+            0.546
+          ],
+          "exact_rate": 0.3211,
+          "exact_ci95": [
+            0.2268,
+            0.4312
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4789,
+          "cer_ci95": [
+            0.3264,
+            0.6262
+          ],
+          "exact_rate": 0.2944,
+          "exact_ci95": [
+            0.1278,
+            0.4722
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.4213,
+          "cer_ci95": [
+            0.2635,
+            0.5878
+          ],
+          "exact_rate": 0.403,
+          "exact_ci95": [
+            0.2428,
+            0.5643
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.274,
+          "cer_ci95": [
+            0.1786,
+            0.3792
+          ],
+          "exact_rate": 0.4708,
+          "exact_ci95": [
+            0.3489,
+            0.5906
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4264,
+          "cer_ci95": [
+            0.296,
+            0.5377
+          ],
+          "exact_rate": 0.23,
+          "exact_ci95": [
+            0.14,
+            0.33
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.3593,
+          "cer_ci95": [
+            0.2045,
+            0.5411
+          ],
+          "exact_rate": 0.4759,
+          "exact_ci95": [
+            0.3189,
+            0.645
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.3984,
+          "cer_ci95": [
+            0.231,
+            0.5879
+          ],
+          "exact_rate": 0.342,
+          "exact_ci95": [
+            0.1955,
+            0.495
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2143,
+          "cer_ci95": [
+            0.1162,
+            0.3326
+          ],
+          "exact_rate": 0.5862,
+          "exact_ci95": [
+            0.4423,
+            0.7333
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2262,
+          "cer_ci95": [
+            0.1488,
+            0.3009
+          ],
+          "exact_rate": 0.5613,
+          "exact_ci95": [
+            0.4574,
+            0.6642
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.5923,
+          "cer_ci95": [
+            0.5529,
+            0.6496
+          ],
+          "exact_rate": 0.1448,
+          "exact_ci95": [
+            0.1147,
+            0.1676
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.6567,
+          "cer_ci95": [
+            0.5217,
+            0.7967
+          ],
+          "exact_rate": 0.1273,
+          "exact_ci95": [
+            0.059,
+            0.2
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3743,
+          "cer_ci95": [
+            0.2455,
+            0.5132
+          ],
+          "exact_rate": 0.3688,
+          "exact_ci95": [
+            0.2437,
+            0.4813
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2899,
+          "cer_ci95": [
+            0.1506,
+            0.4631
+          ],
+          "exact_rate": 0.4774,
+          "exact_ci95": [
+            0.3015,
+            0.645
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.3192,
+          "cer_ci95": [
+            0.2264,
+            0.4259
+          ],
+          "exact_rate": 0.4407,
+          "exact_ci95": [
+            0.3277,
+            0.5575
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2802,
+          "cer_ci95": [
+            0.1989,
+            0.3803
+          ],
+          "exact_rate": 0.4765,
+          "exact_ci95": [
+            0.3849,
+            0.5679
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3305,
+          "cer_ci95": [
+            0.1884,
+            0.4958
+          ],
+          "exact_rate": 0.4252,
+          "exact_ci95": [
+            0.2759,
+            0.5642
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.3294,
+          "cer_ci95": [
+            0.2157,
+            0.4909
+          ],
+          "exact_rate": 0.545,
+          "exact_ci95": [
+            0.385,
+            0.685
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3029,
+          "cer_ci95": [
+            0.1413,
+            0.4592
+          ],
+          "exact_rate": 0.6,
+          "exact_ci95": [
+            0.4,
+            0.825
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2276,
+          "cer_ci95": [
+            0.125,
+            0.3567
+          ],
+          "exact_rate": 0.6106,
+          "exact_ci95": [
+            0.4579,
+            0.7461
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3109,
+          "cer_ci95": [
+            0.1762,
+            0.4627
+          ],
+          "exact_rate": 0.4508,
+          "exact_ci95": [
+            0.3226,
+            0.5678
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5866,
+          "cer_ci95": [
+            0.4121,
+            0.7551
+          ],
+          "exact_rate": 0.2778,
+          "exact_ci95": [
+            0.1167,
+            0.4611
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.5475,
+          "cer_ci95": [
+            0.4017,
+            0.679
+          ],
+          "exact_rate": 0.2,
+          "exact_ci95": [
+            0.08,
+            0.3417
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4635,
+          "cer_ci95": [
+            0.311,
+            0.6202
+          ],
+          "exact_rate": 0.2889,
+          "exact_ci95": [
+            0.1778,
+            0.4001
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.404,
+          "cer_ci95": [
+            0.2555,
+            0.5455
+          ],
+          "exact_rate": 0.135,
+          "exact_ci95": [
+            0.065,
+            0.22
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7447,
+          "cer_ci95": [
+            0.6052,
+            0.8789
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2174,
+          "cer_ci95": [
+            0.0332,
+            0.427
+          ],
+          "exact_rate": 0.6875,
+          "exact_ci95": [
+            0.5,
+            0.8625
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4483,
+          "cer_ci95": [
+            0.3302,
+            0.5853
+          ],
+          "exact_rate": 0.2692,
+          "exact_ci95": [
+            0.1382,
+            0.3941
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2853,
+          "cer_ci95": [
+            0.1546,
+            0.4337
+          ],
+          "exact_rate": 0.575,
+          "exact_ci95": [
+            0.39,
+            0.74
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3496,
+          "cer_ci95": [
+            0.1712,
+            0.5315
+          ],
+          "exact_rate": 0.4304,
+          "exact_ci95": [
+            0.2484,
+            0.6062
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2492,
+          "cer_ci95": [
+            0.0506,
+            0.4627
+          ],
+          "exact_rate": 0.6833,
+          "exact_ci95": [
+            0.4667,
+            0.8833
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.3374,
+          "cer_ci95": [
+            0.2345,
+            0.4843
+          ],
+          "exact_rate": 0.3939,
+          "exact_ci95": [
+            0.2581,
+            0.4925
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3831,
+          "cer_ci95": [
+            0.2689,
+            0.4948
+          ],
+          "exact_rate": 0.34,
+          "exact_ci95": [
+            0.2199,
+            0.4767
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.2334,
+          "cer_ci95": [
+            0.1181,
+            0.3566
+          ],
+          "exact_rate": 0.5549,
+          "exact_ci95": [
+            0.4343,
+            0.6784
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.3381,
+          "cer_ci95": [
+            0.2481,
+            0.4279
+          ],
+          "exact_rate": 0.3535,
+          "exact_ci95": [
+            0.256,
+            0.4633
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3418,
+          "cer_ci95": [
+            0.1506,
+            0.5381
+          ],
+          "exact_rate": 0.5,
+          "exact_ci95": [
+            0.3056,
+            0.6944
+          ]
+        }
+      }
+    },
+    "tess_sauvola": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.4892,
+        "cer_ci95": [
+          0.4605,
+          0.5179
+        ],
+        "exact_rate": 0.3217,
+        "exact_ci95": [
+          0.2939,
+          0.3515
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.4855,
+          "cer_ci95": [
+            0.4236,
+            0.5468
+          ],
+          "exact_rate": 0.3103,
+          "exact_ci95": [
+            0.2534,
+            0.3692
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.4564,
+          "cer_ci95": [
+            0.3955,
+            0.518
+          ],
+          "exact_rate": 0.3746,
+          "exact_ci95": [
+            0.3157,
+            0.4358
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.4776,
+          "cer_ci95": [
+            0.4165,
+            0.5374
+          ],
+          "exact_rate": 0.3147,
+          "exact_ci95": [
+            0.2549,
+            0.3808
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.6514,
+          "cer_ci95": [
+            0.5916,
+            0.7164
+          ],
+          "exact_rate": 0.1933,
+          "exact_ci95": [
+            0.1408,
+            0.244
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.3912,
+          "cer_ci95": [
+            0.3299,
+            0.456
+          ],
+          "exact_rate": 0.4029,
+          "exact_ci95": [
+            0.3322,
+            0.4708
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.543,
+          "cer_ci95": [
+            0.5027,
+            0.5846
+          ],
+          "exact_rate": 0.2761,
+          "exact_ci95": [
+            0.2376,
+            0.3159
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.4361,
+          "cer_ci95": [
+            0.3965,
+            0.4752
+          ],
+          "exact_rate": 0.3667,
+          "exact_ci95": [
+            0.3285,
+            0.4072
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.5864,
+          "cer_ci95": [
+            0.4644,
+            0.6908
+          ],
+          "exact_rate": 0.2248,
+          "exact_ci95": [
+            0.15,
+            0.3136
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.6592,
+          "cer_ci95": [
+            0.5021,
+            0.797
+          ],
+          "exact_rate": 0.1611,
+          "exact_ci95": [
+            0.0389,
+            0.3111
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.4127,
+          "cer_ci95": [
+            0.2572,
+            0.5813
+          ],
+          "exact_rate": 0.3806,
+          "exact_ci95": [
+            0.2164,
+            0.55
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2883,
+          "cer_ci95": [
+            0.192,
+            0.3934
+          ],
+          "exact_rate": 0.4745,
+          "exact_ci95": [
+            0.3613,
+            0.5827
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.6532,
+          "cer_ci95": [
+            0.5124,
+            0.7734
+          ],
+          "exact_rate": 0.12,
+          "exact_ci95": [
+            0.04,
+            0.23
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.555,
+          "cer_ci95": [
+            0.4105,
+            0.6993
+          ],
+          "exact_rate": 0.2781,
+          "exact_ci95": [
+            0.1546,
+            0.42
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.5843,
+          "cer_ci95": [
+            0.3994,
+            0.758
+          ],
+          "exact_rate": 0.2176,
+          "exact_ci95": [
+            0.0933,
+            0.36
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.3576,
+          "cer_ci95": [
+            0.23,
+            0.4982
+          ],
+          "exact_rate": 0.5,
+          "exact_ci95": [
+            0.3448,
+            0.6667
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.26,
+          "cer_ci95": [
+            0.182,
+            0.3302
+          ],
+          "exact_rate": 0.5178,
+          "exact_ci95": [
+            0.4247,
+            0.621
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6586,
+          "cer_ci95": [
+            0.6201,
+            0.7056
+          ],
+          "exact_rate": 0.1226,
+          "exact_ci95": [
+            0.0966,
+            0.1472
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.7565,
+          "cer_ci95": [
+            0.6679,
+            0.8525
+          ],
+          "exact_rate": 0.0682,
+          "exact_ci95": [
+            0.0364,
+            0.0955
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3701,
+          "cer_ci95": [
+            0.2297,
+            0.5222
+          ],
+          "exact_rate": 0.3625,
+          "exact_ci95": [
+            0.25,
+            0.4875
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.3377,
+          "cer_ci95": [
+            0.187,
+            0.5157
+          ],
+          "exact_rate": 0.4271,
+          "exact_ci95": [
+            0.2398,
+            0.6181
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.6062,
+          "cer_ci95": [
+            0.4816,
+            0.7059
+          ],
+          "exact_rate": 0.226,
+          "exact_ci95": [
+            0.1333,
+            0.339
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.4217,
+          "cer_ci95": [
+            0.312,
+            0.5522
+          ],
+          "exact_rate": 0.4079,
+          "exact_ci95": [
+            0.2975,
+            0.5162
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.5023,
+          "cer_ci95": [
+            0.4014,
+            0.6042
+          ],
+          "exact_rate": 0.3503,
+          "exact_ci95": [
+            0.2273,
+            0.4765
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4437,
+          "cer_ci95": [
+            0.3538,
+            0.5748
+          ],
+          "exact_rate": 0.465,
+          "exact_ci95": [
+            0.34,
+            0.57
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.4596,
+          "cer_ci95": [
+            0.2654,
+            0.6417
+          ],
+          "exact_rate": 0.45,
+          "exact_ci95": [
+            0.25,
+            0.675
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.2572,
+          "cer_ci95": [
+            0.1401,
+            0.3949
+          ],
+          "exact_rate": 0.6044,
+          "exact_ci95": [
+            0.4606,
+            0.7412
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.4121,
+          "cer_ci95": [
+            0.2434,
+            0.5961
+          ],
+          "exact_rate": 0.3556,
+          "exact_ci95": [
+            0.2215,
+            0.4905
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.7101,
+          "cer_ci95": [
+            0.5249,
+            0.865
+          ],
+          "exact_rate": 0.2056,
+          "exact_ci95": [
+            0.0444,
+            0.4
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.7568,
+          "cer_ci95": [
+            0.6587,
+            0.8401
+          ],
+          "exact_rate": 0.0681,
+          "exact_ci95": [
+            0.0292,
+            0.1174
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.4347,
+          "cer_ci95": [
+            0.273,
+            0.6062
+          ],
+          "exact_rate": 0.35,
+          "exact_ci95": [
+            0.2333,
+            0.4611
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.647,
+          "cer_ci95": [
+            0.5242,
+            0.7378
+          ],
+          "exact_rate": 0.05,
+          "exact_ci95": [
+            0.015,
+            0.1
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7952,
+          "cer_ci95": [
+            0.6647,
+            0.9088
+          ],
+          "exact_rate": 0.1316,
+          "exact_ci95": [
+            0.0,
+            0.265
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.2294,
+          "cer_ci95": [
+            0.0482,
+            0.4389
+          ],
+          "exact_rate": 0.6125,
+          "exact_ci95": [
+            0.4125,
+            0.8125
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.5554,
+          "cer_ci95": [
+            0.4127,
+            0.6877
+          ],
+          "exact_rate": 0.2071,
+          "exact_ci95": [
+            0.0941,
+            0.3284
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.4371,
+          "cer_ci95": [
+            0.2923,
+            0.5803
+          ],
+          "exact_rate": 0.46,
+          "exact_ci95": [
+            0.3049,
+            0.62
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.5172,
+          "cer_ci95": [
+            0.3156,
+            0.7076
+          ],
+          "exact_rate": 0.3101,
+          "exact_ci95": [
+            0.1456,
+            0.5063
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.4253,
+          "cer_ci95": [
+            0.2172,
+            0.6293
+          ],
+          "exact_rate": 0.5,
+          "exact_ci95": [
+            0.2917,
+            0.7167
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.356,
+          "cer_ci95": [
+            0.2152,
+            0.5264
+          ],
+          "exact_rate": 0.4242,
+          "exact_ci95": [
+            0.2903,
+            0.5515
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.4276,
+          "cer_ci95": [
+            0.3022,
+            0.55
+          ],
+          "exact_rate": 0.2933,
+          "exact_ci95": [
+            0.1733,
+            0.4333
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.3364,
+          "cer_ci95": [
+            0.2023,
+            0.4842
+          ],
+          "exact_rate": 0.4566,
+          "exact_ci95": [
+            0.3128,
+            0.592
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.5649,
+          "cer_ci95": [
+            0.4561,
+            0.6589
+          ],
+          "exact_rate": 0.2605,
+          "exact_ci95": [
+            0.1721,
+            0.3535
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5026,
+          "cer_ci95": [
+            0.3004,
+            0.693
+          ],
+          "exact_rate": 0.3611,
+          "exact_ci95": [
+            0.1889,
+            0.55
+          ]
+        }
+      }
+    },
+    "wolf": {
+      "overall": {
+        "n_fields": 7004,
+        "n_clips": 350,
+        "mean_cer": 0.371,
+        "cer_ci95": [
+          0.344,
+          0.3986
+        ],
+        "exact_rate": 0.3671,
+        "exact_ci95": [
+          0.3396,
+          0.3947
+        ]
+      },
+      "by_condition": {
+        "clutter": {
+          "n_fields": 1431,
+          "n_clips": 70,
+          "mean_cer": 0.3588,
+          "cer_ci95": [
+            0.3046,
+            0.4148
+          ],
+          "exact_rate": 0.3557,
+          "exact_ci95": [
+            0.3009,
+            0.4124
+          ]
+        },
+        "hand": {
+          "n_fields": 1423,
+          "n_clips": 70,
+          "mean_cer": 0.3359,
+          "cer_ci95": [
+            0.2798,
+            0.3937
+          ],
+          "exact_rate": 0.4104,
+          "exact_ci95": [
+            0.3497,
+            0.4724
+          ]
+        },
+        "keyboard": {
+          "n_fields": 1430,
+          "n_clips": 70,
+          "mean_cer": 0.3412,
+          "cer_ci95": [
+            0.2928,
+            0.3924
+          ],
+          "exact_rate": 0.3888,
+          "exact_ci95": [
+            0.3358,
+            0.4452
+          ]
+        },
+        "partial": {
+          "n_fields": 1288,
+          "n_clips": 70,
+          "mean_cer": 0.5531,
+          "cer_ci95": [
+            0.4862,
+            0.6257
+          ],
+          "exact_rate": 0.222,
+          "exact_ci95": [
+            0.1678,
+            0.2772
+          ]
+        },
+        "table": {
+          "n_fields": 1432,
+          "n_clips": 70,
+          "mean_cer": 0.2841,
+          "cer_ci95": [
+            0.2297,
+            0.3429
+          ],
+          "exact_rate": 0.4441,
+          "exact_ci95": [
+            0.3801,
+            0.5061
+          ]
+        }
+      },
+      "by_device": {
+        "galaxy_s3": {
+          "n_fields": 3481,
+          "n_clips": 175,
+          "mean_cer": 0.4142,
+          "cer_ci95": [
+            0.3736,
+            0.4577
+          ],
+          "exact_rate": 0.3352,
+          "exact_ci95": [
+            0.2958,
+            0.3759
+          ]
+        },
+        "iphone5": {
+          "n_fields": 3523,
+          "n_clips": 175,
+          "mean_cer": 0.3284,
+          "cer_ci95": [
+            0.2956,
+            0.3624
+          ],
+          "exact_rate": 0.3985,
+          "exact_ci95": [
+            0.3609,
+            0.4348
+          ]
+        }
+      },
+      "by_doctype": {
+        "01_alb_id": {
+          "n_fields": 218,
+          "n_clips": 10,
+          "mean_cer": 0.3976,
+          "cer_ci95": [
+            0.2657,
+            0.5174
+          ],
+          "exact_rate": 0.3119,
+          "exact_ci95": [
+            0.199,
+            0.4404
+          ]
+        },
+        "03_aut_id_old": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5075,
+          "cer_ci95": [
+            0.3459,
+            0.6671
+          ],
+          "exact_rate": 0.3,
+          "exact_ci95": [
+            0.1389,
+            0.4722
+          ]
+        },
+        "04_aut_id": {
+          "n_fields": 134,
+          "n_clips": 10,
+          "mean_cer": 0.3703,
+          "cer_ci95": [
+            0.2614,
+            0.5011
+          ],
+          "exact_rate": 0.3955,
+          "exact_ci95": [
+            0.2623,
+            0.5286
+          ]
+        },
+        "06_bra_passport": {
+          "n_fields": 274,
+          "n_clips": 10,
+          "mean_cer": 0.2876,
+          "cer_ci95": [
+            0.1918,
+            0.3895
+          ],
+          "exact_rate": 0.4088,
+          "exact_ci95": [
+            0.2697,
+            0.5402
+          ]
+        },
+        "08_chn_homereturn": {
+          "n_fields": 100,
+          "n_clips": 10,
+          "mean_cer": 0.4607,
+          "cer_ci95": [
+            0.3376,
+            0.5718
+          ],
+          "exact_rate": 0.22,
+          "exact_ci95": [
+            0.15,
+            0.3
+          ]
+        },
+        "10_cze_id": {
+          "n_fields": 187,
+          "n_clips": 10,
+          "mean_cer": 0.2926,
+          "cer_ci95": [
+            0.1456,
+            0.476
+          ],
+          "exact_rate": 0.4759,
+          "exact_ci95": [
+            0.3247,
+            0.6296
+          ]
+        },
+        "12_deu_drvlic_new": {
+          "n_fields": 193,
+          "n_clips": 10,
+          "mean_cer": 0.3922,
+          "cer_ci95": [
+            0.2132,
+            0.5887
+          ],
+          "exact_rate": 0.3264,
+          "exact_ci95": [
+            0.1935,
+            0.4715
+          ]
+        },
+        "14_deu_id_new": {
+          "n_fields": 174,
+          "n_clips": 10,
+          "mean_cer": 0.2907,
+          "cer_ci95": [
+            0.1806,
+            0.4137
+          ],
+          "exact_rate": 0.5517,
+          "exact_ci95": [
+            0.408,
+            0.7056
+          ]
+        },
+        "17_deu_passport_old": {
+          "n_fields": 253,
+          "n_clips": 10,
+          "mean_cer": 0.2655,
+          "cer_ci95": [
+            0.1811,
+            0.355
+          ],
+          "exact_rate": 0.502,
+          "exact_ci95": [
+            0.3917,
+            0.6115
+          ]
+        },
+        "18_dza_passport": {
+          "n_fields": 359,
+          "n_clips": 10,
+          "mean_cer": 0.6204,
+          "cer_ci95": [
+            0.584,
+            0.675
+          ],
+          "exact_rate": 0.1142,
+          "exact_ci95": [
+            0.0917,
+            0.1353
+          ]
+        },
+        "20_esp_id_new": {
+          "n_fields": 220,
+          "n_clips": 10,
+          "mean_cer": 0.5819,
+          "cer_ci95": [
+            0.4459,
+            0.7256
+          ],
+          "exact_rate": 0.1773,
+          "exact_ci95": [
+            0.0953,
+            0.2682
+          ]
+        },
+        "22_est_id": {
+          "n_fields": 160,
+          "n_clips": 10,
+          "mean_cer": 0.3741,
+          "cer_ci95": [
+            0.2576,
+            0.4944
+          ],
+          "exact_rate": 0.3438,
+          "exact_ci95": [
+            0.25,
+            0.4313
+          ]
+        },
+        "23_fin_drvlic": {
+          "n_fields": 199,
+          "n_clips": 10,
+          "mean_cer": 0.2904,
+          "cer_ci95": [
+            0.1601,
+            0.4564
+          ],
+          "exact_rate": 0.4422,
+          "exact_ci95": [
+            0.2878,
+            0.595
+          ]
+        },
+        "26_hrv_drvlic": {
+          "n_fields": 177,
+          "n_clips": 10,
+          "mean_cer": 0.4337,
+          "cer_ci95": [
+            0.3311,
+            0.5457
+          ],
+          "exact_rate": 0.2147,
+          "exact_ci95": [
+            0.1525,
+            0.2749
+          ]
+        },
+        "27_hrv_passport": {
+          "n_fields": 277,
+          "n_clips": 10,
+          "mean_cer": 0.2656,
+          "cer_ci95": [
+            0.1637,
+            0.3767
+          ],
+          "exact_rate": 0.4477,
+          "exact_ci95": [
+            0.3732,
+            0.5269
+          ]
+        },
+        "28_hun_passport": {
+          "n_fields": 294,
+          "n_clips": 10,
+          "mean_cer": 0.3254,
+          "cer_ci95": [
+            0.1787,
+            0.4954
+          ],
+          "exact_rate": 0.3776,
+          "exact_ci95": [
+            0.2267,
+            0.5233
+          ]
+        },
+        "30_ita_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2671,
+          "cer_ci95": [
+            0.1372,
+            0.4479
+          ],
+          "exact_rate": 0.59,
+          "exact_ci95": [
+            0.425,
+            0.73
+          ]
+        },
+        "31_jpn_drvlic": {
+          "n_fields": 40,
+          "n_clips": 10,
+          "mean_cer": 0.3058,
+          "cer_ci95": [
+            0.1463,
+            0.4675
+          ],
+          "exact_rate": 0.575,
+          "exact_ci95": [
+            0.375,
+            0.775
+          ]
+        },
+        "32_lva_passport": {
+          "n_fields": 321,
+          "n_clips": 10,
+          "mean_cer": 0.233,
+          "cer_ci95": [
+            0.1342,
+            0.3631
+          ],
+          "exact_rate": 0.5826,
+          "exact_ci95": [
+            0.4408,
+            0.704
+          ]
+        },
+        "34_mda_passport": {
+          "n_fields": 315,
+          "n_clips": 10,
+          "mean_cer": 0.3577,
+          "cer_ci95": [
+            0.2149,
+            0.5218
+          ],
+          "exact_rate": 0.4095,
+          "exact_ci95": [
+            0.2843,
+            0.5252
+          ]
+        },
+        "35_nor_drvlic": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.5929,
+          "cer_ci95": [
+            0.4267,
+            0.7422
+          ],
+          "exact_rate": 0.2222,
+          "exact_ci95": [
+            0.0889,
+            0.3778
+          ]
+        },
+        "36_pol_drvlic": {
+          "n_fields": 235,
+          "n_clips": 10,
+          "mean_cer": 0.5389,
+          "cer_ci95": [
+            0.413,
+            0.6553
+          ],
+          "exact_rate": 0.1489,
+          "exact_ci95": [
+            0.0723,
+            0.2554
+          ]
+        },
+        "37_prt_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.411,
+          "cer_ci95": [
+            0.2675,
+            0.5718
+          ],
+          "exact_rate": 0.25,
+          "exact_ci95": [
+            0.1611,
+            0.3333
+          ]
+        },
+        "38_rou_drvlic": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.399,
+          "cer_ci95": [
+            0.2497,
+            0.5542
+          ],
+          "exact_rate": 0.185,
+          "exact_ci95": [
+            0.105,
+            0.27
+          ]
+        },
+        "39_rus_internalpassport": {
+          "n_fields": 38,
+          "n_clips": 10,
+          "mean_cer": 0.7632,
+          "cer_ci95": [
+            0.6289,
+            0.8921
+          ],
+          "exact_rate": 0.2105,
+          "exact_ci95": [
+            0.1,
+            0.3421
+          ]
+        },
+        "40_srb_id": {
+          "n_fields": 80,
+          "n_clips": 10,
+          "mean_cer": 0.229,
+          "cer_ci95": [
+            0.0482,
+            0.4391
+          ],
+          "exact_rate": 0.6,
+          "exact_ci95": [
+            0.4122,
+            0.7875
+          ]
+        },
+        "41_srb_passport": {
+          "n_fields": 338,
+          "n_clips": 10,
+          "mean_cer": 0.4068,
+          "cer_ci95": [
+            0.2766,
+            0.5495
+          ],
+          "exact_rate": 0.2219,
+          "exact_ci95": [
+            0.1146,
+            0.3304
+          ]
+        },
+        "42_svk_id": {
+          "n_fields": 200,
+          "n_clips": 10,
+          "mean_cer": 0.2696,
+          "cer_ci95": [
+            0.1456,
+            0.4207
+          ],
+          "exact_rate": 0.595,
+          "exact_ci95": [
+            0.445,
+            0.735
+          ]
+        },
+        "43_tur_id": {
+          "n_fields": 158,
+          "n_clips": 10,
+          "mean_cer": 0.3789,
+          "cer_ci95": [
+            0.1917,
+            0.5794
+          ],
+          "exact_rate": 0.3734,
+          "exact_ci95": [
+            0.2229,
+            0.5313
+          ]
+        },
+        "44_ukr_id": {
+          "n_fields": 120,
+          "n_clips": 10,
+          "mean_cer": 0.2619,
+          "cer_ci95": [
+            0.0819,
+            0.467
+          ],
+          "exact_rate": 0.625,
+          "exact_ci95": [
+            0.425,
+            0.825
+          ]
+        },
+        "45_ukr_passport": {
+          "n_fields": 132,
+          "n_clips": 10,
+          "mean_cer": 0.363,
+          "cer_ci95": [
+            0.2308,
+            0.5108
+          ],
+          "exact_rate": 0.4015,
+          "exact_ci95": [
+            0.2836,
+            0.5076
+          ]
+        },
+        "46_ury_passport": {
+          "n_fields": 300,
+          "n_clips": 10,
+          "mean_cer": 0.3556,
+          "cer_ci95": [
+            0.2367,
+            0.4761
+          ],
+          "exact_rate": 0.3333,
+          "exact_ci95": [
+            0.2166,
+            0.4567
+          ]
+        },
+        "47_usa_bordercrossing": {
+          "n_fields": 173,
+          "n_clips": 10,
+          "mean_cer": 0.237,
+          "cer_ci95": [
+            0.1312,
+            0.3567
+          ],
+          "exact_rate": 0.4798,
+          "exact_ci95": [
+            0.3743,
+            0.5756
+          ]
+        },
+        "48_usa_passportcard": {
+          "n_fields": 215,
+          "n_clips": 10,
+          "mean_cer": 0.2795,
+          "cer_ci95": [
+            0.1877,
+            0.375
+          ],
+          "exact_rate": 0.3953,
+          "exact_ci95": [
+            0.3056,
+            0.4908
+          ]
+        },
+        "50_xpo_id": {
+          "n_fields": 180,
+          "n_clips": 10,
+          "mean_cer": 0.3207,
+          "cer_ci95": [
+            0.157,
+            0.4916
+          ],
+          "exact_rate": 0.4,
+          "exact_ci95": [
+            0.2556,
+            0.5556
+          ]
+        }
+      }
+    }
+  },
+  "binarize_ms_mean": {
+    "none:adapt_gauss": 23.15,
+    "none:adapt_mean": 5.79,
+    "none:bradley": 60.04,
+    "none:color_div31": 257.99,
+    "none:niblack": 63.6,
+    "none:otsu": 1.27,
+    "none:sauvola": 73.96,
+    "none:tess_lep_otsu": 0.55,
+    "none:tess_otsu": 0.57,
+    "none:tess_sauvola": 0.51,
+    "none:wolf": 89.91
+  }
+}

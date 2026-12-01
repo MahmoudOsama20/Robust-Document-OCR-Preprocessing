@@ -175,3 +175,180 @@ in deployment. Document-type classification is out of scope.
 Stages 0-1 are reproducible from a clone.
 
 Tests: `uv run pytest -q` -> 21 passed.
+
+## Stage 4: grayscale and illumination (2026-12-01)
+
+Run on the **Windows lab machine** (Tesseract 5.4.0.20240606). Module
+`src/docprep/photometric.py` (+ `src/docprep/stress.py`); script `scripts/stage4_photometric.py`
+-> `results/stage4_summary_{real,stress}_dev.json`, `results/stage4_fields_{real,stress}_dev.csv`.
+Geometry frozen at Stage 3 and cached in `results/geometry_dev.json` (kp 713, edge 310,
+none 27 frames). Consistency check: the `color` setting reproduces Stage 3 `s3_best` exactly
+(0.383 [0.357, 0.409]).
+
+Reference and rule: a 3-type trial showed the colour crop beats BT.601 luminance, so the
+reference became `color` (Stage 3 output) **before** the full dev run. A setting is adopted
+only if its paired CER difference to `color` has a 95% CI entirely below 0; lowest mean wins.
+
+Real set (1,050 dev frames, 10,113 fields, 2,444 s):
+
+| Setting | Mean field CER [95% CI] | Exact | Diff vs `color` [95% CI] |
+| :-- | :-- | :-- | :-- |
+| `color` (reference) | 0.383 [0.357, 0.409] | 39.1% | n/a |
+| **`color_div31`** (division per channel, 31 px) | **0.365 [0.340, 0.391]** | **40.2%** | **-0.018 [-0.022, -0.014]** |
+| `color_div61` | 0.371 [0.347, 0.397] | 39.8% | -0.012 [-0.016, -0.007] |
+| `lum_div31` | 0.369 [0.345, 0.395] | 39.9% | -0.014 [-0.018, -0.009] |
+| `lum_div61` | 0.375 [0.350, 0.401] | 39.2% | -0.008 [-0.012, -0.004] |
+| `maxch_div31` | 0.379 [0.354, 0.406] | 38.0% | -0.003 [-0.008, +0.002] |
+| `lum` | 0.390 [0.364, 0.416] | 38.1% | +0.007 [+0.004, +0.011] |
+| `lum_stretch` | 0.390 [0.364, 0.417] | 38.2% | +0.007 [+0.004, +0.011] |
+| `maxch` | 0.394 [0.368, 0.421] | 37.1% | +0.011 [+0.007, +0.015] |
+| `adapt` | 0.395 [0.370, 0.422] | 37.5% | +0.012 [+0.009, +0.016] |
+| `lum_clahe` | 0.411 [0.385, 0.438] | 36.6% | +0.029 [+0.021, +0.036] |
+
+`color_div31` vs `color` by condition (paired; computed from the fields CSV): hand -0.031
+[-0.041, -0.022], keyboard -0.021 [-0.031, -0.011], partial -0.017 [-0.026, -0.009],
+clutter -0.016 [-0.025, -0.008], table -0.005 [-0.014, +0.004]. Largest gains on
+`18_dza_passport` and `28_hun_passport` (-0.050 each); slight losses on `22_est_id` (+0.014).
+
+Stress set (frame 15 of each dev clip = 350 frames, 3,454 fields per condition; degradation
+applied after rectification; 1,226 s). On the same frames without stress: `color` 0.394,
+`color_div31` 0.378, `lum_div31` 0.384.
+
+| Setting | dim | shadow | dim + shadow |
+| :-- | :-- | :-- | :-- |
+| `color` (reference) | 0.517 | 0.492 | 0.814 |
+| `color_div31` | 0.491 (-0.026) | 0.379 (-0.114) | 0.765 (-0.049) |
+| `lum` | 0.482 (-0.035) | 0.494 (+0.002) | 0.802 (-0.012) |
+| **`lum_div31`** | **0.446 (-0.071)** | **0.377 (-0.115)** | **0.751 (-0.063)** |
+| `lum_clahe` | 0.536 (+0.019) | 0.469 (-0.024) | 0.804 (-0.010) |
+| `maxch_div31` | 0.472 (-0.045) | 0.390 (-0.102) | 0.771 (-0.043) |
+
+(Mean field CER; in brackets the paired difference to `color`. All CIs are in the summary.)
+
+`color_div31` vs `lum_div31` (paired, from the CSVs): real -0.0045 [-0.0075, -0.0013];
+dim +0.045 [+0.034, +0.057]; shadow +0.001 [-0.004, +0.007]; dim + shadow +0.014
+[+0.006, +0.021].
+
+Findings:
+- Background division is the one illumination step that helps everywhere. A cast shadow
+  costs +0.098 CER (0.492 vs 0.394 on the same frames); division removes it (0.377-0.379).
+- CLAHE hurts on real frames (+0.029) and under low light: it amplifies background texture
+  and noise along with the text.
+- Max-channel and per-field adaptive channels do not help: Tesseract already handles the
+  coloured backgrounds better from the colour image.
+- Colour vs luminance is a trade-off: colour is marginally better on real frames, but under
+  low light, where sensor noise matters, luminance averages the three channels and reduces
+  noise, so `lum_div31` wins clearly (0.446 vs 0.491).
+- Preprocessing cost per frame (mean, canvas + crops): `lum_div31` 78 ms, `color_div31` 234 ms.
+
+Decisions:
+- By the pre-declared rule the best **non-binarized** pipeline is **`color_div31`**
+  (dev CER 0.365). It is the reference that binarization (Stage 5) must beat.
+- Binarization needs one channel. Its input will be **`lum_div31`**: within 0.005 of
+  `color_div31` on real frames, the most robust in every stress condition (the brief's dim and
+  shadow cases), and 3x faster.
+- Noise under low light is now the largest remaining photometric error (dim + shadow: 0.751),
+  which Stage 6 (denoising) targets.
+
+Tests: `uv run pytest -q` -> 28 passed.
+
+## Stage 5: binarization bake-off (2026-12-01)
+
+Run on the **Windows lab machine** (Tesseract 5.4.0.20240606, OpenCV 5.0.0). Module
+`src/docprep/binarize.py`; script `scripts/stage5_binarize.py --phase all` ->
+`results/stage5_summary_{tune,eval,stress}_dev.json`, `results/stage5_fields_{tune,eval,stress}_dev.csv`,
+`results/stage5_tuned_dev.json`, `results/stage5_decision_dev.json`.
+Input: Stage 3 geometry (cached) -> Stage 4 `lum_div31` gray card. Evaluation is
+goal-directed (Trier & Jain, 1995): a binarization is better if Tesseract reads more fields.
+
+Protocol: tune on frame 05 of half the dev clips (175 frames, one phone per type alternating;
+1,643 s); score tuned methods on frames 15 + 25 of all dev clips (700 frames, 7,004 fields;
+1,658 s); stress on frame 15 of the tuning half (175 frames x dim / shadow / both; 1,380 s).
+
+Tuned parameters (window w in px at 300 DPI). **6 of 7 optima lie on a grid edge** (flagged by
+the script), so the external methods are not fully converged:
+
+| Method | Tuned | Tune CER | On grid edge |
+| :-- | :-- | :-- | :-- |
+| otsu (per field) | n/a | 0.353 | n/a |
+| adapt_mean | w 25, C 10 | 0.336 | C |
+| adapt_gauss | w 41, C 5 | 0.315 | w |
+| niblack | w 25, k -0.4 | 0.341 | k |
+| sauvola | w 25, k 0.05 | 0.333 | k |
+| wolf | w 15, k 0.1 | 0.324 | w, k |
+| bradley | w 25, t 0.02 | 0.338 | t |
+
+Eval (frames 15 + 25; reference `color_div31` = best non-binarized pipeline from Stage 4):
+
+| Setting | Mean field CER [95% CI] | Exact | Diff vs `color_div31` [95% CI] |
+| :-- | :-- | :-- | :-- |
+| `color_div31` (reference) | 0.369 [0.342, 0.396] | 40.0% | n/a |
+| `adapt_gauss` | 0.359 [0.332, 0.387] | 37.3% | -0.009 [-0.016, -0.003] |
+| `tess_lep_otsu` (Tesseract `thresholding_method=1`) | 0.369 [0.341, 0.396] | 39.6% | +0.000 [-0.004, +0.005] |
+| `wolf` | 0.371 [0.344, 0.399] | 36.7% | +0.002 [-0.004, +0.010] |
+| `tess_otsu` (Tesseract default) | 0.374 [0.346, 0.402] | 39.7% | +0.005 [+0.001, +0.009] |
+| `bradley` | 0.379 [0.351, 0.406] | 33.8% | +0.010 [+0.003, +0.017] |
+| `sauvola` | 0.379 [0.352, 0.407] | 34.8% | +0.011 [+0.004, +0.017] |
+| `adapt_mean` | 0.382 [0.355, 0.410] | 35.1% | +0.013 [+0.007, +0.020] |
+| `niblack` | 0.389 [0.362, 0.417] | 33.0% | +0.021 [+0.014, +0.028] |
+| `otsu` (per field) | 0.409 [0.381, 0.437] | 32.6% | +0.041 [+0.034, +0.048] |
+| `tess_sauvola` (Tesseract `thresholding_method=2`) | 0.489 [0.461, 0.518] | 32.2% | +0.121 [+0.106, +0.136] |
+
+Stress (frame 15, tuning half; mean field CER):
+
+| Setting | dim | shadow | dim + shadow | mean |
+| :-- | :-- | :-- | :-- | :-- |
+| `tess_lep_otsu` | **0.411** | 0.370 | **0.723** | **0.501** |
+| `tess_otsu` | 0.437 | 0.365 | 0.750 | 0.517 |
+| `color_div31` (reference) | 0.475 | 0.366 | 0.763 | 0.535 |
+| `tess_sauvola` | 0.431 | 0.469 | 0.725 | 0.541 |
+| `niblack` | 0.486 | 0.396 | 0.753 | 0.545 |
+| `otsu` | 0.486 | 0.400 | 0.781 | 0.556 |
+| `adapt_mean` | 0.532 | 0.384 | 0.798 | 0.572 |
+| `wolf` | 0.549 | 0.373 | 0.802 | 0.575 |
+| `sauvola` | 0.564 | 0.387 | 0.821 | 0.591 |
+| `adapt_gauss` | 0.624 | **0.360** | 0.838 | 0.607 |
+| `bradley` | 0.615 | 0.384 | 0.839 | 0.612 |
+
+Paired comparisons (computed from the field CSVs with `docprep.evaluation.paired_diff`):
+- `adapt_gauss - tess_lep_otsu` (eval): -0.010 [-0.017, -0.003]
+- Exact-match rate, `adapt_gauss - color_div31` (eval): -0.027 [-0.038, -0.017]. Lower mean CER
+  but fewer fully correct fields (share of fields with 0 < CER <= 0.2: 16.6% vs 13.8%).
+- By field type (eval mean CER, `color_div31` / `adapt_gauss` / `tess_lep_otsu`): text 0.381 /
+  0.351 / 0.383; numeric and dates 0.353 / 0.369 / 0.351; alphanumeric 0.358 / 0.367 / 0.356.
+- By capture condition `adapt_gauss - color_div31` is -0.007 to -0.013, no single CI below 0.
+- vs `color_div31` under stress: `adapt_gauss` dim +0.149 [+0.122, +0.175], dim + shadow
+  +0.074 [+0.056, +0.093], shadow -0.006 [-0.019, +0.006]; `tess_lep_otsu` dim -0.064
+  [-0.084, -0.046], dim + shadow -0.040 [-0.054, -0.028], shadow +0.003 [-0.005, +0.012].
+- Mean binarization time per card (ms, Windows, 15 workers in parallel): otsu 1.3,
+  adapt_mean 5.8, adapt_gauss 23, bradley 60, niblack 64, sauvola 74, wolf 90; Tesseract
+  internal modes add nothing outside Tesseract.
+
+Outcome of the pre-declared rule (`results/stage5_decision_dev.json`): recommended
+`adapt_gauss` (better than runner-up `tess_lep_otsu` with CI below 0, so the stress tie-break
+did not apply), applied in the pipeline (CI vs `color_div31` below 0).
+
+Conflict: the rule looked at stress robustness only in a tie. `adapt_gauss` is the least robust
+method under low light (dim +0.149), which is a condition named in the brief, and reads fewer
+fields exactly; `tess_lep_otsu` ties the reference on real frames and is the most robust under
+every stress. **Decision pending** (see below).
+
+Tests: `uv run pytest -q` -> 32 passed.
+
+### Stage 5 decision: deferred to Stage 6 (decided 2026-12-01, before any Stage 6 run)
+
+The thresholding choice is deferred to Stage 6, because denoising may remove the cause of
+`adapt_gauss`'s low-light failure (sensor noise turned into specks). Rule declared now, before
+any Stage 6 data exist:
+
+- Candidates: `adapt_gauss` (re-tuned with w in {41, 61, 81}, since its optimum w 41 was on
+  the grid edge) and `tess_lep_otsu`, each with and without Stage 6's selected denoiser.
+  Reference: `color_div31` with the same denoising choice.
+- **Real-frame non-inferiority:** on the eval frames (15 + 25), the paired CER difference to
+  the reference must have an upper 95% bound below +0.010.
+- **Robustness:** in each stress condition (dim, shadow, dim + shadow) the paired difference
+  to the reference must also have an upper 95% bound below +0.010.
+- Among candidates meeting both, the lowest mean of four CERs (eval, dim, shadow,
+  dim + shadow; equal weight) wins. If none qualifies, the pipeline applies no external
+  binarization (Tesseract's internal thresholding on the normalized image).
+- The exact-match rate is reported alongside, but is not part of the rule.

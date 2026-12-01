@@ -1,0 +1,28 @@
+{
+  "recommended_binarization": "adapt_gauss",
+  "eval_best": "adapt_gauss",
+  "runner_up": "tess_lep_otsu",
+  "best_vs_runner_up": {
+    "a": "adapt_gauss",
+    "b": "tess_lep_otsu",
+    "n_fields": 7004,
+    "mean_diff": -0.0097,
+    "ci95": [
+      -0.0166,
+      -0.003
+    ]
+  },
+  "tie_broken_by_stress": false,
+  "recommended_vs_color_div31": {
+    "a": "adapt_gauss",
+    "b": "color_div31",
+    "n_fields": 7004,
+    "mean_diff": -0.0094,
+    "ci95": [
+      -0.016,
+      -0.0025
+    ]
+  },
+  "apply_binarization_in_pipeline": true,
+  "pipeline_output": "adapt_gauss"
+}

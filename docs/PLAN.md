@@ -1,6 +1,6 @@
 # Project Plan: Robust ID-Card OCR Preprocessing (A to Z)
 
-Status on 2026-12-01: Stages 0-3 done (see docs/PROGRESS.md for all measured numbers).
+Status on 2026-12-01: Stages 0-4 done, Stage 5 run (decision deferred to Stage 6) (see docs/PROGRESS.md for all measured numbers).
 No numbers in this file are results, except the short status notes in the roadmap table,
 which are copied from docs/PROGRESS.md.
 
@@ -121,9 +121,9 @@ commit `stage-N: <title>` (AGENTS.md rule 5).
 | 1 | Card localization | `localize.py`, `stage1_localization.json` | **done** (1 frame, IoU 0.958) |
 | 2 | Data + harness at scale | download/subsample script, template field GT loader, `splits.json`, batch runner, Stage 0/1 re-run on dev | **done** |
 | 3 | Rectify, orient, deskew | `geometry.py`: edge-line corner refinement, SIFT keypoint localization on the masked template, template orientation, blur gate (ECC tested, dropped) | **done** (`s3_best` CER 0.383 vs 0.408 annotated corners) |
-| 4 | Gray + illumination | `photometric.py` (channel choice, background division, CLAHE) | shadow / low-light CER gain on dev, incl. Tesseract-internal comparison |
-| 5 | **Binarization bake-off** | `binarize.py` with 8 methods, grid over window size / k on dev | ranked table per condition, chosen method + written decision |
-| 6 | Denoise + cleanup | `denoise.py` | kept only if it improves dev CER |
+| 4 | Gray + illumination | `photometric.py` (channel choice, background division, CLAHE), `stress.py` (synthetic dim / shadow) | **done** (`color_div31` 0.365 vs 0.383; binarization input `lum_div31`) |
+| 5 | **Binarization bake-off** | `binarize.py` with 7 external methods + 3 Tesseract-internal modes, tuned on frame 05, scored on frames 15/25 and stress | **run**; `adapt_gauss` best on real (-0.009) but fails in dim light; `tess_lep_otsu` most robust; decision deferred to Stage 6 with a pre-declared robustness rule |
+| 6 | Denoise + cleanup + final thresholding decision | `denoise.py` (median, bilateral, non-local means, speck removal); `adapt_gauss` re-tuned (w 41/61/81) vs `tess_lep_otsu`, with and without denoising; real + stress | denoiser kept only if it helps on dev; thresholding chosen by the rule in PROGRESS.md (Stage 5 decision) |
 | 7 | Field OCR + selection | per-field psm / whitelist, gray-vs-binary selection by confidence | dev field accuracy per field type |
 | 8 | Freeze + test | `configs/pipeline.yaml` frozen; one test run; MIDV-2019 L/D run | `FINAL_*` results with CIs |
 | 9 | Report | README rebuilt from `results/` only, before/after gallery, `docs/threshold_decision.md`, CLI | every number traceable to a file |

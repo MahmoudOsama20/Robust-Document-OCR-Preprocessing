@@ -1,0 +1,68 @@
+{
+  "otsu": {
+    "params": {},
+    "tune_cer": 0.3533,
+    "at_grid_edge": []
+  },
+  "adapt_mean": {
+    "params": {
+      "w": 25,
+      "c": 10
+    },
+    "tune_cer": 0.3361,
+    "at_grid_edge": [
+      "c"
+    ]
+  },
+  "adapt_gauss": {
+    "params": {
+      "w": 41,
+      "c": 5
+    },
+    "tune_cer": 0.3154,
+    "at_grid_edge": [
+      "w"
+    ]
+  },
+  "niblack": {
+    "params": {
+      "w": 25,
+      "k": -0.4
+    },
+    "tune_cer": 0.3405,
+    "at_grid_edge": [
+      "k"
+    ]
+  },
+  "sauvola": {
+    "params": {
+      "w": 25,
+      "k": 0.05
+    },
+    "tune_cer": 0.3331,
+    "at_grid_edge": [
+      "k"
+    ]
+  },
+  "wolf": {
+    "params": {
+      "w": 15,
+      "k": 0.1
+    },
+    "tune_cer": 0.3242,
+    "at_grid_edge": [
+      "w",
+      "k"
+    ]
+  },
+  "bradley": {
+    "params": {
+      "w": 25,
+      "t": 0.02
+    },
+    "tune_cer": 0.3377,
+    "at_grid_edge": [
+      "t"
+    ]
+  }
+}
