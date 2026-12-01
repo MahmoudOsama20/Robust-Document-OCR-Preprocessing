@@ -1,0 +1,29 @@
+# Python / virtualenv
+.venv/
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# uv
+.uv_cache/
+
+# Datasets (read-only raw and large derived artifacts)
+data/raw/
+data/derived/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large failure crop images
+results/failures/
+
+# Downloaded Tesseract language models
+configs/tessdata/
+

@@ -1,0 +1,50 @@
+{
+  "frame": "CA43_01",
+  "frame_size_px": [
+    1080,
+    1920
+  ],
+  "card_area_fraction": 0.1984495563271605,
+  "card_width_px": 801.0755004882812,
+  "card_dpi_estimate": 237.70230972432645,
+  "tesseract": "5.3.4",
+  "python": "3.13.18",
+  "runs": {
+    "raw_psm3": {
+      "mean_cer": 0.6780555555555555,
+      "exact_rate": 0.1,
+      "per_field": {
+        "id_no": 1.0,
+        "surname": 0.25,
+        "name": 0.6,
+        "dob": 1.0,
+        "sex": 0.6666666666666666,
+        "doc_no": 0.875,
+        "nat": 0.5,
+        "expiry": 1.0,
+        "serial": 0.8888888888888888,
+        "title": 0.0
+      },
+      "seconds": 0.5403268310000016,
+      "text": "TÜRKİYE CUMHURİYETİ KİMLİK KARTI\nREPUBLIC OF TURKEY IDENTITY CARD\n\n"
+    },
+    "raw_psm11": {
+      "mean_cer": 0.6580555555555556,
+      "exact_rate": 0.1,
+      "per_field": {
+        "id_no": 1.0,
+        "surname": 0.25,
+        "name": 0.4,
+        "dob": 1.0,
+        "sex": 0.6666666666666666,
+        "doc_no": 0.875,
+        "nat": 0.5,
+        "expiry": 1.0,
+        "serial": 0.8888888888888888,
+        "title": 0.0
+      },
+      "seconds": 0.6402445570000026,
+      "text": "KON\n\nVII\n\nNX WWW\n\nGK ©\n\nW\n\nVa AN\n\nW\n\nsy WWW\n\nf\n\n=\n\n»\n\nTÜRKİYE CUMHURİYETİ KİMLİK KARTI\n\nREPUBLIC OF TURKEY IDENTITY CARD\n\nHe\n\nAN\n\neo\n\nvy\n\nAW\n\n=\n\n=\n\nvir\n\n=\n\noy\n\nea\n\nve\n\nrs\n\na\n"
+    }
+  }
+}

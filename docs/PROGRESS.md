@@ -1,0 +1,96 @@
+# Progress
+
+Every number below is copied from a file under `results/`. Runs so far were made in
+Claude's cloud workspace (Linux, Python 3.13.18, Tesseract 5.3.4, recorded in
+`results/stage0_baseline.json`), not on the Windows lab machine. Re-run the scripts locally
+to confirm them there; until then, Windows figures are **UNVERIFIED**.
+
+Data: one MIDV-500 frame, `CA43_01` of `43_tur_id` (Turkish ID, clutter background),
+taken from the MIT-licensed `fcakyon/midv500` test data and stored read-only under
+`data/raw/midv500_sample/`. Field ground truth: `configs/sample_fields.json`.
+
+---
+
+## Stage 0: raw-photo baseline (2026-11-30)
+
+Script: `scripts/stage0_baseline.py` -> `results/stage0_baseline.json`
+
+- The card covers 20% of the 1080 x 1920 frame and is about 801 px wide (~238 DPI).
+- Tesseract on the raw frame, `--psm 3`: mean field CER 0.678, exact fields 10%.
+- `--psm 11` (sparse text): mean field CER 0.658, exact fields 10%; it reads cables and
+  desk texture as text.
+- Only the large title line is read exactly; ID number, birth date and expiry date all
+  score CER 1.0.
+
+Tests: `uv run pytest -q` -> 7 passed.
+
+## Stage 1: card localization (2026-11-30)
+
+Module: `src/docprep/localize.py`. Script: `scripts/stage1_localize.py` ->
+`results/stage1_localization.json`, `results/figures/stage1_localized.jpg`.
+
+- Winning cue: `bright_p80` (bright, low-saturation region).
+- IoU with the annotated quad: 0.958.
+- Corner error: TL 37.6 px, TR 26.1 px, BR 7.0 px, BL 7.2 px. The large top errors come
+  from the card's rounded corners; Stage 2 refits straight edges to fix them.
+- Runtime: 0.11 s on the cloud workspace CPU.
+
+Tests: `uv run pytest -q` -> 7 passed (3 localization tests on a synthetic scene,
+4 metric tests).
+
+## Stage 2: data, split and field-level baselines (2026-12-01)
+
+Run on the **Windows lab machine** (Windows 11, Tesseract 5.4.0.20240606, Python 3.12.7,
+15 workers, 745 s). Source: `results/stage2_summary_dev.json`, `results/stage2_fields_dev.csv`,
+`results/stage2_frames_dev.csv`.
+
+Data (`scripts/stage2_download.py` -> `results/stage2_download_midv500.json`,
+`data/raw/midv500/manifest.csv`): all 50 MIDV-500 types; frames 05, 15, 25 of every clip
+(1,550 frames) plus per-frame corners and per-type field annotations; 4.27 GB on disk.
+
+Split (`scripts/stage2_make_splits.py` -> `configs/splits.json`, seed 2026, by document type):
+dev 35 types, test 14 types, `09_chn_id` excluded (no Latin-script field). Test not run.
+
+Evaluation unit: one Latin-script field fully inside the frame, read on its own; field CER =
+edit distance / length after upper-casing and stripping diacritics, capped at 1.0; 95% CIs by
+cluster bootstrap over clips. Dev: 1,050 frames, 10,113 fields (627 cut-off and 1,020
+non-Latin field instances excluded). Tesseract `eng`, `--oem 1`.
+
+| Setting | Mean field CER [95% CI] | Exact match |
+| :-- | :-- | :-- |
+| `full_raw` (whole raw photo, `--psm 3`, field searched in page text) | 0.698 [0.664, 0.732] | 14.8% |
+| `oracle_color` (annotated corners, 300 DPI, field crop, `--psm 7`) | 0.408 [0.383, 0.434] | 35.3% |
+| `oracle_gray` | 0.412 [0.385, 0.438] | 35.1% |
+| `detected_color` (Stage 1 corners, no orientation fix) | 0.753 [0.730, 0.775] | 9.1% |
+
+Paired differences (cluster bootstrap):
+- `oracle_color - full_raw`: -0.289 [-0.322, -0.257]. Geometry alone removes ~40% of the error.
+- `oracle_gray - oracle_color`: +0.003 [-0.000, +0.007]. Gray conversion costs nothing.
+- `detected_color - oracle_color`: +0.345 [+0.322, +0.369]. Automatic corners lose all of the gain.
+
+By condition, `oracle_color` CER: table 0.291, keyboard 0.372, hand 0.384, clutter 0.393,
+partial 0.679. By device: iPhone 5 0.377, Galaxy S3 0.440. By document type the range is
+0.204 (`14_deu_id_new`) to 0.704 (`18_dza_passport`).
+
+Localization on 1,050 dev frames: found 93.9%, median IoU 0.919, IoU >= 0.90 on 56%
+(table 88%, partial 13%), median mean-corner error 26.2 px, 0.163 s per frame.
+
+Diagnostics (computed from the CSVs above, not stored as separate files):
+- On the 217 frames whose detected corners are within 15 px on average, `detected_color`
+  CER is 0.447 vs 0.318 for `oracle_color` on the same frames. Template-based field crops
+  need corner accuracy of a few pixels; only 8 of those frames fail completely, so
+  orientation is a minor cause.
+- `partial` frames are bimodal: 58 of 173 frames with fields score CER >= 0.95 even with
+  annotated corners. Inspection of `PS01_15` shows heavy motion blur (card moving out of
+  frame), which preprocessing cannot undo.
+
+Implications for the plan:
+- Stage 3 must refine corners to a few pixels (edge-line fitting) **and** make field
+  extraction tolerant of small misregistration (larger crop window, then snap to the text
+  line inside it).
+- Add a blur quality gate (variance of Laplacian) that flags frames for re-capture instead
+  of sending them to OCR.
+- Photometric work (Stages 4-6) is measured against `oracle_gray`/`oracle_color`
+  (0.41 CER), so its effect is not confounded with geometry errors.
+
+Tests: `uv run pytest -q` -> 17 passed (Windows).
