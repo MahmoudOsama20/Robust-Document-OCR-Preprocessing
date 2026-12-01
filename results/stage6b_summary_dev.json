@@ -1,0 +1,166 @@
+{
+  "threshold_sigma": 1.7616,
+  "threshold_balanced_accuracy": 1.0,
+  "n_tuning_frames": 175,
+  "gate_rate": {
+    "none": 0.0,
+    "dim": 1.0,
+    "shadow": 0.0,
+    "both": 1.0
+  },
+  "table": {
+    "color_div31|none": {
+      "mean_cer": {
+        "none": 0.3622,
+        "dim": 0.4724,
+        "shadow": 0.3632,
+        "both": 0.7622
+      },
+      "mean_of_four": 0.49
+    },
+    "color_div31|bilateral": {
+      "mean_cer": {
+        "none": 0.3732,
+        "dim": 0.4036,
+        "shadow": 0.3862,
+        "both": 0.6426
+      },
+      "mean_of_four": 0.4514
+    },
+    "color_div31|gated": {
+      "mean_cer": {
+        "none": 0.3622,
+        "dim": 0.4036,
+        "shadow": 0.3632,
+        "both": 0.6426
+      },
+      "mean_of_four": 0.4429
+    },
+    "tess_lep_otsu|none": {
+      "mean_cer": {
+        "none": 0.3625,
+        "dim": 0.4078,
+        "shadow": 0.3664,
+        "both": 0.7218
+      },
+      "mean_of_four": 0.4646
+    },
+    "tess_lep_otsu|bilateral": {
+      "mean_cer": {
+        "none": 0.3713,
+        "dim": 0.3925,
+        "shadow": 0.3893,
+        "both": 0.576
+      },
+      "mean_of_four": 0.4323
+    },
+    "tess_lep_otsu|gated": {
+      "mean_cer": {
+        "none": 0.3625,
+        "dim": 0.3925,
+        "shadow": 0.3664,
+        "both": 0.576
+      },
+      "mean_of_four": 0.4244
+    }
+  },
+  "paired": {
+    "none": {
+      "gated_vs_none": {
+        "a": "color_div31|gated",
+        "b": "color_div31|none",
+        "n_fields": 6933,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gated_vs_bilateral": {
+        "a": "color_div31|gated",
+        "b": "color_div31|bilateral",
+        "n_fields": 6933,
+        "mean_diff": -0.0111,
+        "ci95": [
+          -0.0158,
+          -0.0067
+        ]
+      }
+    },
+    "dim": {
+      "gated_vs_none": {
+        "a": "color_div31|gated",
+        "b": "color_div31|none",
+        "n_fields": 1726,
+        "mean_diff": -0.0689,
+        "ci95": [
+          -0.09,
+          -0.0483
+        ]
+      },
+      "gated_vs_bilateral": {
+        "a": "color_div31|gated",
+        "b": "color_div31|bilateral",
+        "n_fields": 1726,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "shadow": {
+      "gated_vs_none": {
+        "a": "color_div31|gated",
+        "b": "color_div31|none",
+        "n_fields": 1726,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "gated_vs_bilateral": {
+        "a": "color_div31|gated",
+        "b": "color_div31|bilateral",
+        "n_fields": 1726,
+        "mean_diff": -0.023,
+        "ci95": [
+          -0.0326,
+          -0.014
+        ]
+      }
+    },
+    "both": {
+      "gated_vs_none": {
+        "a": "color_div31|gated",
+        "b": "color_div31|none",
+        "n_fields": 1726,
+        "mean_diff": -0.1196,
+        "ci95": [
+          -0.1413,
+          -0.0991
+        ]
+      },
+      "gated_vs_bilateral": {
+        "a": "color_div31|gated",
+        "b": "color_div31|bilateral",
+        "n_fields": 1726,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "rule": {
+    "a_real_noninferior_vs_none": true,
+    "b_mean_of_four_below_bilateral": true
+  },
+  "adopt_gating": true,
+  "final_pipeline": "color_div31|gated",
+  "python": "3.12.7",
+  "opencv": "5.0.0",
+  "seconds": 158.5
+}

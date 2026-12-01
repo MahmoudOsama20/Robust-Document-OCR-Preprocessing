@@ -1,0 +1,19 @@
+{
+  "selected": {
+    "denoiser": "bilateral",
+    "denoiser_scores": {
+      "none": 0.4996,
+      "median3": 0.4423,
+      "bilateral": 0.4188,
+      "nlm": 0.4762
+    },
+    "ag_window": 41,
+    "ag_despeckle": true,
+    "ag_pipeline": "ag41_despeckle"
+  },
+  "qualifying": [],
+  "final": {
+    "binarization": "none (Tesseract internal thresholding on the normalized image)",
+    "pipeline": "color_div31|bilateral"
+  }
+}

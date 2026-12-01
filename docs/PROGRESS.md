@@ -352,3 +352,110 @@ any Stage 6 data exist:
   dim + shadow; equal weight) wins. If none qualifies, the pipeline applies no external
   binarization (Tesseract's internal thresholding on the normalized image).
 - The exact-match rate is reported alongside, but is not part of the rule.
+
+## Stage 6: denoising and the final thresholding decision (2026-12-01)
+
+Run on the **Windows lab machine** (Tesseract 5.4.0.20240606, OpenCV 5.0.0). Module
+`src/docprep/denoise.py`; script `scripts/stage6_denoise.py --phase all` ->
+`results/stage6_summary_{select,final}_dev.json`, `results/stage6_fields_{select,final}_dev.csv`,
+`results/stage6_selected_dev.json`, `results/stage6_decision_dev.json`.
+Order: rectified colour card -> [stress] -> denoiser -> Stage 4 normalisation -> pipeline.
+
+Phase A, select (frame 05, tuning half, 175 frames; real / dim / dim + shadow; 2,190 s).
+Denoiser score = mean CER over `color_div31`, `tess_lep_otsu`, `ag41` and the three
+conditions: none 0.500, median3 0.442, **bilateral 0.419**, nlm 0.476 -> **bilateral** selected.
+Adaptive Gaussian window: w 41 best with bilateral (0.439; w 61 0.472, w 81 0.519).
+Despeckling (6 px) adopted for adaptive Gaussian (0.514 vs 0.569 without, no denoiser).
+
+Phase B, final (real: frames 15 + 25, 695 frames with fields; stress: frame 15 of the tuning
+half, 173 frames; 1,661 s). Mean field CER:
+
+| Setting | Real | Dim | Shadow | Dim + shadow | Mean of 4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `color_div31` (reference, no denoiser) | 0.369 | 0.475 | 0.366 | 0.763 | 0.493 |
+| `tess_lep_otsu` | 0.369 | 0.411 | 0.370 | 0.723 | 0.468 |
+| `ag41_despeckle` | 0.357 | 0.534 | 0.358 | 0.800 | 0.512 |
+| `color_div31` + bilateral (reference) | 0.380 | 0.407 | 0.389 | 0.644 | 0.455 |
+| `tess_lep_otsu` + bilateral | 0.378 | 0.396 | 0.393 | 0.578 | 0.436 |
+| `ag41_despeckle` + bilateral | 0.364 | 0.415 | 0.370 | 0.670 | 0.455 |
+
+Paired difference to the reference with the same denoiser (mean [95% CI]; rule limit:
+upper bound < +0.010 in all four conditions):
+- `tess_lep_otsu`: real +0.000 [-0.004, +0.005], dim -0.064 [-0.084, -0.046], shadow +0.003
+  [-0.005, **+0.012**], both -0.040 [-0.054, -0.028] -> fails (shadow).
+- `ag41_despeckle`: real -0.011 [-0.018, -0.005], dim +0.059 [+0.037, **+0.080**],
+  shadow -0.009, both +0.037 -> fails.
+- `tess_lep_otsu` + bilateral: real -0.002 [-0.006, +0.002], dim -0.011 [-0.022, -0.000],
+  shadow +0.003 [-0.006, **+0.013**], both -0.066 [-0.082, -0.052] -> fails (shadow).
+- `ag41_despeckle` + bilateral: real -0.016 [-0.022, -0.009], dim +0.008 [-0.006, **+0.022**],
+  shadow -0.020, both +0.025 [+0.012, +0.040] -> fails.
+
+**Thresholding decision (by the rule declared after Stage 5): no candidate qualifies, so the
+pipeline applies no external binarization.** Tesseract thresholds the normalised image itself.
+Full reasoning: `docs/threshold_decision.md`.
+
+Bilateral effect on the reference (paired, from the summary): real **+0.011** [+0.007, +0.016],
+shadow +0.023 [+0.014, +0.032], dim -0.069 [-0.090, -0.048], dim + shadow -0.119
+[-0.140, -0.100]. On real frames it costs accuracy in every capture condition except partial
+(table +0.010, keyboard +0.012, hand +0.012, clutter +0.015, partial +0.006 ns; from the
+fields CSV). Exact-match rate on real frames: 40.0% without, 39.2% with.
+
+Pipeline output of the Stage 6 rules: `color_div31` + bilateral (lowest mean of four, 0.455).
+Because bilateral costs +0.011 on real frames, a noise-gated variant is tested next (6b).
+
+### Stage 6b rule (declared 2026-12-01, before the full dev run of `scripts/stage6b_gated_denoise.py`)
+
+Gated denoising applies bilateral only if the estimated noise of the rectified gray card
+(Immerkaer, 1996) exceeds a threshold t. No new OCR is needed: Stage 6 already read every
+final frame with and without bilateral.
+- t is set **without OCR results**, on the tuning frames (frame 05, tuning half): the value
+  that best separates noisy cards (dim, dim + shadow) from clean ones (real, shadow), by
+  balanced accuracy.
+- Adopt gating if, for `color_div31`, (a) on real frames the paired difference gated minus
+  no-denoiser has an upper 95% bound below +0.005, and (b) its mean of the four CERs is below
+  that of always-on bilateral (0.455). Otherwise the pipeline stays `color_div31` + bilateral.
+- Caveat stated in advance: the stress noise is synthetic Gaussian noise; real low-light
+  noise is tested in Stage 8 (MIDV-2019).
+
+Tests: `uv run pytest -q` -> 35 passed.
+
+### Stage 6b result: noise-gated denoising adopted (2026-12-01)
+
+`scripts/stage6b_gated_denoise.py` on the Windows lab machine (158 s, no OCR) ->
+`results/stage6b_summary_dev.json`, `results/stage6b_noise_dev.csv`.
+- Threshold from the 175 tuning frames: **denoise if sigma > 1.762** (Immerkaer estimate on
+  the rectified gray card); it separates clean from noisy tuning cards perfectly (balanced
+  accuracy 1.000).
+- On the final frames the gate fires on 0% of real and shadow cards and on 100% of dim and
+  dim + shadow cards.
+- Scope: only frames whose card was located (6,933 real fields and 1,726 per stress condition;
+  the 71 real fields on frames without geometry score 1.0 in every setting and are left out),
+  so absolute CERs are slightly lower than in the Stage 6 table. Paired comparisons are not
+  affected.
+
+| Setting | Real | Dim | Shadow | Dim + shadow | Mean of 4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `color_div31` | 0.362 | 0.472 | 0.363 | 0.762 | 0.490 |
+| `color_div31` + bilateral | 0.373 | 0.404 | 0.386 | 0.643 | 0.451 |
+| **`color_div31` + gated bilateral** | **0.362** | **0.404** | **0.363** | **0.643** | **0.443** |
+| `tess_lep_otsu` | 0.362 | 0.408 | 0.366 | 0.722 | 0.465 |
+| `tess_lep_otsu` + bilateral | 0.371 | 0.393 | 0.389 | 0.576 | 0.432 |
+| `tess_lep_otsu` + gated bilateral | 0.362 | 0.393 | 0.366 | 0.576 | 0.424 |
+
+Paired, gated vs always-on bilateral: real -0.011 [-0.016, -0.007], shadow -0.023
+[-0.033, -0.014], dim and dim + shadow identical. Gated vs no denoiser: real 0.000, dim -0.069
+[-0.090, -0.048], dim + shadow -0.120 [-0.141, -0.099].
+
+Rule check: (a) real-frame upper bound +0.000 < +0.005 and (b) mean of four 0.443 < 0.455 ->
+**gating adopted**.
+
+**Frozen preprocessing pipeline after Stage 6:** locate + rectify (Stage 3) -> noise-gated
+bilateral filter (sigma > 1.762) -> background division on each colour channel, 31 px
+(Stage 4) -> field crop -> Tesseract (its own thresholding; no external binarization).
+
+Observations for later stages (not decisions):
+- Leptonica adaptive Otsu with gated bilateral has the lowest mean of four (0.424), but it was
+  ruled out by the Stage 6 rule (shadow upper bound +0.012). It stays the recommended method
+  when a binary image is required.
+- The gate never fires on real MIDV-500 frames, so on this data its benefit is shown only
+  under synthetic noise. Stage 8 tests it on real low light (MIDV-2019).

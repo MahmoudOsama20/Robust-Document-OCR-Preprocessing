@@ -1,0 +1,5702 @@
+{
+  "phase": "select",
+  "n_frames": 175,
+  "tesseract": "5.4.0.20240606",
+  "opencv": "5.0.0",
+  "lang": "eng",
+  "python": "3.12.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seconds": 2189.6,
+  "table": {
+    "color_div31|none": {
+      "none": 0.327,
+      "dim": 0.403,
+      "both": 0.7129,
+      "mean": 0.481
+    },
+    "color_div31|median3": {
+      "none": 0.3301,
+      "dim": 0.347,
+      "both": 0.6336,
+      "mean": 0.4369
+    },
+    "color_div31|bilateral": {
+      "none": 0.3321,
+      "dim": 0.3536,
+      "both": 0.5758,
+      "mean": 0.4205
+    },
+    "color_div31|nlm": {
+      "none": 0.4004,
+      "dim": 0.3727,
+      "both": 0.6838,
+      "mean": 0.4856
+    },
+    "tess_lep_otsu|none": {
+      "none": 0.322,
+      "dim": 0.3586,
+      "both": 0.6665,
+      "mean": 0.449
+    },
+    "tess_lep_otsu|median3": {
+      "none": 0.318,
+      "dim": 0.3445,
+      "both": 0.5819,
+      "mean": 0.4148
+    },
+    "tess_lep_otsu|bilateral": {
+      "none": 0.3309,
+      "dim": 0.3443,
+      "both": 0.5143,
+      "mean": 0.3965
+    },
+    "tess_lep_otsu|nlm": {
+      "none": 0.3886,
+      "dim": 0.3719,
+      "both": 0.6576,
+      "mean": 0.4727
+    },
+    "ag41|none": {
+      "none": 0.3154,
+      "dim": 0.5864,
+      "both": 0.8043,
+      "mean": 0.5687
+    },
+    "ag41|median3": {
+      "none": 0.3241,
+      "dim": 0.4056,
+      "both": 0.6963,
+      "mean": 0.4753
+    },
+    "ag41|bilateral": {
+      "none": 0.322,
+      "dim": 0.3666,
+      "both": 0.6293,
+      "mean": 0.4393
+    },
+    "ag41|nlm": {
+      "none": 0.3704,
+      "dim": 0.3549,
+      "both": 0.6856,
+      "mean": 0.4703
+    },
+    "ag61|none": {
+      "none": 0.3359,
+      "dim": 0.5619,
+      "both": 0.7984,
+      "mean": 0.5654
+    },
+    "ag61|median3": {
+      "none": 0.3435,
+      "dim": 0.4242,
+      "both": 0.6944,
+      "mean": 0.4874
+    },
+    "ag61|bilateral": {
+      "none": 0.3557,
+      "dim": 0.4118,
+      "both": 0.6482,
+      "mean": 0.4719
+    },
+    "ag61|nlm": {
+      "none": 0.4056,
+      "dim": 0.4082,
+      "both": 0.7092,
+      "mean": 0.5077
+    },
+    "ag81|none": {
+      "none": 0.3643,
+      "dim": 0.5919,
+      "both": 0.8119,
+      "mean": 0.5894
+    },
+    "ag81|median3": {
+      "none": 0.3856,
+      "dim": 0.468,
+      "both": 0.7135,
+      "mean": 0.5224
+    },
+    "ag81|bilateral": {
+      "none": 0.393,
+      "dim": 0.4809,
+      "both": 0.6822,
+      "mean": 0.5187
+    },
+    "ag81|nlm": {
+      "none": 0.4483,
+      "dim": 0.461,
+      "both": 0.7334,
+      "mean": 0.5476
+    },
+    "ag41_despeckle|none": {
+      "none": 0.3142,
+      "dim": 0.4715,
+      "both": 0.7577,
+      "mean": 0.5145
+    }
+  },
+  "selected": {
+    "denoiser": "bilateral",
+    "denoiser_scores": {
+      "none": 0.4996,
+      "median3": 0.4423,
+      "bilateral": 0.4188,
+      "nlm": 0.4762
+    },
+    "ag_window": 41,
+    "ag_despeckle": true,
+    "ag_pipeline": "ag41_despeckle"
+  },
+  "settings": {
+    "none": {
+      "ag41_despeckle|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3142,
+          "cer_ci95": [
+            0.2679,
+            0.3616
+          ],
+          "exact_rate": 0.4164,
+          "exact_ci95": [
+            0.367,
+            0.4655
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2984,
+            "cer_ci95": [
+              0.2053,
+              0.3926
+            ],
+            "exact_rate": 0.4274,
+            "exact_ci95": [
+              0.3275,
+              0.5337
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3525,
+            "cer_ci95": [
+              0.2481,
+              0.4516
+            ],
+            "exact_rate": 0.3715,
+            "exact_ci95": [
+              0.2698,
+              0.4832
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2575,
+            "cer_ci95": [
+              0.1848,
+              0.3445
+            ],
+            "exact_rate": 0.4497,
+            "exact_ci95": [
+              0.3618,
+              0.5393
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8946,
+            "cer_ci95": [
+              0.7207,
+              0.9868
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2058,
+            "cer_ci95": [
+              0.1413,
+              0.2806
+            ],
+            "exact_rate": 0.5112,
+            "exact_ci95": [
+              0.4223,
+              0.5945
+            ]
+          }
+        }
+      },
+      "ag41|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.322,
+          "cer_ci95": [
+            0.2745,
+            0.3715
+          ],
+          "exact_rate": 0.4066,
+          "exact_ci95": [
+            0.3556,
+            0.4555
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2968,
+            "cer_ci95": [
+              0.2069,
+              0.3893
+            ],
+            "exact_rate": 0.4162,
+            "exact_ci95": [
+              0.3169,
+              0.519
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3684,
+            "cer_ci95": [
+              0.2658,
+              0.468
+            ],
+            "exact_rate": 0.3408,
+            "exact_ci95": [
+              0.2402,
+              0.454
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2702,
+            "cer_ci95": [
+              0.1917,
+              0.3614
+            ],
+            "exact_rate": 0.4469,
+            "exact_ci95": [
+              0.3496,
+              0.5387
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8973,
+            "cer_ci95": [
+              0.7268,
+              0.9875
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2114,
+            "cer_ci95": [
+              0.1437,
+              0.2866
+            ],
+            "exact_rate": 0.514,
+            "exact_ci95": [
+              0.4114,
+              0.6056
+            ]
+          }
+        }
+      },
+      "ag41|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3241,
+          "cer_ci95": [
+            0.2769,
+            0.3728
+          ],
+          "exact_rate": 0.398,
+          "exact_ci95": [
+            0.349,
+            0.4476
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2912,
+            "cer_ci95": [
+              0.1997,
+              0.3841
+            ],
+            "exact_rate": 0.4274,
+            "exact_ci95": [
+              0.3275,
+              0.5326
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3762,
+            "cer_ci95": [
+              0.2762,
+              0.475
+            ],
+            "exact_rate": 0.3436,
+            "exact_ci95": [
+              0.2475,
+              0.4483
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2664,
+            "cer_ci95": [
+              0.1914,
+              0.357
+            ],
+            "exact_rate": 0.4302,
+            "exact_ci95": [
+              0.3428,
+              0.5205
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8915,
+            "cer_ci95": [
+              0.7039,
+              0.991
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.223,
+            "cer_ci95": [
+              0.1619,
+              0.297
+            ],
+            "exact_rate": 0.4777,
+            "exact_ci95": [
+              0.3799,
+              0.5693
+            ]
+          }
+        }
+      },
+      "ag41|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3704,
+          "cer_ci95": [
+            0.3209,
+            0.4215
+          ],
+          "exact_rate": 0.3539,
+          "exact_ci95": [
+            0.3062,
+            0.4049
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.346,
+            "cer_ci95": [
+              0.2384,
+              0.452
+            ],
+            "exact_rate": 0.3827,
+            "exact_ci95": [
+              0.2768,
+              0.4985
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3986,
+            "cer_ci95": [
+              0.2972,
+              0.495
+            ],
+            "exact_rate": 0.3212,
+            "exact_ci95": [
+              0.2231,
+              0.4347
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3426,
+            "cer_ci95": [
+              0.2611,
+              0.433
+            ],
+            "exact_rate": 0.3268,
+            "exact_ci95": [
+              0.2404,
+              0.4157
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8986,
+            "cer_ci95": [
+              0.7207,
+              0.993
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2645,
+            "cer_ci95": [
+              0.1833,
+              0.3606
+            ],
+            "exact_rate": 0.4637,
+            "exact_ci95": [
+              0.3577,
+              0.5616
+            ]
+          }
+        }
+      },
+      "ag41|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3154,
+          "cer_ci95": [
+            0.2685,
+            0.3622
+          ],
+          "exact_rate": 0.4151,
+          "exact_ci95": [
+            0.3648,
+            0.4633
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3024,
+            "cer_ci95": [
+              0.2064,
+              0.3993
+            ],
+            "exact_rate": 0.4246,
+            "exact_ci95": [
+              0.3271,
+              0.5302
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3549,
+            "cer_ci95": [
+              0.2511,
+              0.4552
+            ],
+            "exact_rate": 0.3687,
+            "exact_ci95": [
+              0.2703,
+              0.4746
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2521,
+            "cer_ci95": [
+              0.1812,
+              0.3376
+            ],
+            "exact_rate": 0.4553,
+            "exact_ci95": [
+              0.3684,
+              0.5452
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9147,
+            "cer_ci95": [
+              0.7649,
+              0.9937
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2047,
+            "cer_ci95": [
+              0.1417,
+              0.2769
+            ],
+            "exact_rate": 0.5056,
+            "exact_ci95": [
+              0.414,
+              0.5905
+            ]
+          }
+        }
+      },
+      "ag61|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3557,
+          "cer_ci95": [
+            0.3081,
+            0.4048
+          ],
+          "exact_rate": 0.3704,
+          "exact_ci95": [
+            0.3199,
+            0.4223
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3268,
+            "cer_ci95": [
+              0.2319,
+              0.4238
+            ],
+            "exact_rate": 0.3855,
+            "exact_ci95": [
+              0.2822,
+              0.497
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4034,
+            "cer_ci95": [
+              0.3043,
+              0.4995
+            ],
+            "exact_rate": 0.2961,
+            "exact_ci95": [
+              0.2053,
+              0.4012
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3001,
+            "cer_ci95": [
+              0.2215,
+              0.3915
+            ],
+            "exact_rate": 0.4134,
+            "exact_ci95": [
+              0.3199,
+              0.5053
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8832,
+            "cer_ci95": [
+              0.7049,
+              0.9795
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2627,
+            "cer_ci95": [
+              0.1914,
+              0.3405
+            ],
+            "exact_rate": 0.4693,
+            "exact_ci95": [
+              0.3677,
+              0.5645
+            ]
+          }
+        }
+      },
+      "ag61|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3435,
+          "cer_ci95": [
+            0.2976,
+            0.3919
+          ],
+          "exact_rate": 0.3691,
+          "exact_ci95": [
+            0.3193,
+            0.4183
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3145,
+            "cer_ci95": [
+              0.2233,
+              0.409
+            ],
+            "exact_rate": 0.3939,
+            "exact_ci95": [
+              0.2967,
+              0.4973
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.383,
+            "cer_ci95": [
+              0.2782,
+              0.4812
+            ],
+            "exact_rate": 0.3017,
+            "exact_ci95": [
+              0.2049,
+              0.4089
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2865,
+            "cer_ci95": [
+              0.2121,
+              0.3762
+            ],
+            "exact_rate": 0.4106,
+            "exact_ci95": [
+              0.3196,
+              0.5042
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9009,
+            "cer_ci95": [
+              0.7339,
+              0.9903
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.253,
+            "cer_ci95": [
+              0.1866,
+              0.3259
+            ],
+            "exact_rate": 0.4497,
+            "exact_ci95": [
+              0.3505,
+              0.544
+            ]
+          }
+        }
+      },
+      "ag61|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4056,
+          "cer_ci95": [
+            0.3544,
+            0.4591
+          ],
+          "exact_rate": 0.3316,
+          "exact_ci95": [
+            0.2825,
+            0.3838
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3783,
+            "cer_ci95": [
+              0.2648,
+              0.4852
+            ],
+            "exact_rate": 0.3883,
+            "exact_ci95": [
+              0.2767,
+              0.5097
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4524,
+            "cer_ci95": [
+              0.3505,
+              0.5532
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.1888,
+              0.3871
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3649,
+            "cer_ci95": [
+              0.2741,
+              0.4649
+            ],
+            "exact_rate": 0.3212,
+            "exact_ci95": [
+              0.2342,
+              0.4167
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9146,
+            "cer_ci95": [
+              0.7796,
+              0.9869
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3016,
+            "cer_ci95": [
+              0.2122,
+              0.4026
+            ],
+            "exact_rate": 0.4134,
+            "exact_ci95": [
+              0.3118,
+              0.5086
+            ]
+          }
+        }
+      },
+      "ag61|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3359,
+          "cer_ci95": [
+            0.2887,
+            0.3849
+          ],
+          "exact_rate": 0.3822,
+          "exact_ci95": [
+            0.3338,
+            0.4318
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3168,
+            "cer_ci95": [
+              0.2217,
+              0.4133
+            ],
+            "exact_rate": 0.4106,
+            "exact_ci95": [
+              0.3125,
+              0.5113
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3753,
+            "cer_ci95": [
+              0.2761,
+              0.4714
+            ],
+            "exact_rate": 0.324,
+            "exact_ci95": [
+              0.2244,
+              0.4325
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2659,
+            "cer_ci95": [
+              0.19,
+              0.3547
+            ],
+            "exact_rate": 0.4302,
+            "exact_ci95": [
+              0.3421,
+              0.5192
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8926,
+            "cer_ci95": [
+              0.7193,
+              0.9867
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2487,
+            "cer_ci95": [
+              0.1814,
+              0.3229
+            ],
+            "exact_rate": 0.4469,
+            "exact_ci95": [
+              0.3523,
+              0.5372
+            ]
+          }
+        }
+      },
+      "ag81|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.393,
+          "cer_ci95": [
+            0.3474,
+            0.4406
+          ],
+          "exact_rate": 0.3132,
+          "exact_ci95": [
+            0.2668,
+            0.3614
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3686,
+            "cer_ci95": [
+              0.2712,
+              0.4648
+            ],
+            "exact_rate": 0.338,
+            "exact_ci95": [
+              0.2426,
+              0.4421
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4367,
+            "cer_ci95": [
+              0.3337,
+              0.5356
+            ],
+            "exact_rate": 0.2849,
+            "exact_ci95": [
+              0.1932,
+              0.3874
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3388,
+            "cer_ci95": [
+              0.2612,
+              0.4219
+            ],
+            "exact_rate": 0.3296,
+            "exact_ci95": [
+              0.2447,
+              0.4167
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9049,
+            "cer_ci95": [
+              0.7669,
+              0.9825
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.302,
+            "cer_ci95": [
+              0.2286,
+              0.3858
+            ],
+            "exact_rate": 0.3715,
+            "exact_ci95": [
+              0.2823,
+              0.4588
+            ]
+          }
+        }
+      },
+      "ag81|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3856,
+          "cer_ci95": [
+            0.3394,
+            0.4344
+          ],
+          "exact_rate": 0.3118,
+          "exact_ci95": [
+            0.2655,
+            0.358
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3648,
+            "cer_ci95": [
+              0.272,
+              0.458
+            ],
+            "exact_rate": 0.3268,
+            "exact_ci95": [
+              0.2351,
+              0.4247
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.429,
+            "cer_ci95": [
+              0.3255,
+              0.532
+            ],
+            "exact_rate": 0.2793,
+            "exact_ci95": [
+              0.1871,
+              0.3843
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3303,
+            "cer_ci95": [
+              0.2548,
+              0.4148
+            ],
+            "exact_rate": 0.3324,
+            "exact_ci95": [
+              0.2488,
+              0.4193
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9187,
+            "cer_ci95": [
+              0.7877,
+              0.9931
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2873,
+            "cer_ci95": [
+              0.2199,
+              0.3645
+            ],
+            "exact_rate": 0.3827,
+            "exact_ci95": [
+              0.2934,
+              0.4691
+            ]
+          }
+        }
+      },
+      "ag81|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4483,
+          "cer_ci95": [
+            0.3984,
+            0.5018
+          ],
+          "exact_rate": 0.2836,
+          "exact_ci95": [
+            0.2388,
+            0.3306
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4396,
+            "cer_ci95": [
+              0.3236,
+              0.5503
+            ],
+            "exact_rate": 0.3212,
+            "exact_ci95": [
+              0.2191,
+              0.4286
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4824,
+            "cer_ci95": [
+              0.375,
+              0.5859
+            ],
+            "exact_rate": 0.2374,
+            "exact_ci95": [
+              0.1575,
+              0.3235
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4094,
+            "cer_ci95": [
+              0.3224,
+              0.5052
+            ],
+            "exact_rate": 0.2849,
+            "exact_ci95": [
+              0.1972,
+              0.3808
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.919,
+            "cer_ci95": [
+              0.8048,
+              0.9878
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3461,
+            "cer_ci95": [
+              0.2599,
+              0.4484
+            ],
+            "exact_rate": 0.3575,
+            "exact_ci95": [
+              0.2651,
+              0.4451
+            ]
+          }
+        }
+      },
+      "ag81|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3643,
+          "cer_ci95": [
+            0.3196,
+            0.4133
+          ],
+          "exact_rate": 0.3382,
+          "exact_ci95": [
+            0.2914,
+            0.3848
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3414,
+            "cer_ci95": [
+              0.2503,
+              0.4343
+            ],
+            "exact_rate": 0.3659,
+            "exact_ci95": [
+              0.2698,
+              0.4667
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4033,
+            "cer_ci95": [
+              0.2987,
+              0.505
+            ],
+            "exact_rate": 0.2905,
+            "exact_ci95": [
+              0.1952,
+              0.3921
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3092,
+            "cer_ci95": [
+              0.2344,
+              0.3931
+            ],
+            "exact_rate": 0.3631,
+            "exact_ci95": [
+              0.2774,
+              0.4525
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.918,
+            "cer_ci95": [
+              0.7863,
+              0.9905
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2673,
+            "cer_ci95": [
+              0.2012,
+              0.3418
+            ],
+            "exact_rate": 0.4106,
+            "exact_ci95": [
+              0.3214,
+              0.4972
+            ]
+          }
+        }
+      },
+      "color_div31|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3321,
+          "cer_ci95": [
+            0.2837,
+            0.3821
+          ],
+          "exact_rate": 0.4316,
+          "exact_ci95": [
+            0.3775,
+            0.4863
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3229,
+            "cer_ci95": [
+              0.2295,
+              0.4192
+            ],
+            "exact_rate": 0.4134,
+            "exact_ci95": [
+              0.3038,
+              0.533
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3822,
+            "cer_ci95": [
+              0.2748,
+              0.488
+            ],
+            "exact_rate": 0.3743,
+            "exact_ci95": [
+              0.2638,
+              0.4986
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2677,
+            "cer_ci95": [
+              0.1875,
+              0.3583
+            ],
+            "exact_rate": 0.4804,
+            "exact_ci95": [
+              0.3836,
+              0.5707
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8802,
+            "cer_ci95": [
+              0.7084,
+              0.9765
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2208,
+            "cer_ci95": [
+              0.1501,
+              0.301
+            ],
+            "exact_rate": 0.5531,
+            "exact_ci95": [
+              0.4413,
+              0.6553
+            ]
+          }
+        }
+      },
+      "color_div31|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3301,
+          "cer_ci95": [
+            0.2844,
+            0.3769
+          ],
+          "exact_rate": 0.4375,
+          "exact_ci95": [
+            0.3852,
+            0.4913
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3183,
+            "cer_ci95": [
+              0.2236,
+              0.4109
+            ],
+            "exact_rate": 0.4246,
+            "exact_ci95": [
+              0.3198,
+              0.5398
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3746,
+            "cer_ci95": [
+              0.2752,
+              0.4707
+            ],
+            "exact_rate": 0.3659,
+            "exact_ci95": [
+              0.2571,
+              0.4803
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2716,
+            "cer_ci95": [
+              0.1935,
+              0.3602
+            ],
+            "exact_rate": 0.4888,
+            "exact_ci95": [
+              0.3913,
+              0.5844
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8881,
+            "cer_ci95": [
+              0.7192,
+              0.9827
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2189,
+            "cer_ci95": [
+              0.153,
+              0.2926
+            ],
+            "exact_rate": 0.567,
+            "exact_ci95": [
+              0.46,
+              0.6647
+            ]
+          }
+        }
+      },
+      "color_div31|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4004,
+          "cer_ci95": [
+            0.3485,
+            0.4557
+          ],
+          "exact_rate": 0.3612,
+          "exact_ci95": [
+            0.3081,
+            0.4179
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.391,
+            "cer_ci95": [
+              0.279,
+              0.5018
+            ],
+            "exact_rate": 0.3687,
+            "exact_ci95": [
+              0.2559,
+              0.4897
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4446,
+            "cer_ci95": [
+              0.3349,
+              0.55
+            ],
+            "exact_rate": 0.3128,
+            "exact_ci95": [
+              0.2029,
+              0.433
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3566,
+            "cer_ci95": [
+              0.2676,
+              0.4531
+            ],
+            "exact_rate": 0.3631,
+            "exact_ci95": [
+              0.2744,
+              0.4557
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9037,
+            "cer_ci95": [
+              0.7582,
+              0.9845
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2856,
+            "cer_ci95": [
+              0.1919,
+              0.3981
+            ],
+            "exact_rate": 0.4804,
+            "exact_ci95": [
+              0.3655,
+              0.5874
+            ]
+          }
+        }
+      },
+      "color_div31|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.327,
+          "cer_ci95": [
+            0.2806,
+            0.3749
+          ],
+          "exact_rate": 0.4303,
+          "exact_ci95": [
+            0.3802,
+            0.4819
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3051,
+            "cer_ci95": [
+              0.2127,
+              0.3952
+            ],
+            "exact_rate": 0.4302,
+            "exact_ci95": [
+              0.3256,
+              0.5442
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3807,
+            "cer_ci95": [
+              0.2744,
+              0.484
+            ],
+            "exact_rate": 0.3855,
+            "exact_ci95": [
+              0.2786,
+              0.5028
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2654,
+            "cer_ci95": [
+              0.1873,
+              0.355
+            ],
+            "exact_rate": 0.4665,
+            "exact_ci95": [
+              0.3732,
+              0.5565
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9089,
+            "cer_ci95": [
+              0.7614,
+              0.9876
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2137,
+            "cer_ci95": [
+              0.1497,
+              0.2867
+            ],
+            "exact_rate": 0.5363,
+            "exact_ci95": [
+              0.4368,
+              0.6316
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3309,
+          "cer_ci95": [
+            0.2838,
+            0.3791
+          ],
+          "exact_rate": 0.4316,
+          "exact_ci95": [
+            0.3782,
+            0.4845
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3089,
+            "cer_ci95": [
+              0.2163,
+              0.4002
+            ],
+            "exact_rate": 0.4358,
+            "exact_ci95": [
+              0.3257,
+              0.5539
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3793,
+            "cer_ci95": [
+              0.2751,
+              0.4816
+            ],
+            "exact_rate": 0.3715,
+            "exact_ci95": [
+              0.2641,
+              0.4888
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2784,
+            "cer_ci95": [
+              0.1989,
+              0.3714
+            ],
+            "exact_rate": 0.4553,
+            "exact_ci95": [
+              0.3668,
+              0.5424
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8992,
+            "cer_ci95": [
+              0.7225,
+              0.9937
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2175,
+            "cer_ci95": [
+              0.1486,
+              0.2937
+            ],
+            "exact_rate": 0.5615,
+            "exact_ci95": [
+              0.4512,
+              0.6667
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.318,
+          "cer_ci95": [
+            0.2712,
+            0.3658
+          ],
+          "exact_rate": 0.4395,
+          "exact_ci95": [
+            0.3852,
+            0.4949
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3003,
+            "cer_ci95": [
+              0.2103,
+              0.3943
+            ],
+            "exact_rate": 0.419,
+            "exact_ci95": [
+              0.3079,
+              0.5344
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3745,
+            "cer_ci95": [
+              0.2712,
+              0.4774
+            ],
+            "exact_rate": 0.3855,
+            "exact_ci95": [
+              0.2747,
+              0.5043
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.256,
+            "cer_ci95": [
+              0.1797,
+              0.3443
+            ],
+            "exact_rate": 0.4609,
+            "exact_ci95": [
+              0.368,
+              0.5559
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8954,
+            "cer_ci95": [
+              0.7378,
+              0.9831
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.1993,
+            "cer_ci95": [
+              0.1308,
+              0.2765
+            ],
+            "exact_rate": 0.5922,
+            "exact_ci95": [
+              0.4765,
+              0.6977
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3886,
+          "cer_ci95": [
+            0.3374,
+            0.4417
+          ],
+          "exact_rate": 0.3546,
+          "exact_ci95": [
+            0.3019,
+            0.4085
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3734,
+            "cer_ci95": [
+              0.2661,
+              0.478
+            ],
+            "exact_rate": 0.3715,
+            "exact_ci95": [
+              0.2618,
+              0.4893
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4294,
+            "cer_ci95": [
+              0.3239,
+              0.5321
+            ],
+            "exact_rate": 0.3017,
+            "exact_ci95": [
+              0.1943,
+              0.4197
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3435,
+            "cer_ci95": [
+              0.2558,
+              0.4416
+            ],
+            "exact_rate": 0.3603,
+            "exact_ci95": [
+              0.2704,
+              0.4583
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8896,
+            "cer_ci95": [
+              0.7284,
+              0.9786
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2851,
+            "cer_ci95": [
+              0.1987,
+              0.3887
+            ],
+            "exact_rate": 0.4665,
+            "exact_ci95": [
+              0.3599,
+              0.5687
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.322,
+          "cer_ci95": [
+            0.2743,
+            0.3691
+          ],
+          "exact_rate": 0.4382,
+          "exact_ci95": [
+            0.3862,
+            0.4926
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3073,
+            "cer_ci95": [
+              0.2157,
+              0.4036
+            ],
+            "exact_rate": 0.419,
+            "exact_ci95": [
+              0.3115,
+              0.533
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3782,
+            "cer_ci95": [
+              0.2739,
+              0.4807
+            ],
+            "exact_rate": 0.3771,
+            "exact_ci95": [
+              0.2668,
+              0.4986
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2574,
+            "cer_ci95": [
+              0.1804,
+              0.3486
+            ],
+            "exact_rate": 0.4749,
+            "exact_ci95": [
+              0.3808,
+              0.5677
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8904,
+            "cer_ci95": [
+              0.7237,
+              0.9829
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2055,
+            "cer_ci95": [
+              0.1369,
+              0.2813
+            ],
+            "exact_rate": 0.581,
+            "exact_ci95": [
+              0.4735,
+              0.6799
+            ]
+          }
+        }
+      }
+    },
+    "dim": {
+      "ag41_despeckle|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4715,
+          "cer_ci95": [
+            0.4257,
+            0.519
+          ],
+          "exact_rate": 0.2368,
+          "exact_ci95": [
+            0.2005,
+            0.2745
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4675,
+            "cer_ci95": [
+              0.3748,
+              0.5572
+            ],
+            "exact_rate": 0.243,
+            "exact_ci95": [
+              0.173,
+              0.3168
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5307,
+            "cer_ci95": [
+              0.4183,
+              0.6339
+            ],
+            "exact_rate": 0.1955,
+            "exact_ci95": [
+              0.129,
+              0.2741
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3942,
+            "cer_ci95": [
+              0.3193,
+              0.4758
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.2101,
+              0.3547
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9435,
+            "cer_ci95": [
+              0.8707,
+              0.9912
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3777,
+            "cer_ci95": [
+              0.296,
+              0.4645
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.2016,
+              0.3609
+            ]
+          }
+        }
+      },
+      "ag41|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3666,
+          "cer_ci95": [
+            0.3192,
+            0.4171
+          ],
+          "exact_rate": 0.3349,
+          "exact_ci95": [
+            0.2895,
+            0.38
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3635,
+            "cer_ci95": [
+              0.274,
+              0.4525
+            ],
+            "exact_rate": 0.3464,
+            "exact_ci95": [
+              0.2544,
+              0.4453
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4246,
+            "cer_ci95": [
+              0.3151,
+              0.5312
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.1889,
+              0.388
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2821,
+            "cer_ci95": [
+              0.2106,
+              0.3715
+            ],
+            "exact_rate": 0.3911,
+            "exact_ci95": [
+              0.3067,
+              0.4762
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9118,
+            "cer_ci95": [
+              0.7472,
+              0.9974
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2622,
+            "cer_ci95": [
+              0.1958,
+              0.3424
+            ],
+            "exact_rate": 0.3939,
+            "exact_ci95": [
+              0.3113,
+              0.4686
+            ]
+          }
+        }
+      },
+      "ag41|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4056,
+          "cer_ci95": [
+            0.3591,
+            0.4548
+          ],
+          "exact_rate": 0.2849,
+          "exact_ci95": [
+            0.2444,
+            0.3255
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3783,
+            "cer_ci95": [
+              0.2793,
+              0.4761
+            ],
+            "exact_rate": 0.3184,
+            "exact_ci95": [
+              0.2393,
+              0.4023
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4746,
+            "cer_ci95": [
+              0.3657,
+              0.5805
+            ],
+            "exact_rate": 0.2374,
+            "exact_ci95": [
+              0.1573,
+              0.3259
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3338,
+            "cer_ci95": [
+              0.2587,
+              0.4189
+            ],
+            "exact_rate": 0.3073,
+            "exact_ci95": [
+              0.2306,
+              0.3909
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9388,
+            "cer_ci95": [
+              0.8231,
+              1.0
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3047,
+            "cer_ci95": [
+              0.2424,
+              0.3785
+            ],
+            "exact_rate": 0.3408,
+            "exact_ci95": [
+              0.2681,
+              0.4081
+            ]
+          }
+        }
+      },
+      "ag41|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3549,
+          "cer_ci95": [
+            0.3079,
+            0.4055
+          ],
+          "exact_rate": 0.3493,
+          "exact_ci95": [
+            0.3012,
+            0.397
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3452,
+            "cer_ci95": [
+              0.2517,
+              0.4389
+            ],
+            "exact_rate": 0.3352,
+            "exact_ci95": [
+              0.2368,
+              0.4411
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3946,
+            "cer_ci95": [
+              0.2835,
+              0.5026
+            ],
+            "exact_rate": 0.3184,
+            "exact_ci95": [
+              0.2217,
+              0.4207
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2962,
+            "cer_ci95": [
+              0.2185,
+              0.3858
+            ],
+            "exact_rate": 0.3883,
+            "exact_ci95": [
+              0.297,
+              0.482
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9114,
+            "cer_ci95": [
+              0.7521,
+              0.994
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2466,
+            "cer_ci95": [
+              0.1743,
+              0.3301
+            ],
+            "exact_rate": 0.4358,
+            "exact_ci95": [
+              0.3369,
+              0.5327
+            ]
+          }
+        }
+      },
+      "ag41|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5864,
+          "cer_ci95": [
+            0.5438,
+            0.6279
+          ],
+          "exact_rate": 0.1546,
+          "exact_ci95": [
+            0.128,
+            0.1823
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5954,
+            "cer_ci95": [
+              0.5061,
+              0.6777
+            ],
+            "exact_rate": 0.1536,
+            "exact_ci95": [
+              0.1035,
+              0.2102
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6338,
+            "cer_ci95": [
+              0.5378,
+              0.7219
+            ],
+            "exact_rate": 0.1341,
+            "exact_ci95": [
+              0.0818,
+              0.1994
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5209,
+            "cer_ci95": [
+              0.4522,
+              0.5923
+            ],
+            "exact_rate": 0.1927,
+            "exact_ci95": [
+              0.1384,
+              0.25
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9527,
+            "cer_ci95": [
+              0.8963,
+              0.9894
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5053,
+            "cer_ci95": [
+              0.4277,
+              0.5885
+            ],
+            "exact_rate": 0.1732,
+            "exact_ci95": [
+              0.1175,
+              0.2358
+            ]
+          }
+        }
+      },
+      "ag61|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4118,
+          "cer_ci95": [
+            0.3664,
+            0.4603
+          ],
+          "exact_rate": 0.2711,
+          "exact_ci95": [
+            0.2292,
+            0.3128
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3815,
+            "cer_ci95": [
+              0.2894,
+              0.4749
+            ],
+            "exact_rate": 0.3128,
+            "exact_ci95": [
+              0.2234,
+              0.4084
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4507,
+            "cer_ci95": [
+              0.3473,
+              0.546
+            ],
+            "exact_rate": 0.2318,
+            "exact_ci95": [
+              0.1491,
+              0.3229
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3538,
+            "cer_ci95": [
+              0.2775,
+              0.4365
+            ],
+            "exact_rate": 0.3045,
+            "exact_ci95": [
+              0.2244,
+              0.3838
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.942,
+            "cer_ci95": [
+              0.8664,
+              0.9881
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.331,
+            "cer_ci95": [
+              0.2621,
+              0.41
+            ],
+            "exact_rate": 0.3017,
+            "exact_ci95": [
+              0.2247,
+              0.3798
+            ]
+          }
+        }
+      },
+      "ag61|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4242,
+          "cer_ci95": [
+            0.3775,
+            0.4745
+          ],
+          "exact_rate": 0.2612,
+          "exact_ci95": [
+            0.2198,
+            0.3012
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3955,
+            "cer_ci95": [
+              0.2979,
+              0.4875
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.2012,
+              0.3706
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4751,
+            "cer_ci95": [
+              0.3688,
+              0.5763
+            ],
+            "exact_rate": 0.2151,
+            "exact_ci95": [
+              0.1362,
+              0.3032
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3654,
+            "cer_ci95": [
+              0.2872,
+              0.4504
+            ],
+            "exact_rate": 0.2989,
+            "exact_ci95": [
+              0.2235,
+              0.3795
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9236,
+            "cer_ci95": [
+              0.8153,
+              0.9881
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.338,
+            "cer_ci95": [
+              0.2655,
+              0.4226
+            ],
+            "exact_rate": 0.3101,
+            "exact_ci95": [
+              0.2388,
+              0.378
+            ]
+          }
+        }
+      },
+      "ag61|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4082,
+          "cer_ci95": [
+            0.3609,
+            0.458
+          ],
+          "exact_rate": 0.2895,
+          "exact_ci95": [
+            0.2458,
+            0.3329
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.379,
+            "cer_ci95": [
+              0.2791,
+              0.4785
+            ],
+            "exact_rate": 0.3184,
+            "exact_ci95": [
+              0.2242,
+              0.4209
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4476,
+            "cer_ci95": [
+              0.3428,
+              0.5502
+            ],
+            "exact_rate": 0.2486,
+            "exact_ci95": [
+              0.1587,
+              0.3428
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3523,
+            "cer_ci95": [
+              0.2726,
+              0.4403
+            ],
+            "exact_rate": 0.3212,
+            "exact_ci95": [
+              0.2422,
+              0.4089
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9109,
+            "cer_ci95": [
+              0.7751,
+              0.9866
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3305,
+            "cer_ci95": [
+              0.2555,
+              0.4162
+            ],
+            "exact_rate": 0.3324,
+            "exact_ci95": [
+              0.2441,
+              0.4176
+            ]
+          }
+        }
+      },
+      "ag61|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5619,
+          "cer_ci95": [
+            0.5171,
+            0.6089
+          ],
+          "exact_rate": 0.1776,
+          "exact_ci95": [
+            0.1432,
+            0.2113
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5579,
+            "cer_ci95": [
+              0.4553,
+              0.6542
+            ],
+            "exact_rate": 0.1983,
+            "exact_ci95": [
+              0.1226,
+              0.2753
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6165,
+            "cer_ci95": [
+              0.5111,
+              0.7104
+            ],
+            "exact_rate": 0.1425,
+            "exact_ci95": [
+              0.0824,
+              0.2108
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4915,
+            "cer_ci95": [
+              0.4234,
+              0.5653
+            ],
+            "exact_rate": 0.2151,
+            "exact_ci95": [
+              0.151,
+              0.2875
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9526,
+            "cer_ci95": [
+              0.9042,
+              0.9885
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4857,
+            "cer_ci95": [
+              0.3979,
+              0.5831
+            ],
+            "exact_rate": 0.1983,
+            "exact_ci95": [
+              0.1331,
+              0.268
+            ]
+          }
+        }
+      },
+      "ag81|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.4809,
+          "cer_ci95": [
+            0.4372,
+            0.5286
+          ],
+          "exact_rate": 0.2086,
+          "exact_ci95": [
+            0.1679,
+            0.2508
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4511,
+            "cer_ci95": [
+              0.3549,
+              0.5465
+            ],
+            "exact_rate": 0.2514,
+            "exact_ci95": [
+              0.1609,
+              0.348
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.527,
+            "cer_ci95": [
+              0.4245,
+              0.6228
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.096,
+              0.25
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4241,
+            "cer_ci95": [
+              0.3429,
+              0.5091
+            ],
+            "exact_rate": 0.2263,
+            "exact_ci95": [
+              0.1533,
+              0.3036
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9408,
+            "cer_ci95": [
+              0.846,
+              0.9927
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4085,
+            "cer_ci95": [
+              0.336,
+              0.4869
+            ],
+            "exact_rate": 0.2402,
+            "exact_ci95": [
+              0.1573,
+              0.3219
+            ]
+          }
+        }
+      },
+      "ag81|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.468,
+          "cer_ci95": [
+            0.4227,
+            0.5162
+          ],
+          "exact_rate": 0.2224,
+          "exact_ci95": [
+            0.1833,
+            0.2612
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4374,
+            "cer_ci95": [
+              0.3383,
+              0.536
+            ],
+            "exact_rate": 0.2486,
+            "exact_ci95": [
+              0.1622,
+              0.3456
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5146,
+            "cer_ci95": [
+              0.4051,
+              0.6172
+            ],
+            "exact_rate": 0.1816,
+            "exact_ci95": [
+              0.1105,
+              0.2651
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4092,
+            "cer_ci95": [
+              0.3285,
+              0.4927
+            ],
+            "exact_rate": 0.2374,
+            "exact_ci95": [
+              0.157,
+              0.3241
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9301,
+            "cer_ci95": [
+              0.823,
+              0.9918
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3974,
+            "cer_ci95": [
+              0.3277,
+              0.4782
+            ],
+            "exact_rate": 0.2765,
+            "exact_ci95": [
+              0.2139,
+              0.3425
+            ]
+          }
+        }
+      },
+      "ag81|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.461,
+          "cer_ci95": [
+            0.4147,
+            0.5105
+          ],
+          "exact_rate": 0.2263,
+          "exact_ci95": [
+            0.185,
+            0.2675
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4422,
+            "cer_ci95": [
+              0.3386,
+              0.539
+            ],
+            "exact_rate": 0.2542,
+            "exact_ci95": [
+              0.1604,
+              0.3488
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.498,
+            "cer_ci95": [
+              0.3954,
+              0.596
+            ],
+            "exact_rate": 0.1816,
+            "exact_ci95": [
+              0.1084,
+              0.2629
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4101,
+            "cer_ci95": [
+              0.3265,
+              0.5005
+            ],
+            "exact_rate": 0.2402,
+            "exact_ci95": [
+              0.1598,
+              0.3351
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9334,
+            "cer_ci95": [
+              0.8292,
+              0.9934
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3777,
+            "cer_ci95": [
+              0.3,
+              0.4687
+            ],
+            "exact_rate": 0.2849,
+            "exact_ci95": [
+              0.2023,
+              0.3707
+            ]
+          }
+        }
+      },
+      "ag81|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5919,
+          "cer_ci95": [
+            0.5499,
+            0.6371
+          ],
+          "exact_rate": 0.15,
+          "exact_ci95": [
+            0.1193,
+            0.183
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5663,
+            "cer_ci95": [
+              0.4655,
+              0.6621
+            ],
+            "exact_rate": 0.1955,
+            "exact_ci95": [
+              0.1167,
+              0.2782
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6408,
+            "cer_ci95": [
+              0.5469,
+              0.7272
+            ],
+            "exact_rate": 0.1201,
+            "exact_ci95": [
+              0.0658,
+              0.1843
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5324,
+            "cer_ci95": [
+              0.4605,
+              0.6076
+            ],
+            "exact_rate": 0.1704,
+            "exact_ci95": [
+              0.1171,
+              0.2314
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9701,
+            "cer_ci95": [
+              0.9394,
+              0.9937
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5354,
+            "cer_ci95": [
+              0.4523,
+              0.6197
+            ],
+            "exact_rate": 0.1508,
+            "exact_ci95": [
+              0.0981,
+              0.2099
+            ]
+          }
+        }
+      },
+      "color_div31|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3536,
+          "cer_ci95": [
+            0.3068,
+            0.4031
+          ],
+          "exact_rate": 0.3967,
+          "exact_ci95": [
+            0.3454,
+            0.4497
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.349,
+            "cer_ci95": [
+              0.2523,
+              0.4465
+            ],
+            "exact_rate": 0.405,
+            "exact_ci95": [
+              0.2994,
+              0.5166
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3958,
+            "cer_ci95": [
+              0.2909,
+              0.5006
+            ],
+            "exact_rate": 0.3603,
+            "exact_ci95": [
+              0.2488,
+              0.4788
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2789,
+            "cer_ci95": [
+              0.2018,
+              0.3666
+            ],
+            "exact_rate": 0.4358,
+            "exact_ci95": [
+              0.3412,
+              0.5283
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9003,
+            "cer_ci95": [
+              0.7211,
+              0.9926
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2564,
+            "cer_ci95": [
+              0.1835,
+              0.3403
+            ],
+            "exact_rate": 0.4749,
+            "exact_ci95": [
+              0.3679,
+              0.5694
+            ]
+          }
+        }
+      },
+      "color_div31|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.347,
+          "cer_ci95": [
+            0.2976,
+            0.3973
+          ],
+          "exact_rate": 0.4243,
+          "exact_ci95": [
+            0.3717,
+            0.4773
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3402,
+            "cer_ci95": [
+              0.2393,
+              0.4398
+            ],
+            "exact_rate": 0.4162,
+            "exact_ci95": [
+              0.3115,
+              0.5231
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3904,
+            "cer_ci95": [
+              0.2761,
+              0.5044
+            ],
+            "exact_rate": 0.3939,
+            "exact_ci95": [
+              0.2775,
+              0.5125
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2731,
+            "cer_ci95": [
+              0.1981,
+              0.3612
+            ],
+            "exact_rate": 0.4553,
+            "exact_ci95": [
+              0.3555,
+              0.5508
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9115,
+            "cer_ci95": [
+              0.7559,
+              0.9969
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2454,
+            "cer_ci95": [
+              0.1754,
+              0.3289
+            ],
+            "exact_rate": 0.5307,
+            "exact_ci95": [
+              0.4286,
+              0.6239
+            ]
+          }
+        }
+      },
+      "color_div31|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3727,
+          "cer_ci95": [
+            0.324,
+            0.4227
+          ],
+          "exact_rate": 0.3829,
+          "exact_ci95": [
+            0.3331,
+            0.4344
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3683,
+            "cer_ci95": [
+              0.267,
+              0.4667
+            ],
+            "exact_rate": 0.3827,
+            "exact_ci95": [
+              0.2815,
+              0.4945
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4083,
+            "cer_ci95": [
+              0.2982,
+              0.5168
+            ],
+            "exact_rate": 0.352,
+            "exact_ci95": [
+              0.2447,
+              0.4663
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3099,
+            "cer_ci95": [
+              0.2282,
+              0.4005
+            ],
+            "exact_rate": 0.405,
+            "exact_ci95": [
+              0.3201,
+              0.4972
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9152,
+            "cer_ci95": [
+              0.7649,
+              0.994
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2707,
+            "cer_ci95": [
+              0.1944,
+              0.3584
+            ],
+            "exact_rate": 0.4832,
+            "exact_ci95": [
+              0.3798,
+              0.5755
+            ]
+          }
+        }
+      },
+      "color_div31|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.403,
+          "cer_ci95": [
+            0.3513,
+            0.4578
+          ],
+          "exact_rate": 0.3684,
+          "exact_ci95": [
+            0.3175,
+            0.4202
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3925,
+            "cer_ci95": [
+              0.2831,
+              0.5004
+            ],
+            "exact_rate": 0.3771,
+            "exact_ci95": [
+              0.2696,
+              0.4906
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4762,
+            "cer_ci95": [
+              0.3562,
+              0.592
+            ],
+            "exact_rate": 0.324,
+            "exact_ci95": [
+              0.2267,
+              0.4299
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3178,
+            "cer_ci95": [
+              0.2384,
+              0.4083
+            ],
+            "exact_rate": 0.3966,
+            "exact_ci95": [
+              0.307,
+              0.4884
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9333,
+            "cer_ci95": [
+              0.8134,
+              0.9963
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2952,
+            "cer_ci95": [
+              0.2099,
+              0.394
+            ],
+            "exact_rate": 0.4609,
+            "exact_ci95": [
+              0.3553,
+              0.5538
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3443,
+          "cer_ci95": [
+            0.2975,
+            0.3936
+          ],
+          "exact_rate": 0.4039,
+          "exact_ci95": [
+            0.353,
+            0.4575
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3298,
+            "cer_ci95": [
+              0.2318,
+              0.4266
+            ],
+            "exact_rate": 0.405,
+            "exact_ci95": [
+              0.2951,
+              0.5247
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.396,
+            "cer_ci95": [
+              0.2884,
+              0.5017
+            ],
+            "exact_rate": 0.3547,
+            "exact_ci95": [
+              0.2514,
+              0.4661
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2737,
+            "cer_ci95": [
+              0.2,
+              0.3587
+            ],
+            "exact_rate": 0.4358,
+            "exact_ci95": [
+              0.3408,
+              0.5287
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.889,
+            "cer_ci95": [
+              0.7196,
+              0.9855
+            ],
+            "exact_rate": 0.0455,
+            "exact_ci95": [
+              0.0,
+              0.1395
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2436,
+            "cer_ci95": [
+              0.1756,
+              0.3202
+            ],
+            "exact_rate": 0.5084,
+            "exact_ci95": [
+              0.4043,
+              0.5984
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3445,
+          "cer_ci95": [
+            0.2973,
+            0.3922
+          ],
+          "exact_rate": 0.4099,
+          "exact_ci95": [
+            0.3603,
+            0.4606
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3366,
+            "cer_ci95": [
+              0.2466,
+              0.4298
+            ],
+            "exact_rate": 0.3883,
+            "exact_ci95": [
+              0.2843,
+              0.4959
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3999,
+            "cer_ci95": [
+              0.2938,
+              0.5016
+            ],
+            "exact_rate": 0.3715,
+            "exact_ci95": [
+              0.2604,
+              0.4828
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2637,
+            "cer_ci95": [
+              0.1907,
+              0.3496
+            ],
+            "exact_rate": 0.4637,
+            "exact_ci95": [
+              0.3722,
+              0.5523
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9011,
+            "cer_ci95": [
+              0.7379,
+              0.9887
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2408,
+            "cer_ci95": [
+              0.1733,
+              0.3165
+            ],
+            "exact_rate": 0.5112,
+            "exact_ci95": [
+              0.4119,
+              0.6005
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3719,
+          "cer_ci95": [
+            0.3239,
+            0.4234
+          ],
+          "exact_rate": 0.3803,
+          "exact_ci95": [
+            0.3312,
+            0.4314
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3567,
+            "cer_ci95": [
+              0.2578,
+              0.4523
+            ],
+            "exact_rate": 0.3939,
+            "exact_ci95": [
+              0.2912,
+              0.5078
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4198,
+            "cer_ci95": [
+              0.307,
+              0.5292
+            ],
+            "exact_rate": 0.3408,
+            "exact_ci95": [
+              0.2364,
+              0.4511
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3143,
+            "cer_ci95": [
+              0.2348,
+              0.4046
+            ],
+            "exact_rate": 0.3855,
+            "exact_ci95": [
+              0.299,
+              0.4788
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9093,
+            "cer_ci95": [
+              0.7547,
+              0.9907
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2648,
+            "cer_ci95": [
+              0.1858,
+              0.3546
+            ],
+            "exact_rate": 0.4888,
+            "exact_ci95": [
+              0.3746,
+              0.5894
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.3586,
+          "cer_ci95": [
+            0.3087,
+            0.4121
+          ],
+          "exact_rate": 0.3862,
+          "exact_ci95": [
+            0.3358,
+            0.4389
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.3529,
+            "cer_ci95": [
+              0.2507,
+              0.4564
+            ],
+            "exact_rate": 0.3855,
+            "exact_ci95": [
+              0.2797,
+              0.4959
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4277,
+            "cer_ci95": [
+              0.3062,
+              0.5467
+            ],
+            "exact_rate": 0.3575,
+            "exact_ci95": [
+              0.2494,
+              0.4746
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2749,
+            "cer_ci95": [
+              0.2007,
+              0.3622
+            ],
+            "exact_rate": 0.3966,
+            "exact_ci95": [
+              0.3095,
+              0.4824
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9296,
+            "cer_ci95": [
+              0.811,
+              0.9944
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.2386,
+            "cer_ci95": [
+              0.1633,
+              0.3254
+            ],
+            "exact_rate": 0.4944,
+            "exact_ci95": [
+              0.3909,
+              0.5884
+            ]
+          }
+        }
+      }
+    },
+    "both": {
+      "ag41_despeckle|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7577,
+          "cer_ci95": [
+            0.7207,
+            0.7956
+          ],
+          "exact_rate": 0.0757,
+          "exact_ci95": [
+            0.0571,
+            0.0964
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8138,
+            "cer_ci95": [
+              0.74,
+              0.877
+            ],
+            "exact_rate": 0.0642,
+            "exact_ci95": [
+              0.0303,
+              0.1042
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7146,
+            "cer_ci95": [
+              0.6266,
+              0.8007
+            ],
+            "exact_rate": 0.081,
+            "exact_ci95": [
+              0.0393,
+              0.1295
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6939,
+            "cer_ci95": [
+              0.6139,
+              0.7741
+            ],
+            "exact_rate": 0.0978,
+            "exact_ci95": [
+              0.0563,
+              0.1464
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9416,
+            "cer_ci95": [
+              0.8401,
+              0.9957
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7634,
+            "cer_ci95": [
+              0.6965,
+              0.8263
+            ],
+            "exact_rate": 0.0726,
+            "exact_ci95": [
+              0.0451,
+              0.104
+            ]
+          }
+        }
+      },
+      "ag41|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6293,
+          "cer_ci95": [
+            0.5842,
+            0.6734
+          ],
+          "exact_rate": 0.1586,
+          "exact_ci95": [
+            0.1251,
+            0.1958
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6945,
+            "cer_ci95": [
+              0.6148,
+              0.7711
+            ],
+            "exact_rate": 0.1229,
+            "exact_ci95": [
+              0.0692,
+              0.1849
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5981,
+            "cer_ci95": [
+              0.4928,
+              0.6988
+            ],
+            "exact_rate": 0.1648,
+            "exact_ci95": [
+              0.0942,
+              0.246
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5486,
+            "cer_ci95": [
+              0.4641,
+              0.6356
+            ],
+            "exact_rate": 0.2095,
+            "exact_ci95": [
+              0.1285,
+              0.298
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.917,
+            "cer_ci95": [
+              0.7501,
+              1.0
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6053,
+            "cer_ci95": [
+              0.5334,
+              0.6785
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.1138,
+              0.2233
+            ]
+          }
+        }
+      },
+      "ag41|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6963,
+          "cer_ci95": [
+            0.6556,
+            0.7368
+          ],
+          "exact_rate": 0.1118,
+          "exact_ci95": [
+            0.0871,
+            0.1391
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.75,
+            "cer_ci95": [
+              0.6755,
+              0.8184
+            ],
+            "exact_rate": 0.0838,
+            "exact_ci95": [
+              0.0423,
+              0.1331
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6552,
+            "cer_ci95": [
+              0.557,
+              0.7532
+            ],
+            "exact_rate": 0.1313,
+            "exact_ci95": [
+              0.0694,
+              0.2073
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6316,
+            "cer_ci95": [
+              0.5525,
+              0.7126
+            ],
+            "exact_rate": 0.1369,
+            "exact_ci95": [
+              0.0836,
+              0.1935
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9345,
+            "cer_ci95": [
+              0.8146,
+              0.999
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6898,
+            "cer_ci95": [
+              0.6292,
+              0.7514
+            ],
+            "exact_rate": 0.1201,
+            "exact_ci95": [
+              0.0843,
+              0.159
+            ]
+          }
+        }
+      },
+      "ag41|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6856,
+          "cer_ci95": [
+            0.642,
+            0.7296
+          ],
+          "exact_rate": 0.1408,
+          "exact_ci95": [
+            0.1099,
+            0.1735
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7276,
+            "cer_ci95": [
+              0.6447,
+              0.8019
+            ],
+            "exact_rate": 0.1089,
+            "exact_ci95": [
+              0.0535,
+              0.1744
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6279,
+            "cer_ci95": [
+              0.5311,
+              0.7296
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.1011,
+              0.2413
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6271,
+            "cer_ci95": [
+              0.5301,
+              0.7257
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.0969,
+              0.2419
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9191,
+            "cer_ci95": [
+              0.7741,
+              0.997
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7026,
+            "cer_ci95": [
+              0.6365,
+              0.7699
+            ],
+            "exact_rate": 0.1453,
+            "exact_ci95": [
+              0.0935,
+              0.1967
+            ]
+          }
+        }
+      },
+      "ag41|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.8043,
+          "cer_ci95": [
+            0.7719,
+            0.8365
+          ],
+          "exact_rate": 0.05,
+          "exact_ci95": [
+            0.0354,
+            0.0663
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8175,
+            "cer_ci95": [
+              0.7489,
+              0.8783
+            ],
+            "exact_rate": 0.0503,
+            "exact_ci95": [
+              0.0177,
+              0.0882
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7981,
+            "cer_ci95": [
+              0.7265,
+              0.8677
+            ],
+            "exact_rate": 0.0642,
+            "exact_ci95": [
+              0.0285,
+              0.1062
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7547,
+            "cer_ci95": [
+              0.684,
+              0.8222
+            ],
+            "exact_rate": 0.0615,
+            "exact_ci95": [
+              0.0334,
+              0.0942
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9723,
+            "cer_ci95": [
+              0.9398,
+              0.9937
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8057,
+            "cer_ci95": [
+              0.7462,
+              0.8638
+            ],
+            "exact_rate": 0.0363,
+            "exact_ci95": [
+              0.0184,
+              0.0572
+            ]
+          }
+        }
+      },
+      "ag61|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6482,
+          "cer_ci95": [
+            0.6042,
+            0.6907
+          ],
+          "exact_rate": 0.1388,
+          "exact_ci95": [
+            0.1093,
+            0.17
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.676,
+            "cer_ci95": [
+              0.5892,
+              0.7553
+            ],
+            "exact_rate": 0.1397,
+            "exact_ci95": [
+              0.0836,
+              0.2012
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6284,
+            "cer_ci95": [
+              0.5295,
+              0.7259
+            ],
+            "exact_rate": 0.1536,
+            "exact_ci95": [
+              0.0841,
+              0.2326
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5837,
+            "cer_ci95": [
+              0.5077,
+              0.6648
+            ],
+            "exact_rate": 0.1592,
+            "exact_ci95": [
+              0.0964,
+              0.2288
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9417,
+            "cer_ci95": [
+              0.8294,
+              1.0
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6326,
+            "cer_ci95": [
+              0.5622,
+              0.7018
+            ],
+            "exact_rate": 0.1369,
+            "exact_ci95": [
+              0.0913,
+              0.1841
+            ]
+          }
+        }
+      },
+      "ag61|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6944,
+          "cer_ci95": [
+            0.652,
+            0.7371
+          ],
+          "exact_rate": 0.1138,
+          "exact_ci95": [
+            0.0867,
+            0.1426
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7487,
+            "cer_ci95": [
+              0.6674,
+              0.8233
+            ],
+            "exact_rate": 0.0838,
+            "exact_ci95": [
+              0.0326,
+              0.1412
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6533,
+            "cer_ci95": [
+              0.5548,
+              0.7489
+            ],
+            "exact_rate": 0.1257,
+            "exact_ci95": [
+              0.0646,
+              0.1905
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6287,
+            "cer_ci95": [
+              0.5424,
+              0.7175
+            ],
+            "exact_rate": 0.1564,
+            "exact_ci95": [
+              0.0942,
+              0.2212
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9329,
+            "cer_ci95": [
+              0.8085,
+              0.9983
+            ],
+            "exact_rate": 0.0227,
+            "exact_ci95": [
+              0.0,
+              0.0698
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6884,
+            "cer_ci95": [
+              0.6148,
+              0.7615
+            ],
+            "exact_rate": 0.1117,
+            "exact_ci95": [
+              0.0708,
+              0.1531
+            ]
+          }
+        }
+      },
+      "ag61|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7092,
+          "cer_ci95": [
+            0.6689,
+            0.7495
+          ],
+          "exact_rate": 0.1118,
+          "exact_ci95": [
+            0.0855,
+            0.1405
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7439,
+            "cer_ci95": [
+              0.6647,
+              0.8156
+            ],
+            "exact_rate": 0.0978,
+            "exact_ci95": [
+              0.0436,
+              0.1629
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6595,
+            "cer_ci95": [
+              0.5616,
+              0.7571
+            ],
+            "exact_rate": 0.1313,
+            "exact_ci95": [
+              0.0732,
+              0.2016
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.658,
+            "cer_ci95": [
+              0.5763,
+              0.7449
+            ],
+            "exact_rate": 0.1453,
+            "exact_ci95": [
+              0.086,
+              0.2098
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.929,
+            "cer_ci95": [
+              0.8124,
+              0.9947
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7214,
+            "cer_ci95": [
+              0.6591,
+              0.7862
+            ],
+            "exact_rate": 0.1006,
+            "exact_ci95": [
+              0.063,
+              0.138
+            ]
+          }
+        }
+      },
+      "ag61|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7984,
+          "cer_ci95": [
+            0.7653,
+            0.8307
+          ],
+          "exact_rate": 0.0579,
+          "exact_ci95": [
+            0.0423,
+            0.0754
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8245,
+            "cer_ci95": [
+              0.7493,
+              0.8894
+            ],
+            "exact_rate": 0.0615,
+            "exact_ci95": [
+              0.0237,
+              0.1047
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7751,
+            "cer_ci95": [
+              0.6991,
+              0.847
+            ],
+            "exact_rate": 0.0559,
+            "exact_ci95": [
+              0.0253,
+              0.0943
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.752,
+            "cer_ci95": [
+              0.6831,
+              0.8201
+            ],
+            "exact_rate": 0.0754,
+            "exact_ci95": [
+              0.0402,
+              0.1148
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9467,
+            "cer_ci95": [
+              0.8698,
+              0.9923
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8057,
+            "cer_ci95": [
+              0.7496,
+              0.8596
+            ],
+            "exact_rate": 0.0503,
+            "exact_ci95": [
+              0.0282,
+              0.0741
+            ]
+          }
+        }
+      },
+      "ag81|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6822,
+          "cer_ci95": [
+            0.6431,
+            0.7207
+          ],
+          "exact_rate": 0.1033,
+          "exact_ci95": [
+            0.0762,
+            0.1318
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6942,
+            "cer_ci95": [
+              0.6181,
+              0.7645
+            ],
+            "exact_rate": 0.0978,
+            "exact_ci95": [
+              0.0513,
+              0.1512
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6531,
+            "cer_ci95": [
+              0.5616,
+              0.7436
+            ],
+            "exact_rate": 0.1257,
+            "exact_ci95": [
+              0.0575,
+              0.2041
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.638,
+            "cer_ci95": [
+              0.5703,
+              0.7055
+            ],
+            "exact_rate": 0.1089,
+            "exact_ci95": [
+              0.0592,
+              0.1686
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9422,
+            "cer_ci95": [
+              0.8429,
+              0.995
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6797,
+            "cer_ci95": [
+              0.6043,
+              0.7555
+            ],
+            "exact_rate": 0.1061,
+            "exact_ci95": [
+              0.0599,
+              0.1559
+            ]
+          }
+        }
+      },
+      "ag81|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7135,
+          "cer_ci95": [
+            0.6738,
+            0.7528
+          ],
+          "exact_rate": 0.0974,
+          "exact_ci95": [
+            0.0722,
+            0.1239
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7452,
+            "cer_ci95": [
+              0.6609,
+              0.8192
+            ],
+            "exact_rate": 0.0838,
+            "exact_ci95": [
+              0.0333,
+              0.1407
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6757,
+            "cer_ci95": [
+              0.5793,
+              0.768
+            ],
+            "exact_rate": 0.1201,
+            "exact_ci95": [
+              0.0619,
+              0.1839
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6645,
+            "cer_ci95": [
+              0.5916,
+              0.7416
+            ],
+            "exact_rate": 0.1229,
+            "exact_ci95": [
+              0.068,
+              0.1847
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9608,
+            "cer_ci95": [
+              0.8963,
+              0.9974
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7079,
+            "cer_ci95": [
+              0.6369,
+              0.7784
+            ],
+            "exact_rate": 0.0866,
+            "exact_ci95": [
+              0.05,
+              0.1274
+            ]
+          }
+        }
+      },
+      "ag81|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7334,
+          "cer_ci95": [
+            0.6946,
+            0.7721
+          ],
+          "exact_rate": 0.0928,
+          "exact_ci95": [
+            0.0683,
+            0.1202
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7612,
+            "cer_ci95": [
+              0.6836,
+              0.8286
+            ],
+            "exact_rate": 0.0782,
+            "exact_ci95": [
+              0.0281,
+              0.1384
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6738,
+            "cer_ci95": [
+              0.58,
+              0.7671
+            ],
+            "exact_rate": 0.1117,
+            "exact_ci95": [
+              0.0568,
+              0.173
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6948,
+            "cer_ci95": [
+              0.6159,
+              0.7766
+            ],
+            "exact_rate": 0.1117,
+            "exact_ci95": [
+              0.0635,
+              0.1689
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9352,
+            "cer_ci95": [
+              0.8241,
+              1.0
+            ],
+            "exact_rate": 0.0114,
+            "exact_ci95": [
+              0.0,
+              0.0349
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.754,
+            "cer_ci95": [
+              0.6853,
+              0.822
+            ],
+            "exact_rate": 0.0894,
+            "exact_ci95": [
+              0.0437,
+              0.1379
+            ]
+          }
+        }
+      },
+      "ag81|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.8119,
+          "cer_ci95": [
+            0.7795,
+            0.8447
+          ],
+          "exact_rate": 0.0586,
+          "exact_ci95": [
+            0.0415,
+            0.0764
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8408,
+            "cer_ci95": [
+              0.7757,
+              0.8978
+            ],
+            "exact_rate": 0.0559,
+            "exact_ci95": [
+              0.0234,
+              0.0948
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7801,
+            "cer_ci95": [
+              0.6952,
+              0.861
+            ],
+            "exact_rate": 0.0726,
+            "exact_ci95": [
+              0.0291,
+              0.1187
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7664,
+            "cer_ci95": [
+              0.7033,
+              0.8312
+            ],
+            "exact_rate": 0.0782,
+            "exact_ci95": [
+              0.0435,
+              0.1165
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9772,
+            "cer_ci95": [
+              0.9486,
+              0.9968
+            ],
+            "exact_rate": 0.0,
+            "exact_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.8197,
+            "cer_ci95": [
+              0.766,
+              0.8719
+            ],
+            "exact_rate": 0.0419,
+            "exact_ci95": [
+              0.02,
+              0.0639
+            ]
+          }
+        }
+      },
+      "color_div31|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5758,
+          "cer_ci95": [
+            0.5292,
+            0.623
+          ],
+          "exact_rate": 0.2257,
+          "exact_ci95": [
+            0.1829,
+            0.2686
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6163,
+            "cer_ci95": [
+              0.5204,
+              0.7021
+            ],
+            "exact_rate": 0.1899,
+            "exact_ci95": [
+              0.114,
+              0.2781
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5466,
+            "cer_ci95": [
+              0.4418,
+              0.6474
+            ],
+            "exact_rate": 0.2346,
+            "exact_ci95": [
+              0.1452,
+              0.3293
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5073,
+            "cer_ci95": [
+              0.4222,
+              0.5949
+            ],
+            "exact_rate": 0.2821,
+            "exact_ci95": [
+              0.2,
+              0.3634
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9023,
+            "cer_ci95": [
+              0.7335,
+              0.9933
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5527,
+            "cer_ci95": [
+              0.4674,
+              0.6351
+            ],
+            "exact_rate": 0.243,
+            "exact_ci95": [
+              0.1671,
+              0.3213
+            ]
+          }
+        }
+      },
+      "color_div31|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6336,
+          "cer_ci95": [
+            0.5882,
+            0.6794
+          ],
+          "exact_rate": 0.1882,
+          "exact_ci95": [
+            0.1513,
+            0.227
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6859,
+            "cer_ci95": [
+              0.596,
+              0.7677
+            ],
+            "exact_rate": 0.1508,
+            "exact_ci95": [
+              0.0816,
+              0.2304
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5991,
+            "cer_ci95": [
+              0.5034,
+              0.6962
+            ],
+            "exact_rate": 0.2235,
+            "exact_ci95": [
+              0.1374,
+              0.3097
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.566,
+            "cer_ci95": [
+              0.4775,
+              0.6547
+            ],
+            "exact_rate": 0.2179,
+            "exact_ci95": [
+              0.1409,
+              0.3021
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9065,
+            "cer_ci95": [
+              0.7428,
+              0.9945
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6162,
+            "cer_ci95": [
+              0.5393,
+              0.6926
+            ],
+            "exact_rate": 0.1983,
+            "exact_ci95": [
+              0.1331,
+              0.2688
+            ]
+          }
+        }
+      },
+      "color_div31|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6838,
+          "cer_ci95": [
+            0.6395,
+            0.7279
+          ],
+          "exact_rate": 0.1546,
+          "exact_ci95": [
+            0.1206,
+            0.1916
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7305,
+            "cer_ci95": [
+              0.6534,
+              0.8029
+            ],
+            "exact_rate": 0.1201,
+            "exact_ci95": [
+              0.0608,
+              0.1931
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6306,
+            "cer_ci95": [
+              0.5313,
+              0.7338
+            ],
+            "exact_rate": 0.1844,
+            "exact_ci95": [
+              0.1014,
+              0.269
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6307,
+            "cer_ci95": [
+              0.5377,
+              0.7266
+            ],
+            "exact_rate": 0.1788,
+            "exact_ci95": [
+              0.1055,
+              0.2551
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9146,
+            "cer_ci95": [
+              0.7625,
+              0.9955
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6868,
+            "cer_ci95": [
+              0.6123,
+              0.7572
+            ],
+            "exact_rate": 0.1648,
+            "exact_ci95": [
+              0.1078,
+              0.2281
+            ]
+          }
+        }
+      },
+      "color_div31|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.7129,
+          "cer_ci95": [
+            0.6724,
+            0.7535
+          ],
+          "exact_rate": 0.1461,
+          "exact_ci95": [
+            0.115,
+            0.1797
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7437,
+            "cer_ci95": [
+              0.6628,
+              0.8195
+            ],
+            "exact_rate": 0.1201,
+            "exact_ci95": [
+              0.0567,
+              0.1962
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6878,
+            "cer_ci95": [
+              0.5876,
+              0.7856
+            ],
+            "exact_rate": 0.162,
+            "exact_ci95": [
+              0.0907,
+              0.2406
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6579,
+            "cer_ci95": [
+              0.5762,
+              0.7434
+            ],
+            "exact_rate": 0.1844,
+            "exact_ci95": [
+              0.1188,
+              0.2513
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9291,
+            "cer_ci95": [
+              0.7863,
+              1.0
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7092,
+            "cer_ci95": [
+              0.6415,
+              0.7759
+            ],
+            "exact_rate": 0.1453,
+            "exact_ci95": [
+              0.093,
+              0.2023
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|bilateral": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5143,
+          "cer_ci95": [
+            0.4705,
+            0.5606
+          ],
+          "exact_rate": 0.2303,
+          "exact_ci95": [
+            0.1889,
+            0.274
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5516,
+            "cer_ci95": [
+              0.4563,
+              0.645
+            ],
+            "exact_rate": 0.1899,
+            "exact_ci95": [
+              0.1101,
+              0.2814
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5188,
+            "cer_ci95": [
+              0.4184,
+              0.6176
+            ],
+            "exact_rate": 0.2263,
+            "exact_ci95": [
+              0.1493,
+              0.3073
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4312,
+            "cer_ci95": [
+              0.3514,
+              0.5124
+            ],
+            "exact_rate": 0.2765,
+            "exact_ci95": [
+              0.1948,
+              0.3629
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.898,
+            "cer_ci95": [
+              0.7357,
+              0.9889
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4612,
+            "cer_ci95": [
+              0.3806,
+              0.5447
+            ],
+            "exact_rate": 0.2765,
+            "exact_ci95": [
+              0.193,
+              0.3623
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|median3": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.5819,
+          "cer_ci95": [
+            0.5355,
+            0.6291
+          ],
+          "exact_rate": 0.2046,
+          "exact_ci95": [
+            0.1656,
+            0.2456
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6241,
+            "cer_ci95": [
+              0.5287,
+              0.7091
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.0976,
+              0.25
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5632,
+            "cer_ci95": [
+              0.4647,
+              0.6615
+            ],
+            "exact_rate": 0.2207,
+            "exact_ci95": [
+              0.1362,
+              0.3081
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.4985,
+            "cer_ci95": [
+              0.4133,
+              0.5837
+            ],
+            "exact_rate": 0.2514,
+            "exact_ci95": [
+              0.1715,
+              0.3316
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.9057,
+            "cer_ci95": [
+              0.7351,
+              0.9939
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5624,
+            "cer_ci95": [
+              0.4853,
+              0.6408
+            ],
+            "exact_rate": 0.2207,
+            "exact_ci95": [
+              0.1522,
+              0.2911
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|nlm": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6576,
+          "cer_ci95": [
+            0.6127,
+            0.7039
+          ],
+          "exact_rate": 0.1579,
+          "exact_ci95": [
+            0.1235,
+            0.195
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7005,
+            "cer_ci95": [
+              0.6171,
+              0.7816
+            ],
+            "exact_rate": 0.1285,
+            "exact_ci95": [
+              0.0659,
+              0.201
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6137,
+            "cer_ci95": [
+              0.51,
+              0.7187
+            ],
+            "exact_rate": 0.1788,
+            "exact_ci95": [
+              0.0972,
+              0.2689
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5976,
+            "cer_ci95": [
+              0.5021,
+              0.6957
+            ],
+            "exact_rate": 0.1816,
+            "exact_ci95": [
+              0.1111,
+              0.2565
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8963,
+            "cer_ci95": [
+              0.7311,
+              0.9878
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6598,
+            "cer_ci95": [
+              0.5888,
+              0.7337
+            ],
+            "exact_rate": 0.1732,
+            "exact_ci95": [
+              0.1108,
+              0.2371
+            ]
+          }
+        }
+      },
+      "tess_lep_otsu|none": {
+        "overall": {
+          "n_fields": 1520,
+          "n_clips": 156,
+          "mean_cer": 0.6665,
+          "cer_ci95": [
+            0.6225,
+            0.7132
+          ],
+          "exact_rate": 0.1612,
+          "exact_ci95": [
+            0.1272,
+            0.1981
+          ]
+        },
+        "by_condition": {
+          "clutter": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.7291,
+            "cer_ci95": [
+              0.6404,
+              0.8094
+            ],
+            "exact_rate": 0.1117,
+            "exact_ci95": [
+              0.0521,
+              0.18
+            ]
+          },
+          "hand": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6223,
+            "cer_ci95": [
+              0.5161,
+              0.7306
+            ],
+            "exact_rate": 0.1983,
+            "exact_ci95": [
+              0.1175,
+              0.2825
+            ]
+          },
+          "keyboard": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.5856,
+            "cer_ci95": [
+              0.4979,
+              0.6751
+            ],
+            "exact_rate": 0.1983,
+            "exact_ci95": [
+              0.1304,
+              0.2684
+            ]
+          },
+          "partial": {
+            "n_fields": 88,
+            "n_clips": 16,
+            "mean_cer": 0.8998,
+            "cer_ci95": [
+              0.7458,
+              0.9848
+            ],
+            "exact_rate": 0.0341,
+            "exact_ci95": [
+              0.0,
+              0.1047
+            ]
+          },
+          "table": {
+            "n_fields": 358,
+            "n_clips": 35,
+            "mean_cer": 0.6716,
+            "cer_ci95": [
+              0.5989,
+              0.744
+            ],
+            "exact_rate": 0.1676,
+            "exact_ci95": [
+              0.1065,
+              0.2304
+            ]
+          }
+        }
+      }
+    }
+  }
+}
