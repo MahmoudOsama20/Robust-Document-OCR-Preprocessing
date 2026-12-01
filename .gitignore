@@ -12,7 +12,9 @@ build/
 .uv_cache/
 
 # Datasets (read-only raw and large derived artifacts)
-data/raw/
+data/raw/*
+# keep the single MIT-licensed sample frame used by Stages 0-1 (~3 MB)
+!data/raw/midv500_sample/
 data/derived/
 
 # OS / Editor

@@ -94,3 +94,84 @@ Implications for the plan:
   (0.41 CER), so its effect is not confounded with geometry errors.
 
 Tests: `uv run pytest -q` -> 17 passed (Windows).
+
+## Stage 3: geometry (2026-12-01)
+
+Run on the **Windows lab machine** (Tesseract 5.4.0.20240606, OpenCV 5.0.0, 1,445 s).
+Module `src/docprep/geometry.py`; script `scripts/stage3_geometry.py` ->
+`results/stage3_summary_dev.json`, `results/stage3_fields_dev.csv`, `results/stage3_frames_dev.csv`.
+Same 1,050 dev frames and 10,113 fields as Stage 2.
+
+Methods:
+- `s3_edge`: Stage 1 quad -> each side re-fitted as a straight line (gradient peaks on
+  profiles across the middle 80% of the side, RANSAC + least squares) -> corners = line
+  intersections -> orientation chosen by masked correlation with the template.
+- `s3_kp`: SIFT keypoints of the template's static design (all annotated personal regions
+  masked) matched to the frame, MAGSAC homography.
+- `s3_best`: per frame, whichever of the two the masked template correlation prefers.
+- `s3_best_ecc`: `s3_best` + ECC homography registration to the masked template.
+
+| Setting | Mean field CER [95% CI] | Exact match |
+| :-- | :-- | :-- |
+| `oracle_color` (annotated corners) | 0.408 [0.383, 0.434] | 35.3% |
+| `detected_color` (Stage 2 automatic) | 0.753 [0.730, 0.775] | 9.1% |
+| `s3_edge` | 0.606 [0.572, 0.638] | 23.6% |
+| `s3_kp` | 0.390 [0.363, 0.418] | 38.8% |
+| **`s3_best`** | **0.383 [0.357, 0.410]** | **39.2%** |
+| `s3_best_ecc` | 0.391 [0.365, 0.416] | 38.0% |
+
+Paired differences (clip-clustered bootstrap; the first two computed from
+`stage3_fields_dev.csv` with `docprep.evaluation.paired_diff`, the rest stored in the summary):
+- `s3_best - detected_color`: -0.371 [-0.396, -0.346]
+- `s3_best - oracle_color`: -0.026 [-0.035, -0.016]. Automatic geometry now matches, and
+  slightly beats, the annotated corners. Per condition: table -0.018, keyboard -0.026,
+  clutter -0.022, partial -0.061 (all CIs below 0), hand -0.010 [-0.037, +0.018].
+  Interpretation: annotated corners are themselves imperfect, most clearly on partial
+  frames where they lie outside the image.
+- `s3_best - s3_kp`: -0.007 [-0.013, -0.001]; `s3_best - s3_edge`: -0.223 [-0.253, -0.195].
+- `s3_best_ecc - s3_best`: +0.008 [+0.005, +0.011]. ECC makes results worse (accepted on
+  40.9% of frames). **Dropped.**
+
+Corner error against annotations (mean of 4 corners, document order):
+
+| Method | Median | Within 5 px | Within 10 px | Failed |
+| :-- | :-- | :-- | :-- | :-- |
+| Stage 1 (`detected`) | 29.0 px | 1.1% | 9.5% | 6.1% |
+| `edge` | 4.3 px | 51.6% | 53.9% | 6.1% |
+| `kp` | 5.0 px | 49.8% | 73.7% | 15.7% |
+| `best` | 4.3 px | 56.1% | 78.3% | 2.6% |
+
+`best` within 10 px by condition: table 98.1%, clutter 91.4%, keyboard 91.0%, hand 81.0%,
+partial 30.0%. Source of `best`: keypoints 711 frames, edges 312, none 27.
+
+Orientation (986 frames with an edge quad): template correlation picks the right corner
+order 77.9% of the time. Tesseract OSD on the rectified card is unsure on 81.2% and right
+on 5.8%, so it is **not usable** on ID cards; the keypoint path needs no orientation step.
+
+Blur gate (variance of Laplacian on the 300 DPI card; "unreadable" = frame CER >= 0.75 under
+`s3_best_ecc`, 19.1% of 997 frames): AUC 0.808. Pre-declared rule (largest dev threshold
+whose rejected frames are >= 75% unreadable) gives **threshold 70.5**: rejects 6.0% of frames,
+75% of them unreadable (mean frame CER 0.851 vs 0.360 for kept frames), catching 23.7% of all
+unreadable frames. Rejected frames by condition: partial 37, hand 15, keyboard 6,
+clutter 5, table 5 (computed from `stage3_frames_dev.csv`). The gate is a re-capture prompt,
+not a fix: most unreadable frames are not blurred and need the photometric stages.
+
+Mean time per frame (Windows, 15 workers in parallel, so per-process times are inflated):
+localize 0.167 s, refine + orientation 1.493 s (includes the Tesseract OSD experiment),
+keypoints 0.642 s, ECC 1.921 s.
+
+Decisions:
+- Geometry frozen as **`s3_best`**: keypoints first choice, edge refinement + template
+  orientation as fallback, chosen per frame by masked template correlation. No ECC.
+- Blur gate threshold 70.5 (variance of Laplacian at 300 DPI), to be re-checked on test.
+- Photometric stages (4-6) start from `s3_best` canvases; reference CER 0.383.
+
+Assumption to report: keypoint localization requires the document type and a template
+image. In MIDV-500 the template is the printed specimen itself; all annotated personal
+regions are masked out, so matching uses only the static design, as a blank specimen would
+in deployment. Document-type classification is out of scope.
+
+`.gitignore` now tracks `data/raw/midv500_sample/` (one MIT-licensed frame, ~3 MB), so
+Stages 0-1 are reproducible from a clone.
+
+Tests: `uv run pytest -q` -> 21 passed.

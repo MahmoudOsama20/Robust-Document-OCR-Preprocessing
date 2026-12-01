@@ -1,7 +1,8 @@
 # Project Plan: Robust ID-Card OCR Preprocessing (A to Z)
 
-Status on 2026-11-30: Stage 0 (raw baseline) and Stage 1 (card localization) are done on a
-single frame. Everything below Stage 1 is planned; no numbers in this file are results.
+Status on 2026-12-01: Stages 0-3 done (see docs/PROGRESS.md for all measured numbers).
+No numbers in this file are results, except the short status notes in the roadmap table,
+which are copied from docs/PROGRESS.md.
 
 ---
 
@@ -49,7 +50,9 @@ normalization; thresholding is the last and most carefully tested decision.
 ```
 photo
  └─ 1 Localize card ............. multi-cue contour search            [done, Stage 1]
- └─ 2 Refine corners ............ fit straight edges, ignore rounded corners
+ └─ 1b Quality gate .............. reject heavily blurred frames (variance of Laplacian) -> re-capture
+ └─ 2 Refine corners ............ fit straight edges, ignore rounded corners; keypoint
+                                  matching to the masked template; keep the better
  └─ 3 Rectify ................... homography to canonical card, ~300 DPI (ID-1: 1011 x 638 px)
  └─ 4 Orient + deskew ........... 0/90/180/270 via aspect + Tesseract OSD; residual skew
                                   via projection profile (Postl) / Hough on text lines
@@ -116,8 +119,8 @@ commit `stage-N: <title>` (AGENTS.md rule 5).
 | :-- | :-- | :-- | :-- |
 | 0 | Raw baseline | `stage0_baseline.json` | **done** |
 | 1 | Card localization | `localize.py`, `stage1_localization.json` | **done** (1 frame, IoU 0.958) |
-| 2 | Data + harness at scale | download/subsample script, template field GT loader, `splits.json`, batch runner, Stage 0/1 re-run on dev | localization IoU and baseline CER known per doc type / condition |
-| 3 | Rectify, orient, deskew | `geometry.py` (edge-line corner refinement, homography, OSD, projection-profile skew) | corner error and orientation accuracy on dev; CER gain vs raw |
+| 2 | Data + harness at scale | download/subsample script, template field GT loader, `splits.json`, batch runner, Stage 0/1 re-run on dev | **done** |
+| 3 | Rectify, orient, deskew | `geometry.py`: edge-line corner refinement, SIFT keypoint localization on the masked template, template orientation, blur gate (ECC tested, dropped) | **done** (`s3_best` CER 0.383 vs 0.408 annotated corners) |
 | 4 | Gray + illumination | `photometric.py` (channel choice, background division, CLAHE) | shadow / low-light CER gain on dev, incl. Tesseract-internal comparison |
 | 5 | **Binarization bake-off** | `binarize.py` with 8 methods, grid over window size / k on dev | ranked table per condition, chosen method + written decision |
 | 6 | Denoise + cleanup | `denoise.py` | kept only if it improves dev CER |
