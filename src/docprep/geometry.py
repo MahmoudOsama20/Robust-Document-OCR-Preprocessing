@@ -26,6 +26,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -146,8 +147,9 @@ def refine_corners(image: NDArray[np.uint8], quad: Quad, band: float = 0.06,
 # --------------------------------------------------------------------------- template
 
 @lru_cache(maxsize=None)
-def template_gray(doctype: str, size: tuple[int, int]) -> NDArray[np.uint8]:
-    img = cv2.imread(str(MIDV500_DIR / doctype / "images" / f"{doctype}.tif"), cv2.IMREAD_COLOR)
+def template_gray(doctype: str, size: tuple[int, int],
+                  root: Path = MIDV500_DIR) -> NDArray[np.uint8]:
+    img = cv2.imread(str(root / doctype / "images" / f"{doctype}.tif"), cv2.IMREAD_COLOR)
     if img is None:
         raise FileNotFoundError(doctype)
     return cv2.resize(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), size, interpolation=cv2.INTER_AREA)
@@ -159,17 +161,18 @@ def static_mask(template: Template, size: tuple[int, int], dilate: float = 0.3) 
     Only regions annotated as fields are masked; the static labels and background remain,
     which is what a blank specimen of the document type would provide in deployment.
     """
-    return _static_mask(template.doctype, template.width, template.height, size, dilate)
+    return _static_mask(template.doctype, template.width, template.height, size, dilate,
+                        template.root)
 
 
 @lru_cache(maxsize=None)
 def _static_mask(doctype: str, tw: int, th: int, size: tuple[int, int],
-                 dilate: float) -> NDArray[np.uint8]:
+                 dilate: float, root: Path = MIDV500_DIR) -> NDArray[np.uint8]:
     import json
     w, h = size
     sx, sy = w / tw, h / th
     mask = np.full((h, w), 255, np.uint8)
-    gt = json.loads((MIDV500_DIR / doctype / "ground_truth" / f"{doctype}.json")
+    gt = json.loads((root / doctype / "ground_truth" / f"{doctype}.json")
                     .read_text(encoding="utf-8"))
     for v in gt.values():
         q = np.asarray(v["quad"], np.float32) * [sx, sy]
@@ -204,7 +207,7 @@ def orient_by_template(image: NDArray[np.uint8], quad: Quad, template: Template,
     q = order_quad(quad)
     ww = work_width
     wh = round(ww * template.height / template.width)
-    tpl = template_gray(template.doctype, (ww, wh))
+    tpl = template_gray(template.doctype, (ww, wh), template.root)
     mask = static_mask(template, (ww, wh))
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
     best: Oriented | None = None
@@ -237,7 +240,7 @@ def register_to_template(canvas: NDArray[np.uint8], template: Template, max_shif
     s = ww / w
     gray = cv2.cvtColor(canvas, cv2.COLOR_BGR2GRAY) if canvas.ndim == 3 else canvas
     src = cv2.resize(gray, (ww, wh), interpolation=cv2.INTER_AREA)
-    tpl = template_gray(template.doctype, (ww, wh))
+    tpl = template_gray(template.doctype, (ww, wh), template.root)
     mask = static_mask(template, (ww, wh))
     before = _ncc(src, tpl, mask)
     warp = np.eye(3, dtype=np.float32)
@@ -273,11 +276,12 @@ def apply_registration(canvas: NDArray[np.uint8], reg: Registration) -> NDArray[
 # --------------------------------------------------------------------------- keypoints
 
 @lru_cache(maxsize=None)
-def _template_features(doctype: str, width: int) -> tuple[tuple, NDArray[np.float32], float]:
+def _template_features(doctype: str, width: int,
+                       root: Path = MIDV500_DIR) -> tuple[tuple, NDArray[np.float32], float]:
     from .midv import load_template
-    tpl = load_template(doctype)
+    tpl = load_template(doctype, root)
     h = round(width * tpl.height / tpl.width)
-    gray = template_gray(doctype, (width, h))
+    gray = template_gray(doctype, (width, h), root)
     mask = static_mask(tpl, (width, h), dilate=0.15)
     sift = cv2.SIFT_create(nfeatures=3000)
     kps, desc = sift.detectAndCompute(gray, mask)
@@ -293,7 +297,7 @@ def locate_by_keypoints(image: NDArray[np.uint8], template: Template, tpl_width:
     match does not rely on the specific person's data. Works when the corners are out of
     frame, where contour methods cannot. Returns (quad, n_inliers) or None.
     """
-    kps_t, desc_t, t_scale = _template_features(template.doctype, tpl_width)
+    kps_t, desc_t, t_scale = _template_features(template.doctype, tpl_width, template.root)
     if desc_t is None or len(kps_t) < min_inliers:
         return None
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
@@ -327,7 +331,8 @@ def verify(image: NDArray[np.uint8], quad: Quad, template: Template, work_width:
     m = cv2.getPerspectiveTransform(np.asarray(quad, np.float32), canvas_quad(ww, wh))
     warped = cv2.warpPerspective(gray, m, (ww, wh), flags=cv2.INTER_AREA,
                                  borderMode=cv2.BORDER_REPLICATE)
-    return _ncc(warped, template_gray(template.doctype, (ww, wh)), static_mask(template, (ww, wh)))
+    return _ncc(warped, template_gray(template.doctype, (ww, wh), template.root),
+                static_mask(template, (ww, wh)))
 
 
 # --------------------------------------------------------------------------- blur

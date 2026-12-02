@@ -619,3 +619,25 @@ help these real low-light cards was not measured.
   contrast and motion blur, which none of the preprocessing stages targets.
 
 Tests: `uv run pytest -q` -> 41 passed (adds a test for `Field.scoreable`).
+
+## Stage 9: deliverables (2026-12-02)
+
+- **CLI** `src/docprep/cli.py` (`uv run docprep read PHOTO --doctype TYPE|auto [--out DIR]
+  [--json]`, `uv run docprep doctypes`): frozen pipeline on one photo. It prints every
+  scoreable field with confidence and the reading that won, warns when sharpness is below
+  70.5, and writes `rectified.png`, `prepared.png` and `fields.json`. `--doctype auto`
+  tries every template and keeps the best masked-template match.
+- `Template` now records the folder it was loaded from, and `geometry` uses it, so
+  `--templates DIR` works. Behaviour with the default folder is unchanged (same corners and
+  score on a check frame).
+- **Figures** `scripts/make_stage9_figures.py`:
+  `results/figures/stage9_results.png` (before/after CER by condition, from
+  `results/stage8_summary_test_rescored.json`) and `results/figures/stage9_before_after.png`
+  (two test photos: MIDV-500 `16_deu_passport_new/HS16_15`, MIDV-2019 `LX16_15`; raw photo,
+  prepared card and readings). The figures were generated in Claude's cloud workspace from
+  the Windows result files and the same data frames; the readings in the gallery come from
+  Tesseract 5.3.4 there and may differ slightly from the Windows build.
+- **README** rewritten from `results/` only: test results, pipeline, thresholding decision,
+  per-step contributions on test, protocol, quick start, how to reproduce each stage,
+  limitations.
+- Tests: `uv run pytest -q` -> 44 passed (adds `tests/test_cli.py`).

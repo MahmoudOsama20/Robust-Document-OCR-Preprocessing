@@ -1,0 +1,80 @@
+{
+  "located": true,
+  "doctype": "43_tur_id",
+  "template_match": 0.637,
+  "located_by": "kp",
+  "corners": [
+    [
+      88.0,
+      525.9000244140625
+    ],
+    [
+      951.5999755859375,
+      555.7999877929688
+    ],
+    [
+      974.2999877929688,
+      1078.199951171875
+    ],
+    [
+      101.0,
+      1077.800048828125
+    ]
+  ],
+  "noise_sigma": 0.324,
+  "denoised": false,
+  "noise_threshold": 1.762,
+  "sharpness": 495.0,
+  "retake_suggested": false,
+  "fields": [
+    {
+      "field": "field01",
+      "text": "1Y54 5070902",
+      "confidence": 29.5,
+      "reading": "lep_otsu"
+    },
+    {
+      "field": "field02",
+      "text": "ACA",
+      "confidence": 40.0,
+      "reading": "color"
+    },
+    {
+      "field": "field03",
+      "text": "HAKAM",
+      "confidence": 51.0,
+      "reading": "color"
+    },
+    {
+      "field": "field04",
+      "text": "22.06.1976",
+      "confidence": 65.0,
+      "reading": "lep_otsu"
+    },
+    {
+      "field": "field05",
+      "text": "tM",
+      "confidence": 45.0,
+      "reading": "lep_otsu"
+    },
+    {
+      "field": "field06",
+      "text": "PHOG2OTE",
+      "confidence": 0.0,
+      "reading": "color"
+    },
+    {
+      "field": "field07",
+      "text": "TOUR",
+      "confidence": 48.0,
+      "reading": "color"
+    },
+    {
+      "field": "field08",
+      "text": "HO) BOVE",
+      "confidence": 21.0,
+      "reading": "color"
+    }
+  ],
+  "seconds": 2.3
+}

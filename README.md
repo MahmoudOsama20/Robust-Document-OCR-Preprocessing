@@ -1,289 +1,199 @@
-# Robust Document OCR Preprocessing Pipeline
+# Robust Document OCR Preprocessing
 
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
-[![Package Manager: uv](https://img.shields.io/badge/packaging-uv-purple.svg)](https://docs.astral.sh/uv/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+Phone photos of ID cards are often taken at an angle, in dim light or with shadows, and
+Tesseract reads them badly. This project builds a preprocessing pipeline that cleans such a
+photo before OCR and measures, field by field, how much it helps. The dataset is MIDV-500,
+with MIDV-2019 for real low light and strong distortion.
 
-An end-to-end, empirical document OCR preprocessing library and CLI designed to rescue Tesseract recognition failures on mobile phone captures of ID cards (rotated, dim, cast-shadowed). Validated on the MIDV-500 dataset under a strict, leakage-safe cross-document evaluation protocol.
+**Result on 14 document types never used for tuning** (MIDV-500, 3,858 fields):
 
----
+| | Mean field CER [95% CI] | Fields read exactly |
+| :-- | :-- | :-- |
+| Before: Tesseract on the raw photo | 0.636 [0.587, 0.686] | 17.4% |
+| Card straightened with the *annotated* corners, no other processing | 0.366 [0.327, 0.403] | 38.3% |
+| **After: this pipeline** (fully automatic) | **0.329 [0.294, 0.371]** | **41.1%** |
 
-## 1. Problem Statement
-When mobile camera captures of identity documents are fed directly into Tesseract OCR without preprocessing, OCR recognition frequently collapses:
-1. **Skew & Tilt**: Handheld smartphone captures introduce arbitrary rotations ($\pm 3^\circ$ to $\pm 12^\circ$), causing Tesseract's single-line segmentation (`--psm 7`) to miss baseline alignment and return empty text.
-2. **Harsh Cast Shadows**: Uneven direct sunlight or indoor lighting creates non-uniform illumination gradients across text fields. Standard global binarization (such as Global Otsu) segments the entire shadowed region as solid black foreground.
-3. **Low Contrast & Sensor Noise**: Sensor noise in dim conditions produces salt-and-pepper artifacts that get misrecognized as punctuation or garbled characters.
+The pipeline roughly halves the reading error: -0.306 [-0.353, -0.259]. It also reads 23.7
+points more fields exactly, and it beats a perfectly straightened but otherwise
+unprocessed card (-0.036 [-0.059, -0.010]).
+On MIDV-2019 the error falls from 0.721 to 0.452 (-0.269 [-0.338, -0.202]).
+CER = edit distance / true length per field, capped at 1. CIs are cluster bootstraps
+over video clips. Every number in this README comes from a file under [`results/`](results/).
 
-This repository provides an explainable, modular preprocessing pipeline (Median Denoising + Adaptive Gaussian Binarization + Text Polarity Enforcement) that recovers lost character accuracy under stress, backed by rigorous empirical benchmarks with zero invented metrics.
+![Field reading errors before and after preprocessing, held-out test](results/figures/stage9_results.png)
 
----
-
-## 2. Preprocessing Architecture
+## The pipeline
 
 ```mermaid
 flowchart LR
-    A["Raw ID Crop<br/>(BGR/Grayscale)"] --> B["Median Denoise<br/>(ksize: 3)"]
-    B --> C["Adaptive Gaussian Binarize<br/>(Block Size: 31, C: 5.0)"]
-    C --> D["Text Polarity Check<br/>(Dark-on-Light Guarantee)"]
-    D --> E["Tesseract OCR<br/>(v5.4.0 --oem 3 --psm 7)"]
+    A["Phone photo"] --> B["Locate card<br/>SIFT keypoints on the template's<br/>static design, or refined edge lines"]
+    B --> C["Straighten<br/>homography to ISO size at 300 DPI<br/>(orientation from the template)"]
+    C --> Q{"Sharpness < 70.5?"}
+    Q -- yes --> R["Suggest a retake"]
+    Q -- no --> D{"Noise sigma > 1.762?"}
+    D -- yes --> E["Bilateral filter"]
+    D -- no --> F
+    E --> F["Background division<br/>per colour channel, 31 px"]
+    F --> G["Field crops"]
+    G --> H["Tesseract --psm 13<br/>colour crop and Leptonica adaptive Otsu;<br/>keep the more confident reading"]
 ```
 
-### Core Modules (`src/docprep/`):
-* **`binarize.py`**: Adaptive Gaussian thresholding ($T(x,y) = \mu_{gauss}(x,y) - C$) with local window $31\times 31$ and $C=5.0$, outperforming uniform box-mean filtering and Global Otsu under non-uniform illumination. Includes border-intensity polarity checking (`ensure_dark_text_on_light`) to guarantee dark text on light background.
-* **`denoise.py`**: Non-linear median filtering ($k=3$) applied *before* thresholding (`denoise_order: before_threshold`) to suppress sensor salt-and-pepper noise while preserving sharp font stroke boundaries.
-* **`deskew.py`**: Coarse-to-fine horizontal projection-profile search across candidate angles in $[-15^\circ, 15^\circ]$ (coarse step $1.0^\circ$, fine step $0.5^\circ$), with border-replication rotation. A threshold filter ($T=2.0^\circ$) skips rotation on rectilinear text to avoid interpolation blur.
-* **`pipeline.py`**: Config-driven pipeline orchestrator supporting full ablation toggles for every individual stage.
+| Step | What it does | Decided in |
+| :-- | :-- | :-- |
+| Locate + straighten | Matches the card to its template using only the static design; personal regions are masked. Falls back to straight-edge fitting, then warps to 300 DPI | Stage 3 |
+| Blur check | Variance of the Laplacian on the straightened card; below 70.5 the photo is flagged for a retake | Stage 3 |
+| Noise-gated denoising | Bilateral filter, only when the estimated noise (Immerkaer, 1996) exceeds 1.762 | Stage 6b |
+| Illumination | Background estimate by grey-level closing, divided out on each colour channel | Stage 4 |
+| Binarization | **No external thresholding**; Tesseract thresholds the normalised image itself (see below) | Stages 5-6 |
+| Reading | `--psm 13` on the colour crop and on the grey crop with Leptonica adaptive Otsu, keeping the higher-confidence reading | Stage 7 |
 
----
+### Why this thresholding method
 
-## 3. Empirical Results & Comparative Evaluation
+The brief asked for adaptive thresholding and why it was chosen. Ten methods were compared
+by how well Tesseract then reads the fields:
+- **Classical, tuned on dev:** global Otsu, adaptive mean, adaptive Gaussian, Niblack,
+  Sauvola, Wolf-Jolion, Bradley-Roth.
+- **Built into Tesseract 5:** Otsu, Leptonica adaptive Otsu, Sauvola.
 
-> [!IMPORTANT]
-> **Headline Finding**:
-> "On real rectified crops (S1) the frozen pipeline did NOT beat the raw-color baseline on the test partition (+0.067 CER, CI [0.025, 0.114]); on synthetic degradations (S2) it reduced CER by 0.138 (CI [-0.190, -0.081]). Dev improvement on S1 did not generalize."
+The rule was written down before the runs: a method had to be no worse than skipping
+external thresholding on real photos *and* under synthetic dim light and shadows. No method
+met it. Adaptive Gaussian was best on real photos but collapsed in dim light, turning noise
+into specks. Leptonica adaptive Otsu was the most robust but just missed the shadow
+condition.
 
-All experiments were conducted with Tesseract v5.4.0 (Windows UB-Mannheim build) on the MIDV-500 dataset under a strict **leakage-safe protocol**:
-* **Dev partition (8 document types, 3,850 crops per set)**: Parameter tuning and candidate selection were performed solely on dev (`01_alb_id`, `02_aut_drvlic_new`, `04_aut_id`, `07_chl_id`, `14_deu_id_new`, `19_esp_drvlic`, `20_esp_id_new`, `30_ita_drvlic`).
-* **Test partition (4 fresh document types, 1,900 crops per set)**: Completely unseen types (`10_cze_id`, `12_deu_drvlic_new`, `22_est_id`, `23_fin_drvlic`) evaluated **once** with frozen parameters.
-* **Scope**: Threshold-method comparisons (Otsu vs adaptive mean vs adaptive Gaussian) were conducted **on dev only**; the test partition validated only the frozen choice. Deskew has evidence **only on synthetic rotation**.
-* **Evaluation Sets**:
-  * **S1 Real**: Camera crops with natural perspective, lighting, and sensor degradations.
-  * **S2 Synthetic Stress**: Deterministic rotations $\pm 3^\circ, \pm 7^\circ, \pm 12^\circ$, gamma darkening $\gamma \in \{1.5, 2.2\}$, shadow gradients, and blur.
+So the adaptive work is done by **background division**, which flattens shadows and
+vignetting, and Tesseract binarizes the normalised image itself. Full reasoning, figures and
+the decision log: [`docs/threshold_decision.md`](docs/threshold_decision.md).
 
----
+![Paired CER difference of every thresholding method vs no external binarization](results/figures/stage5_threshold_heatmap.png)
 
-### 3.1 Final Unseen Test Partition Performance (`results/FINAL_summary_test.csv`)
-Evaluated once on the 4 unseen test document types across 1,900 crops on S1 and 1,900 crops on S2. All 95% confidence intervals are computed via clustered bootstrap (2,000 resamples across the 40 test clips).
+## What each step contributes (held-out test)
 
-#### S1 Real Captures (Test Partition, 1,900 crops)
-| Exp ID | Configuration | Macro CER | Micro CER [95% Clustered CI] | Macro WER | Exact Match Rate | Mean Conf | Mean Time |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`FINAL_E0_gray`** | Baseline Grayscale | 0.3895 | 0.3885 [0.3134, 0.4650] | 0.7870 | 33.00% | 58.31% | 246.0 ms |
-| **`FINAL_E0_color`** | Baseline Raw Color | **0.3762** | **0.3759 [0.3035, 0.4497]** | **0.7847** | 32.00% | 58.53% | 253.6 ms |
-| **`FINAL_pipeline`** | **Frozen Pipeline (a)** | 0.4389 | 0.4430 [0.3550, 0.5287] | 0.7935 | **32.68%** | 50.80% | 221.7 ms |
-| `FINAL_candidate_c2` | Candidate (c2) ($T=2.0^\circ$) [Reported] | 0.4523 | 0.4557 [0.3689, 0.5397] | 0.8024 | 31.63% | 49.91% | 254.9 ms |
-| `FINAL_E8` | Full Pipeline (E8) [Reported] | 0.4610 | 0.4648 [0.3777, 0.5478] | 0.8570 | 28.11% | 47.64% | 248.4 ms |
+Each row changes one part of the final pipeline (`results/stage8_summary_test_rescored.json`,
+paired CER difference, variant minus final; positive = the step helps):
 
-#### S2 Synthetic Stress (Test Partition, 1,900 crops)
-| Exp ID | Configuration | Macro CER | Micro CER [95% Clustered CI] | Macro WER | Exact Match Rate | Mean Conf | Mean Time |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`FINAL_E0_gray`** | Baseline Grayscale | 0.8142 | 0.8179 [0.7782, 0.8555] | 1.2676 | 4.84% | 38.10% | 221.6 ms |
-| **`FINAL_E0_color`** | Baseline Raw Color | 0.8159 | 0.8193 [0.7783, 0.8579] | 1.2833 | 4.74% | 38.29% | 251.3 ms |
-| **`FINAL_pipeline`** | **Frozen Pipeline (a)** | **0.6755** | **0.6813 [0.6104, 0.7496]** | 1.2423 | **12.21%** | 31.92% | 215.7 ms |
-| `FINAL_candidate_c2` | Candidate (c2) ($T=2.0^\circ$) [Reported] | 0.6384 | 0.6437 [0.5657, 0.7173] | **1.1778** | 12.79% | 33.87% | 242.7 ms |
-| `FINAL_E8` | Full Pipeline (E8) [Reported] | 0.6852 | 0.6892 [0.6199, 0.7535] | 1.1811 | 7.47% | 24.76% | 233.5 ms |
+| Changed part | MIDV-500 test | Synthetic shadow | Synthetic dim + shadow | MIDV-2019 low light |
+| :-- | :-- | :-- | :-- | :-- |
+| Stage 1 corners instead of Stage 3 geometry | +0.400 [+0.362, +0.437] | n/a | n/a | +0.161 [+0.120, +0.199] |
+| No background division | +0.011 [+0.006, +0.015] | +0.075 [+0.061, +0.088] | +0.068 [+0.056, +0.081] | +0.022 [+0.012, +0.035] |
+| No noise gate (never denoise) | +0.000 | +0.000 | +0.137 [+0.114, +0.161] | +0.000 |
+| Stage 6 reading (`--psm 7`, colour only) | +0.010 [+0.003, +0.017] | +0.006 [-0.004, +0.015] | +0.112 [+0.093, +0.131] | +0.049 [+0.022, +0.081] |
+| Annotated corners instead of located ones | +0.007 [-0.019, +0.029] | n/a | n/a | n/a |
 
----
+Geometry matters most. Background division and the reading configuration help everywhere,
+and most under shadow and low light. On real photos, located corners are as good as
+annotated ones.
 
-### 3.2 Paired Statistical Significance & Findings (`results/FINAL_paired_diff_test.csv`)
+## Before and after on test photos
 
-* **On S1 Real Captures**:
-  * **Finding**: The pipeline does **not** beat `E0_color` on S1 test. Paired difference vs `E0_color` is **+0.0670** [95% CI: 0.0254, 0.1135]. Paired difference vs `E0_gray` is **+0.0544** [95% CI: 0.0061, 0.1064]. Exact match rate remains comparable: 32.68% for the pipeline vs 32.00% for `E0_color` (+0.0068 [-0.0281, 0.0439]).
-  * *Context*: On real rectified crops under normal ambient illumination, the raw-color baseline achieved lower CER than explicit binarization. [HYPOTHESIS]: Binarization may thin delicate character serifs and segment textured card backgrounds into false strokes, whereas processing raw color crops avoided these thresholding artifacts on these specific document designs.
-* **On S2 Synthetic Stress (Shadows, Darkening, Rotation)**:
-  * **Significant Recovery**: The pipeline strongly and statistically significantly outperforms baseline OCR: paired CER difference vs `E0_color` is **-0.1379** [95% CI: -0.1896, -0.0806].
-  * **Exact Match Rate More Than Doubled**: Exact match rate jumped from **4.74%** to **12.21%** (+7.47 percentage points [95% CI: +5.26%, +9.84%]).
+![Raw photo, processed card and readings for two test photos](results/figures/stage9_before_after.png)
 
----
+The top row is a hand-held MIDV-500 test photo; names and dates read correctly after
+processing. The bottom row is a real low-light MIDV-2019 photo: the card is recovered
+geometrically, but the text stays grainy and many fields are still misread. That is the
+main open problem (see Limitations).
 
-### 3.3 Per-Document-Type Test CER Breakdown (`results/FINAL_per_doctype_cer_test.csv`)
+## How it was evaluated
 
-| Document Type | Set | E0 Color CER | E0 Gray CER | Frozen Pipeline CER | Diff vs E0 Color | Candidate (c2) CER | E8 CER |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`10_cze_id`** (Czech ID) | S1 | 0.4241 | 0.4609 | **0.4217** | **-0.0024** | 0.4356 | 0.4454 |
-| **`10_cze_id`** (Czech ID) | S2 | 0.9341 | 0.9282 | **0.6723** | **-0.2618** | 0.6318 | 0.6980 |
-| **`12_deu_drvlic_new`** (German License) | S1 | 0.4083 | 0.3823 | 0.6470 | +0.2387 | 0.6498 | 0.6649 |
-| **`12_deu_drvlic_new`** (German License) | S2 | 0.8328 | 0.8365 | 0.9116 | +0.0788 | 0.8894 | 0.8772 |
-| **`22_est_id`** (Estonian ID) | S1 | 0.3807 | 0.4086 | **0.3624** | **-0.0182** | 0.3871 | 0.3895 |
-| **`22_est_id`** (Estonian ID) | S2 | 0.7523 | 0.7455 | **0.5648** | **-0.1875** | 0.5378 | 0.6076 |
-| **`23_fin_drvlic`** (Finnish License) | S1 | 0.2918 | 0.3064 | 0.3246 | +0.0329 | 0.3367 | 0.3442 |
-| **`23_fin_drvlic`** (Finnish License) | S2 | 0.7445 | 0.7467 | **0.5533** | **-0.1912** | 0.4945 | 0.5578 |
+- **Data.** 50 MIDV-500 document types; 3 frames per video clip (frames 05, 15, 25),
+  1,550 frames in all. Field boxes and values come from the MIDV-500 template annotations.
+  Downloaded without the full ~45 GB of zips, by reading only the needed files from each
+  remote zip (`scripts/stage2_download.py`).
+- **Split by document type** (`configs/splits.json`): 35 dev types for every decision and
+  14 test types run once at the end (Stage 8). `09_chn_id` is excluded (no Latin-script
+  fields).
+- **Metric.** Field CER on Latin-script fields fully inside the photo, upper-cased with
+  diacritics removed. This is goal-directed evaluation (Trier & Jain, 1995): a preprocessing
+  step is better only if Tesseract reads more correctly.
+- **Statistics.** Paired differences with 95% CIs from a cluster bootstrap over clips,
+  because frames of one clip are correlated.
+- **Pre-declared rules.** Every adoption rule was written before the run that applied it,
+  and changes are logged with their reasons in [`docs/PROGRESS.md`](docs/PROGRESS.md).
+- **Stress set.** Synthetic dim light, a cast shadow, and both, applied after
+  straightening (`src/docprep/stress.py`), because real MIDV-500 photos contain few hard
+  shadows.
 
-*Descriptive Post-hoc Finding*: `12_deu_drvlic_new` accounts for most of the S1 net loss (+0.2387 vs E0-color). **[HYPOTHESIS]**: This degradation is hypothesized to be caused by fine pink security guilloche fibers segmenting into spurious character strokes under adaptive thresholding; however, note that `02_aut_drvlic_new` has a similar pink background and improved on dev (-0.0995 CER vs E0-color). On 2 of 4 test types (`10_cze_id` -0.0024, `22_est_id` -0.0182), the pipeline slightly reduced CER on S1. On S2, the pipeline achieved massive CER reductions on 3 of 4 types (-0.2618 on Czech ID, -0.1875 on Estonian ID, -0.1912 on Finnish License).
+Dev journey (mean field CER on dev; see `docs/PROGRESS.md` for frame sets and CIs):
+- Raw photo: 0.698.
+- Card straightened with Stage 1 corners: 0.753.
+- With annotated corners: 0.408.
+- With Stage 3 geometry: 0.383.
+- Plus background division: 0.365.
+- Plus the Stage 7 reading: 0.355 (on frames 15 + 25).
 
----
+## Quick start
 
-### 3.4 Post-Hoc Secondary Metric: Macro CER Capped at 1.0 (`results/post_hoc_capped_cer_test.csv`)
-> [!NOTE]
-> **[POST-HOC]**: To verify robustness against extreme outliers (per-crop CER > 1.0), Macro CER was computed with individual crop CER capped at 1.0:
+Requirements: Windows, macOS or Linux; [uv](https://docs.astral.sh/uv/); Tesseract 5 with
+`eng` data (the Windows build installs to `C:\Program Files\Tesseract-OCR`, which is found
+automatically).
 
-| Set | Configuration | N | Macro CER (Uncapped) | Macro CER (Capped at 1.0) | Mean CER (Capped at 1.0) | Capped Diff vs E0-color |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **S1 Real** | `E0_gray` | 1,900 | 0.3895 | 0.3797 | 0.3782 | +0.0116 |
-| **S1 Real** | `E0_color` | 1,900 | 0.3762 | **0.3682** | **0.3676** | — |
-| **S1 Real** | **Frozen Pipeline** | 1,900 | 0.4389 | 0.4238 | 0.4279 | +0.0556 |
-| --- | --- | --- | --- | --- | --- | --- |
-| **S2 Synthetic** | `E0_gray` | 1,900 | 0.8142 | 0.7888 | 0.7913 | -0.0011 |
-| **S2 Synthetic** | `E0_color` | 1,900 | 0.8159 | 0.7899 | 0.7921 | — |
-| **S2 Synthetic** | **Frozen Pipeline** | 1,900 | 0.6755 | **0.6543** | **0.6597** | **-0.1356** |
-
----
-
-### 3.5 Preprocessing-Only Latency Benchmark (`results/preprocessing_latency_benchmark.csv`)
-Measured single-threaded on 200 unseen test crops (image preprocessing only, excluding Tesseract OCR):
-* **Mean Latency**: **0.18 ms** ($\sigma = 0.15\text{ ms}$)
-* **Median Latency**: **0.11 ms**
-* **95th Percentile ($p_{95}$)**: **0.45 ms**
-* **Min / Max Latency**: 0.07 ms / 0.86 ms
-
----
-
-### 3.6 Dev Partition Performance (`results/summary_experiments_dev.csv`)
-Evaluated across all 3,850 crops per set on the 8 dev document types:
-
-| Exp ID | Configuration | Set | Macro CER | Micro CER [95% Clustered CI] | Exact Match | Mean Time |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **E0** | Baseline Grayscale | S1 | 0.5062 | 0.5104 [0.4544, 0.5660] | 31.77% | 207.7 ms |
-| **E0-color** | Baseline Raw Color | S1 | 0.4775 | 0.4807 [0.4270, 0.5343] | 33.04% | 221.2 ms |
-| **E2** | Global Otsu | S1 | 0.5053 | 0.5094 [0.4519, 0.5668] | 29.45% | 159.2 ms |
-| **E4** | Adaptive Gaussian (b=31, C=5) | S1 | 0.4456 | 0.4485 [0.3913, 0.5053] | 32.08% | 225.0 ms |
-| **E7 (Before)**| **Median Denoise + Adaptive Gaussian [Winner]** | **S1** | **0.4410** | **0.4442 [0.3871, 0.5024]** | **32.94%** | **168.9 ms** |
-| --- | --- | --- | --- | --- | --- | --- |
-| **E0** | Baseline Grayscale | S2 | 0.8050 | 0.8098 [0.7809, 0.8371] | 5.95% | 203.4 ms |
-| **E0-color** | Baseline Raw Color | S2 | 0.8103 | 0.8148 [0.7863, 0.8415] | 6.10% | 171.1 ms |
-| **E2** | Global Otsu | S2 | 0.9336 | 0.9366 [0.9187, 0.9525] | 1.48% | 170.9 ms |
-| **E4** | Adaptive Gaussian (b=31, C=5) | S2 | 0.6663 | 0.6714 [0.6301, 0.7123] | 12.08% | 175.8 ms |
-| **E7 (Before)**| **Median Denoise + Adaptive Gaussian [Winner]** | **S2** | **0.6800** | **0.6852 [0.6447, 0.7254]** | **11.14%** | **197.7 ms** |
-
----
-
-## 4. Visual Before / After Gallery
-
-Selected deterministically by rule from the dev partition (4 wins, 4 ties, 4 losses per set; recorded in [`results/before_after_examples.csv`](results/before_after_examples.csv)):
-
-### Example 1: Rescuing Degraded Single-Character Field (Win on S1 Real)
-![S1 Win Example 1](results/gallery/S1_WIN_01_01_alb_id_HS_HS01_01_field09.png)
-* **Ground Truth**: `F`
-* **Before OCR**: `'i a'` (Failed, CER: `3.000`)
-* **After OCR**: `'F'` (Exact Match, CER: `0.000`)
-
-### Example 2: Rescuing Rotated Category Code (Win on S2 Synthetic Stress)
-![S2 Win Example 2](results/gallery/S2_WIN_02_30_ita_drvlic_CA_CA30_11_field10_S2.png)
-* **Ground Truth**: `B`
-* **Before OCR**: `'la]'` (Corrupted, CER: `3.000`)
-* **After OCR**: `'B'` (Exact Match, CER: `0.000`)
-
-### Example 3: Clean Baseline Degraded by Binarization (Loss on S1 Real)
-![S1 Loss Example 3](results/gallery/S1_LOSS_11_04_aut_id_PS_PS04_21_field06.png)
-* **Ground Truth**: `F`
-* **Before OCR**: `'F'` (Exact Match, CER: `0.000`)
-* **After OCR**: `'hu'` (Corrupted, CER: `2.000`)
-* *[HYPOTHESIS]*: Over-thinning of single-character stroke in Austrian ID card under thresholding.
-
-### Example 4: Substrate Noise Causing OCR Hallucination (Loss on S2 Synthetic Stress)
-![S2 Loss Example 4](results/gallery/S2_LOSS_12_30_ita_drvlic_HA_HA30_16_field07_S2.png)
-* **Ground Truth**: `MIT-UCO`
-* **Before OCR**: `'MCO'` (Partial Match, CER: `0.571`)
-* **After OCR**: `'PNR ELSTOI o |'` (Corrupted, CER: `1.857`)
-* *[HYPOTHESIS]*: Plastic card texture amplified into false character strokes under heavy shadow gradient.
-
----
-
-## 5. Quickstart & CLI Usage
-
-### Installation
-Ensure Python 3.12 and `uv` are installed:
-```powershell
-uv python pin 3.12
+```bash
 uv sync
+uv run pytest -q                                   # unit tests
+uv run python scripts/stage2_download.py           # MIDV-500 subsample, ~4.3 GB (templates + frames)
+uv run docprep doctypes                            # list document templates
+uv run docprep read photo.jpg --doctype 43_tur_id --out out/
+uv run docprep read photo.jpg --doctype auto       # try all 50 templates
 ```
 
-### CLI Before/After Demonstrations (Measured Outputs)
+`docprep read` prints every Latin-script field with its confidence. With `--out` it also
+writes `rectified.png` (the straightened card), `prepared.png` (what Tesseract reads) and
+`fields.json`. It warns when the photo looks too blurred.
 
-#### Demo 1: Rescuing Degraded Field on S1 (Win)
-```powershell
-uv run python -m docprep.cli --input data/derived/crops/S1/01_alb_id_HS_HS01_01_field09.png --output results/cli_demo --config configs/pipeline.yaml --ocr
+### Reproducing every stage
+
+| Stage | Command | Output |
+| :-- | :-- | :-- |
+| 2 Data, split, baselines | `scripts/stage2_download.py`, `scripts/stage2_make_splits.py`, `scripts/stage2_baseline.py` | `results/stage2_*` |
+| 3 Geometry | `scripts/stage3_geometry.py` | `results/stage3_*` |
+| 4 Illumination | `scripts/stage4_photometric.py --set real` and `--set stress` | `results/stage4_*`, `results/geometry_dev.json` |
+| 5 Binarization | `scripts/stage5_binarize.py --phase all` | `results/stage5_*` |
+| 6 Denoising | `scripts/stage6_denoise.py --phase all`, `scripts/stage6b_gated_denoise.py` | `results/stage6*` |
+| 7 Reading | `scripts/stage7_fieldocr.py --phase all` | `results/stage7_*` |
+| 8 Test (once) | `scripts/stage2_download.py --dataset midv2019 --types <test types>`, `scripts/stage8_final_test.py --final-test-run`, `scripts/stage8_rescore.py` | `results/stage8_*` |
+| Figures | `scripts/make_stage5_figures.py`, `scripts/make_stage9_figures.py` | `results/figures/` |
+
+Run each with `uv run python ...`. Every script prints its own runtime, and each stage's
+entry in `docs/PROGRESS.md` records the machine and Tesseract version.
+
+## Repository layout
+
 ```
-**Output:**
-```text
-Processing 1 image(s) using docprep pipeline...
-
---- 01_alb_id_HS_HS01_01_field09.png ---
-  BEFORE OCR: 'i a' (conf: 33.5%)
-  AFTER  OCR: 'F' (conf: 66.0%)
-  Saved to:   results\cli_demo\01_alb_id_HS_HS01_01_field09.png (time: 11.0 ms)
-
-Done! Processed 1 image(s). Outputs saved to: results\cli_demo
-```
-
-#### Demo 2: Rescuing Rotated Italian License Field on S2 (Win)
-```powershell
-uv run python -m docprep.cli --input data/derived/crops/S2/30_ita_drvlic_CA_CA30_11_field10_S2.png --output results/cli_demo --config configs/pipeline.yaml --ocr --lang ita
-```
-**Output:**
-```text
-Processing 1 image(s) using docprep pipeline...
-
---- 30_ita_drvlic_CA_CA30_11_field10_S2.png ---
-  BEFORE OCR: 'la]' (conf: 65.0%)
-  AFTER  OCR: 'B' (conf: 89.0%)
-  Saved to:   results\cli_demo\30_ita_drvlic_CA_CA30_11_field10_S2.png (time: 11.1 ms)
-
-Done! Processed 1 image(s). Outputs saved to: results\cli_demo
-```
-
-#### Demo 3: Textured Background Interference on S2 (Loss)
-```powershell
-uv run python -m docprep.cli --input data/derived/crops/S2/30_ita_drvlic_HA_HA30_16_field07_S2.png --output results/cli_demo --config configs/pipeline.yaml --ocr --lang ita
-```
-**Output:**
-```text
-Processing 1 image(s) using docprep pipeline...
-
---- 30_ita_drvlic_HA_HA30_16_field07_S2.png ---
-  BEFORE OCR: 'MCO' (conf: 11.0%)
-  AFTER  OCR: 'PNR ELSTOI o |' (conf: 37.0%)
-  Saved to:   results\cli_demo\30_ita_drvlic_HA_HA30_16_field07_S2.png (time: 10.8 ms)
-
-Done! Processed 1 image(s). Outputs saved to: results\cli_demo
+src/docprep/     pipeline code: midv (data), localize + geometry + rectify (Stage 1/3),
+                 photometric (4), binarize (5), denoise (6), fieldocr (7), pipeline (frozen),
+                 evaluation + stats (CIs), stress, cli
+scripts/         one script per stage, plus figure scripts
+tests/           unit tests (uv run pytest -q)
+configs/         splits.json (frozen dev/test split)
+results/         every number and figure quoted in the docs
+docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md
+data/raw/        downloaded data (not in git, except one MIT-licensed sample frame)
 ```
 
-### Batch Processing a Directory
-```powershell
-uv run python -m docprep.cli --input path/to/crops_dir/ --output results/batch_output/ --config configs/pipeline.yaml
-```
+## Limitations
 
----
+- **Real low light is still hard.** On MIDV-2019 low light the pipeline gets 0.614, against
+  0.806 on the raw photo and 0.689 with annotated corners alone. The remaining error comes
+  from low contrast and blur, which no step targets.
+- **The noise gate never fired on real photos.** Real low-light cards measured at most 1.24
+  against the 1.762 threshold; phones denoise in camera. Its benefit is shown only on
+  synthetic noise.
+- **Known document type.** Localization needs the document type and a template image.
+  `--doctype auto` tries every template. In MIDV-500 the template is the printed specimen
+  itself; personal regions are masked so only the static design is used.
+- **Latin script and `eng` only.** The 43 non-Latin template fields and placeholder fields (`*`, `-`)
+  are not scored.
+- **Six of seven classical thresholding methods ended tuning on a grid edge**, so they may
+  not have been at their best.
+- **Speed.** About 6.9 s per frame in the Stage 8 run, with 15 frames processed in parallel;
+  the confidence ensemble reads each field twice (`results/stage8_summary_test.json`).
 
-## 6. End-to-End Reproduction
+## References
 
-```powershell
-# Execute full reproduction pipeline
-powershell -ExecutionPolicy Bypass -File scripts/reproduce_all.ps1
-
-# Run unit tests
-uv run pytest -q
-```
-
----
-
-## 7. Limitations
-
-1. **S2 Baseline Has No Illumination Normalization**: In the S2 synthetic stress evaluation, baseline models (E0 gray, E0 color) were run directly on stressed crops without illumination normalization; a CLAHE (Contrast Limited Adaptive Histogram Equalization) baseline was not evaluated.
-2. **Only 4 Test Document Types**: The unseen test partition evaluated 4 document types (1,900 crops per set).
-3. **Ground-Truth-Assisted Geometry**: All crops were rectified using ground-truth card boundary quad annotations from MIDV-500, rather than an automated card detection or quad estimation network.
-4. **Latin-Script Document Types Only**: Evaluated exclusively on Latin-script identity documents (English, German, Spanish, Albanian, Czech, Estonian, Finnish, Italian). Performance on non-Latin scripts (Cyrillic, Arabic, Chinese) remains **UNVERIFIED**.
-5. **Parameters Chosen on a 100-Crop Subsample**: Adaptive thresholding hyperparameters (`block_size=31`, `C=5.0`) were chosen on a 100-crop subsample of the dev set to bound computational overhead during initial 12-point parameter sweeps.
-6. **Deskew Supported Only by Synthetic Rotation**: Deskew was validated exclusively on synthetic rotations ($S2$ rotations in $\pm 3^\circ, \pm 7^\circ, \pm 12^\circ$). For real-world skewed captures without homography rectification, an unrectified real-skew set (S3) was not built; this is future work.
-7. **2 of 8 Dev Types Got Worse on S1**: In the 8-document dev evaluation on real captures, 2 document types experienced higher CER when binarized: `07_chl_id` (+0.0139 CER) and `14_deu_id_new` (+0.0278 CER), demonstrating that adaptive binarization is not universally beneficial on clean, pre-rectified cards.
-8. **12_deu_drvlic_new Accounts for Most S1 Test Loss [POST-HOC]**: On the test partition, `12_deu_drvlic_new` (+0.2387 CER vs E0-color) accounts for most of the net S1 degradation. **[HYPOTHESIS]**: It is hypothesized that fine pink security guilloche fibers segment into spurious character strokes under adaptive thresholding; however, note that `02_aut_drvlic_new` has a similar pink background and improved on dev (-0.0995 CER vs E0-color).
-
----
-
-## 8. Evidence & Citation Audit
-
-Every figure and metric reported in this project originates directly from script outputs under `results/`:
-
-| Artifact | Source File | Description |
-| :--- | :--- | :--- |
-| **PSM Selection** | [`results/psm_comparison_dev.csv`](results/psm_comparison_dev.csv) | CER/Confidence comparison justifying single-line PSM 7 over PSM 13/8 |
-| **Baseline Performance** | [`results/summary_E0_dev.csv`](results/summary_E0_dev.csv) | E0 Grayscale and E0 Raw Color dev metrics on S1 and S2 (3,850 crops) |
-| **Grid Search Matrices** | [`results/grid_adaptive_gaussian_dev.csv`](results/grid_adaptive_gaussian_dev.csv) | 12-parameter sensitivity grid for Adaptive Gaussian |
-| **All Dev Experiments** | [`results/summary_experiments_dev.csv`](results/summary_experiments_dev.csv) | Master table across 29 experimental runs (E0 to E8 and ablations) |
-| **Visual Montages** | [`results/before_after_examples.csv`](results/before_after_examples.csv) | 24 rule-based win/tie/loss comparisons with rendered PNG strips |
-| **Final Test Run** | [`results/FINAL_summary_test.csv`](results/FINAL_summary_test.csv) | Evaluated once on unseen 4-doctype test partition (1,900 crops per set) |
-| **Bootstrap CIs** | [`results/FINAL_paired_diff_test.csv`](results/FINAL_paired_diff_test.csv) | Paired difference bootstrap 95% confidence intervals (2,000 resamples) |
-| **Per-Doctype Test** | [`results/FINAL_per_doctype_cer_test.csv`](results/FINAL_per_doctype_cer_test.csv) | Per-document-type test breakdown across 4 test types |
-| **Post-Hoc Capped CER** | [`results/post_hoc_capped_cer_test.csv`](results/post_hoc_capped_cer_test.csv) | Post-hoc secondary metric with CER capped at 1.0 |
-| **Latency Benchmark** | [`results/preprocessing_latency_benchmark.csv`](results/preprocessing_latency_benchmark.csv) | Preprocessing-only latency on 200 test crops (single-threaded) |
-| **Methodology Rationale** | [`docs/threshold_decision.md`](docs/threshold_decision.md) | Exhaustive decision document comparing thresholding techniques |
+- Arlazarov et al., MIDV-500, Computer Optics 43(5), 2019. Bulatov et al., MIDV-2019, ICMV 2019.
+- Otsu, 1979; Niblack, 1986; Sauvola & Pietikäinen, 2000; Wolf & Jolion, 2004; Bradley & Roth,
+  2007; Gatos, Pratikakis & Perantonis, 2006; Trier & Jain, 1995.
+- Immerkær, Fast noise variance estimation, CVIU 64(2), 1996. Tomasi & Manduchi, Bilateral
+  filtering, ICCV 1998. Lowe, SIFT, IJCV 2004. Skoryukina et al., document localization by
+  feature points, ICMV 2017.
+- Full list with the decision evidence: [`docs/threshold_decision.md`](docs/threshold_decision.md).

@@ -73,6 +73,7 @@ class Template:
     width: int                     # template image size, pixels
     height: int
     fields: tuple[Field, ...]      # text fields only (photo / signature dropped)
+    root: Path = MIDV500_DIR       # folder the template was loaded from
 
     @property
     def format(self) -> str:
@@ -103,7 +104,7 @@ def load_template(doctype: str, root: Path = MIDV500_DIR) -> Template:
                     .read_text(encoding="utf-8"))
     fields = tuple(Field(name, np.asarray(v["quad"], np.float32), str(v["value"]))
                    for name, v in sorted(gt.items()) if "value" in v)
-    return Template(doctype, img.shape[1], img.shape[0], fields)
+    return Template(doctype, img.shape[1], img.shape[0], fields, root)
 
 
 @dataclass(frozen=True)
