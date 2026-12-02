@@ -81,3 +81,7 @@ def read_field(color: NDArray[np.uint8], gray: NDArray[np.uint8], box: NDArray[n
     t2, c2 = ocr_line(shape_crop(crop_field(gray, box, CROP_PAD), box_h, opts), psm=psm,
                       lang=lang, extra=(extra + " -c thresholding_method=1").strip())
     return (t2, c2, "lep_otsu") if c2 > conf else (text, conf, "color")
+
+
+# Frozen in Stage 7 (docs/PROGRESS.md): raw-line mode + colour / Leptonica confidence ensemble.
+FINAL_OPTIONS = OcrOptions(psm13=True, ensemble=True, name="final")

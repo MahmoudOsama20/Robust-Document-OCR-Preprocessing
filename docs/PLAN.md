@@ -1,6 +1,6 @@
 # Project Plan: Robust ID-Card OCR Preprocessing (A to Z)
 
-Status on 2026-12-01: Stages 0-6 done; preprocessing frozen (geometry -> gated bilateral -> background division -> Tesseract) (see docs/PROGRESS.md for all measured numbers).
+Status on 2026-12-02: Stages 0-8 done (test run once on 2026-12-02); pipeline frozen (geometry -> gated bilateral -> background division -> Tesseract psm 13, colour/Leptonica confidence ensemble) (see docs/PROGRESS.md for all measured numbers).
 No numbers in this file are results, except the short status notes in the roadmap table,
 which are copied from docs/PROGRESS.md.
 
@@ -124,8 +124,8 @@ commit `stage-N: <title>` (AGENTS.md rule 5).
 | 4 | Gray + illumination | `photometric.py` (channel choice, background division, CLAHE), `stress.py` (synthetic dim / shadow) | **done** (`color_div31` 0.365 vs 0.383; binarization input `lum_div31`) |
 | 5 | **Binarization bake-off** | `binarize.py` with 7 external methods + 3 Tesseract-internal modes, tuned on frame 05, scored on frames 15/25 and stress | **done**; decided in Stage 6 |
 | 6 | Denoise + cleanup + final thresholding decision | `denoise.py` (median, bilateral, NLM, speck removal, noise estimate); Stage 6b noise-gated bilateral | **done**: no external binarization (`docs/threshold_decision.md`); denoising = noise-gated bilateral (6b) |
-| 7 | Field OCR + selection | per-field psm / whitelist, gray-vs-binary selection by confidence | dev field accuracy per field type |
-| 8 | Freeze + test | `configs/pipeline.yaml` frozen; one test run; MIDV-2019 L/D run | `FINAL_*` results with CIs |
+| 7 | Field OCR + selection | `fieldocr.py`: whitelist, psm 13, scaling, border, confidence ensemble; screen then confirm | **done**: psm 13 + ensemble adopted (dev real 0.369 -> 0.355; dim + shadow 0.644 -> 0.537) |
+| 8 | Freeze + test | one-time test run on 14 held-out types + stress + MIDV-2019; placeholder fields re-scored | **done**: MIDV-500 test CER 0.636 -> 0.329; MIDV-2019 0.721 -> 0.452 (corrected) |
 | 9 | Report | README rebuilt from `results/` only, before/after gallery, `docs/threshold_decision.md`, CLI | every number traceable to a file |
 
 ## 7. The thresholding decision (how it will be made)

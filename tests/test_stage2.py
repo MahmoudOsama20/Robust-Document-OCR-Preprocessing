@@ -66,3 +66,26 @@ def test_cluster_bootstrap_ci_brackets_mean() -> None:
     m, lo, hi = cluster_bootstrap_ci(vals, clusters, n_boot=500)
     assert lo <= m <= hi
     assert abs(m - 0.5) < 1e-9
+
+
+def test_list_frames_reads_flat_midv2019_layout(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from docprep.midv import list_frames
+    for cd, n in (("LG", "02"), ("DX", "02"), ("LG", "05")):
+        (tmp_path / "images" / cd).mkdir(parents=True, exist_ok=True)
+        (tmp_path / "ground_truth" / cd).mkdir(parents=True, exist_ok=True)
+        (tmp_path / "images" / cd / f"{cd}{n}_05.tif").write_bytes(b"x")
+        (tmp_path / "ground_truth" / cd / f"{cd}{n}_05.json").write_text('{"quad": []}')
+    refs = list_frames(["02_aut_drvlic_new"], tmp_path)
+    assert sorted(r.name for r in refs) == ["DX02_05", "LG02_05"]
+    assert {r.condition for r in refs} == {"low_light", "distorted"}
+    assert {r.device for r in refs} == {"galaxy_s10", "iphone_xs_max"}
+
+
+def test_scoreable_excludes_placeholders() -> None:
+    import numpy as np
+    from docprep.midv import Field
+    q = np.zeros((4, 2), np.float32)
+    assert Field("a", q, "Sojli").scoreable
+    assert not Field("b", q, "*").scoreable
+    assert not Field("c", q, "-").scoreable
+    assert not Field("d", q, "ΕΛΛ").scoreable

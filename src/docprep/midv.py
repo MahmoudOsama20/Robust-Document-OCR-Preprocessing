@@ -26,10 +26,14 @@ from numpy.typing import NDArray
 from .paths import CONFIGS_DIR, RAW_DIR
 
 MIDV500_DIR: Path = RAW_DIR / "midv500"
+MIDV2019_DIR: Path = RAW_DIR / "midv2019"   # frames only; templates come from MIDV-500
 SPLITS_PATH: Path = CONFIGS_DIR / "splits.json"
 CONDITIONS: dict[str, str] = {"T": "table", "K": "keyboard", "H": "hand",
-                              "P": "partial", "C": "clutter"}
-DEVICES: dict[str, str] = {"A": "iphone5", "S": "galaxy_s3"}
+                              "P": "partial", "C": "clutter",
+                              # MIDV-2019 (Bulatov et al., 2019): 2160 x 3840 frames
+                              "D": "distorted", "L": "low_light"}
+DEVICES: dict[str, str] = {"A": "iphone5", "S": "galaxy_s3",
+                           "G": "galaxy_s10", "X": "iphone_xs_max"}
 
 # ISO/IEC 7810 physical sizes (mm) and the 300 DPI canvas used for rectification
 ID1_MM: tuple[float, float] = (85.60, 53.98)
@@ -54,6 +58,13 @@ class Field:
     @property
     def latin(self) -> bool:
         return is_latin(self.value)
+
+    @property
+    def scoreable(self) -> bool:
+        """Latin-script text with at least one letter or digit. Excludes placeholders such as
+        "*" (MIDV-500's stand-in for non-Latin text) and a lone "-" (empty-field marker);
+        found after the Stage 8 test run, see docs/PROGRESS.md."""
+        return self.latin and any(c.isalnum() for c in self.value)
 
 
 @dataclass(frozen=True)
@@ -133,12 +144,23 @@ def list_doctypes(root: Path = MIDV500_DIR) -> list[str]:
 
 
 def list_frames(doctypes: list[str], root: Path = MIDV500_DIR) -> list[FrameRef]:
+    """Frames with corner ground truth, for the given document types.
+
+    Two layouts are read: MIDV-500 keeps each type in its own folder
+    (<root>/<doctype>/images/<CD>/...), while the MIDV-2019 zips unpack into shared folders
+    (<root>/images/<CD>/<CD><nn>_<ff>.tif), where <nn> is the type number (e.g. 02).
+    """
     out: list[FrameRef] = []
     for dt in doctypes:
-        for img in sorted((root / dt / "images").glob("*/*.tif")):
-            gt = root / dt / "ground_truth" / img.parent.name / f"{img.stem}.json"
-            if gt.exists():
-                out.append(FrameRef(dt, img, gt))
+        per_type = root / dt / "images"
+        if per_type.is_dir():
+            imgs = [(p, root / dt / "ground_truth" / p.parent.name / f"{p.stem}.json")
+                    for p in sorted(per_type.glob("*/*.tif"))]
+        else:
+            num = dt.split("_")[0]
+            imgs = [(p, root / "ground_truth" / p.parent.name / f"{p.stem}.json")
+                    for p in sorted((root / "images").glob(f"*/??{num}_*.tif"))]
+        out += [FrameRef(dt, img, gt) for img, gt in imgs if gt.exists()]
     return out
 
 

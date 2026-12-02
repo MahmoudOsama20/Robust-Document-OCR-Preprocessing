@@ -459,3 +459,163 @@ Observations for later stages (not decisions):
   when a binary image is required.
 - The gate never fires on real MIDV-500 frames, so on this data its benefit is shown only
   under synthetic noise. Stage 8 tests it on real low light (MIDV-2019).
+
+## Stage 7: field-level OCR configuration (2026-12-01)
+
+Run on the **Windows lab machine** (Tesseract 5.4.0.20240606). Modules `src/docprep/pipeline.py`
+(frozen preprocessing) and `src/docprep/fieldocr.py`; script `scripts/stage7_fieldocr.py
+--phase all` -> `results/stage7_summary_{screen,confirm}_dev.json`,
+`results/stage7_fields_{screen,confirm}_dev.csv`, `results/stage7_combined_dev.json`.
+Preprocessing is fixed; only the way Tesseract reads each crop changes. `base` = --psm 7 on the
+colour crop (= Stage 6 output).
+
+Dictionaries off (`load_system_dawg`, `load_freq_dawg`) was dropped before the run: on
+Tesseract 5 these are init-only, and passed with `-c` or a config file they gave identical
+output on every field of a 3-type pilot (`--print-parameters` still showed them on).
+
+Screen (frame 05, tuning half, 175 frames; real + dim; 499 s). Paired difference to `base`:
+
+| Option | Real [95% CI] | Dim [95% CI] | Screen |
+| :-- | :-- | :-- | :-- |
+| `whitelist` (digits . - / on numeric fields) | -0.002 [-0.004, +0.001] | +0.000 [-0.002, +0.004] | fail |
+| `psm13` (raw line) | -0.010 [-0.021, +0.001] | -0.017 [-0.028, -0.006] | **pass** |
+| `scale40` | +0.009 [-0.001, +0.019] | +0.004 [-0.004, +0.013] | fail |
+| `scale60` | +0.016 [+0.005, +0.028] | +0.021 [+0.011, +0.031] | fail |
+| `border` (10 px white) | +0.010 [-0.003, +0.023] | +0.018 [+0.004, +0.034] | fail |
+| `ensemble` (colour vs Leptonica adaptive Otsu, keep higher confidence) | -0.015 [-0.022, -0.009] | -0.019 [-0.026, -0.013] | **pass** |
+
+Confirm (real: frames 15 + 25, 7,004 fields; stress: frame 15 of the tuning half; 767 s).
+`combined` = `psm13` + `ensemble`:
+
+| Setting | Real | Dim | Shadow | Dim + shadow | Mean of 4 |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| `base` | 0.369 | 0.407 | 0.366 | 0.644 | 0.447 |
+| **`combined`** | **0.355** | **0.374** | **0.356** | **0.537** | **0.405** |
+
+`combined - base`: real -0.014 [-0.018, -0.009], dim -0.033 [-0.044, -0.022], shadow -0.011
+[-0.020, -0.002], dim + shadow -0.107 [-0.123, -0.092]. On real frames it is better in every
+capture condition (table -0.011, keyboard -0.012, hand -0.018, clutter -0.013, partial -0.016;
+all CIs below 0). Rule: real upper bound -0.009 < +0.005 and mean of four 0.405 < 0.447 ->
+**`combined` adopted**.
+
+Exact-match rate, `combined - base`: real -0.008 [-0.016, +0.000], dim +0.000, shadow -0.021
+[-0.038, -0.006], dim + shadow +0.012 [-0.002, +0.027]. The ensemble keeps the Leptonica
+reading for 41% of fields in every condition.
+
+Observation, not a decision (found on the confirm frames, so not acted on here). By field type on
+real frames, `combined - base`: text fields (4,981) CER -0.023 [-0.029, -0.017], exact +0.005
+[-0.005, +0.015]; numeric/date fields (2,023) CER +0.008 [+0.001, +0.016], exact **-0.040**
+[-0.055, -0.025]. The gain comes from names and other text; on numbers the new
+configuration drops or swaps single characters more often. Routing numeric fields to `base`
+is a candidate for future work; it would need fresh frames to evaluate. Stage 8 reports
+results by field type.
+
+**Frozen reading configuration:** `--psm 13` on the colour crop and on the gray crop with
+`thresholding_method=1`; keep the reading with the higher mean word confidence
+(`docprep.fieldocr.FINAL_OPTIONS`).
+
+Tests: `uv run pytest -q` -> 39 passed.
+
+## Stage 8: final test, run once (2026-12-02)
+
+Run once on the **Windows lab machine** (Tesseract 5.4.0.20240606, OpenCV 5.0.0, 2,023 s,
+not a forced re-run). Script `scripts/stage8_final_test.py --final-test-run` ->
+`results/stage8_summary_test.json`, `results/stage8_fields_{midv500,stress,midv2019}_test.csv`,
+`results/stage8_frames_*_test.csv`, `results/geometry_test.json`.
+Frozen pipeline: locate (Stage 3) -> noise-gated bilateral (sigma > 1.762, 6b) -> background
+division per colour channel (Stage 4) -> `--psm 13` colour / Leptonica confidence ensemble
+(Stage 7). Blur gate threshold 70.5 (Stage 3).
+
+Data: the 14 held-out test types. MIDV-500: all 420 test frames (10 clips x 3 frames).
+Stress: frame 15 of every test clip (140 frames) x dim / shadow / dim + shadow. MIDV-2019:
+the same 14 types, 4 clips each (low light and strong distortion, Galaxy S10 and iPhone XS
+Max, 2160 x 3840), 3 frames per clip = 168 frames; downloaded with
+`scripts/stage2_download.py --dataset midv2019` (`results/stage2_download_midv2019.json`).
+
+### Scoring correction (found after the run; no OCR re-run)
+
+`29_irn_drvlic` scored 1.0 under every setting. All 7 of its "Latin" fields have the ground
+truth `*`, a placeholder MIDV-500 uses for Persian-script text; the Latin-script check let it
+through because `*` contains no letters. Fields whose ground truth contains no letter or digit
+are therefore excluded by `scripts/stage8_rescore.py` -> `results/stage8_summary_test_rescored.json`.
+That drops the `*` fields of `29_irn_drvlic` and one lone `-` (empty-field marker) of
+`13_deu_drvlic_old`: 224 of 4,082 MIDV-500 field instances, 225 per stress condition,
+96 of 1,740 MIDV-2019 instances. The as-run numbers remain in `stage8_summary_test.json`.
+On dev the same placeholders affect 4 of 19 fields of `18_dza_passport` and one `-` field
+each of `35_nor_drvlic` and `36_pol_drvlic`. They score about 1.0 under every setting, so
+dev comparisons are unaffected; absolute dev CERs are slightly inflated.
+**The corrected numbers below are the headline results.**
+
+### MIDV-500 test (corrected; 3,858 fields, 140 clips)
+
+| Setting | Mean field CER [95% CI] | Exact |
+| :-- | :-- | :-- |
+| `raw_full` (Tesseract on the raw photo; "before") | 0.636 [0.587, 0.686] | 17.4% |
+| `oracle_base` (annotated corners, colour, --psm 7) | 0.366 [0.327, 0.403] | 38.3% |
+| `abl_no_preproc` (located card, no denoising / division, --psm 7) | 0.360 [0.323, 0.402] | 40.9% |
+| **`final`** | **0.329 [0.294, 0.371]** | **41.1%** |
+
+Paired differences (corrected): `final - raw_full` **-0.306 [-0.353, -0.259]** (exact +23.7
+points [+19.8, +27.3]); `final - oracle_base` -0.036 [-0.059, -0.010]; `final - abl_no_preproc`
+-0.030 [-0.039, -0.023].
+Ablations (variant - final): Stage 1 geometry instead of Stage 3 +0.400 [+0.362, +0.437];
+annotated corners instead of located ones +0.007 [-0.019, +0.029] (geometry at the annotation
+level); no background division +0.011 [+0.006, +0.015]; Stage 6 reading (--psm 7 colour)
+instead of Stage 7 +0.010 [+0.003, +0.017]; no gate +0.000 (the gate never fired on MIDV-500).
+As-run (uncorrected) for reference: `final` 0.365, `raw_full` 0.650, `final - raw_full`
+-0.285 [-0.331, -0.239].
+
+By capture condition (`final` / `raw_full`): table 0.227 / 0.558, keyboard 0.303 / 0.729,
+hand 0.278 / 0.492, clutter 0.397 / 0.703, partial 0.490 / 0.720. By field type: numeric
+0.307 / 0.678, text 0.338 / 0.620. Every one of the 13 scoreable test types improves; the
+range is `49_usa_ssn82` 0.113 (raw 0.775) to `02_aut_drvlic_new` 0.471 (raw 0.727).
+Card located on 98.3% of frames. Blur gate: rejects 4.4% of frames; `final` CER 0.347 on
+kept frames vs 0.916 on rejected ones (as-run scoring).
+
+### Synthetic stress on test (corrected; 1,336 fields per condition)
+
+| Condition | `abl_no_preproc` | `final` | Difference |
+| :-- | :-- | :-- | :-- |
+| Dim | 0.453 | 0.331 | -0.122 [-0.150, -0.095] |
+| Shadow | 0.437 | 0.316 | -0.120 [-0.140, -0.101] |
+| Dim + shadow | 0.779 | 0.486 | -0.294 [-0.330, -0.261] |
+
+Ablations under stress (variant - final): no gate: dim +0.008 [-0.003, +0.018],
+dim + shadow +0.137 [+0.114, +0.161]. No division: dim +0.015, shadow +0.075 [+0.061, +0.088],
+dim + shadow +0.068. Stage 6 reading: dim +0.024, shadow +0.006 (ns), dim + shadow +0.112.
+These replicate the dev findings.
+
+### MIDV-2019 test types (corrected; 1,644 fields, 56 clips)
+
+| Subset | `raw_full` | `oracle_base` | `final` | `final - raw_full` | `final - oracle_base` |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| All | 0.721 | 0.487 | **0.452** | -0.269 [-0.338, -0.202] | -0.035 [-0.081, +0.015] |
+| Low light (LG, LX) | 0.806 | 0.689 | **0.614** | -0.192 [-0.273, -0.119] | **-0.075 [-0.123, -0.025]** |
+| Strong distortion (DG, DX) | 0.637 | 0.286 | **0.290** | -0.347 [-0.446, -0.242] | +0.004 [-0.068, +0.088] |
+
+On real low light, the parts that help are background division (no division +0.022
+[+0.012, +0.035]), the Stage 7 reading (+0.049 [+0.022, +0.081]) and located geometry
+(Stage 1 geometry +0.161). Under strong distortion, Stage 1 geometry fails (+0.602) and
+Stage 3 geometry matches the annotated corners. By phone (as-run): low light Galaxy S10 0.654,
+iPhone XS Max 0.612; distortion 0.380 and 0.276.
+
+**The noise gate never fired on real low-light photos.** Estimated noise on the rectified
+300 DPI card (from `stage8_frames_midv2019_test.csv`): low light median 0.57, 90th percentile
+1.07, max 1.24, all below the 1.762 threshold. The synthetic dim set measured 3.0-4.0.
+Modern phones denoise in camera, and resampling a 4K frame to 300 DPI averages out
+what remains, so real low light shows up as low contrast and blur, not Gaussian noise. The
+gate's benefit is therefore shown only for synthetic noise; whether bilateral filtering would
+help these real low-light cards was not measured.
+
+### Other observations
+
+- The Stage 7 observation that the new reading hurts numeric fields did **not** replicate on
+  test. `final - abl_base_reading` (as-run): numeric -0.002 [-0.009, +0.005], exact +0.003
+  (ns); text -0.013 [-0.022, -0.005], exact -0.018 [-0.031, -0.004].
+- Time per frame (mean, Windows, 15 frames processed in parallel, so per-frame times are
+  inflated): locate 0.83 s, preprocess 0.30 s, reading 5.73 s (the ensemble reads each field
+  twice), total 6.86 s.
+- Low light remains the weakest condition (0.614). The remaining error there is mostly low
+  contrast and motion blur, which none of the preprocessing stages targets.
+
+Tests: `uv run pytest -q` -> 41 passed (adds a test for `Field.scoreable`).

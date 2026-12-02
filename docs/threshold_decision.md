@@ -105,6 +105,10 @@ shadow and with synthetic dim light):
 - Stage 6: no candidate met that rule, with or without bilateral denoising.
   Leptonica adaptive Otsu missed only on shadow (upper bound +0.012 and +0.013).
   -> **no external binarization**.
+- Stage 6b: bilateral denoising is applied only to noisy cards (estimated noise sigma > 1.762);
+  this keeps real-photo accuracy unchanged and the low-light gain (dim -0.069, dim + shadow
+  -0.120 vs no denoising). Final preprocessing: geometry -> gated bilateral -> background
+  division per colour channel -> Tesseract's own thresholding.
 
 ## Limitations
 
