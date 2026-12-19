@@ -222,3 +222,9 @@ data/raw/        downloaded data (not in git, except one MIT-licensed sample fra
   filtering, ICCV 1998. Lowe, SIFT, IJCV 2004. Skoryukina et al., document localization by
   feature points, ICMV 2017.
 - Full list with the decision evidence: [`docs/threshold_decision.md`](docs/threshold_decision.md).
+
+## License
+
+Code: [MIT](LICENSE). The MIDV-500 and MIDV-2019 data are not redistributed here (except one
+sample frame under its own license in `data/raw/midv500_sample/`); they are provided by
+Smart Engines, whose documentation lists the terms and image attributions.
