@@ -1,0 +1,3 @@
+{"_provenance": "Copied from the printed output of the Rule 4 cell, first Kaggle run, 2026-12-19: Tesseract on every 3rd packed test frame (140 frames) against results/stage8_fields_midv500_test.csv.",
+ "tesseract:final": {"ours": 0.3407, "ours_ci95": [0.2872, 0.3958], "stage8": 0.3294, "stage8_setting": "final", "n_ours": 1167, "n_stage8": 3858, "inside_ci": true},
+ "tesseract:card_raw": {"ours": 0.3608, "ours_ci95": [0.307, 0.4181], "stage8": 0.3598, "stage8_setting": "abl_no_preproc", "n_ours": 1167, "n_stage8": 3858, "inside_ci": true}}

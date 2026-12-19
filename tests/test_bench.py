@@ -104,3 +104,16 @@ def test_tesseract_settings_run_on_a_card(pack) -> None:  # type: ignore[no-unty
     assert {r["setting"] for r in rows} == {"tesseract:card_raw", "tesseract:card_prep",
                                             "tesseract:final"}
     assert all(0.0 <= r["cer"] <= 1.0 for r in rows)
+
+
+def test_write_then_read_rows_round_trips(tmp_path: Path) -> None:
+    rows = [{"set": "dev", "setting": "e:card_raw", "doctype": "d", "frame": "f", "clip": "d/CA",
+             "condition": "table", "device": "iphone5", "located": 1, "field": "a", "ftype": "text",
+             "gt": "ABC", "pred": "ABD", "cer": 0.3333, "exact": 0, "conf": 0.9, "t_read": 0.0123},
+            {"set": "dev", "setting": "e:card_raw", "doctype": "d", "frame": "g", "clip": "d/CA",
+             "condition": "table", "device": "iphone5", "located": 0, "field": "a", "ftype": None,
+             "gt": "ABC", "pred": "", "cer": 1.0, "exact": 0, "conf": -1.0, "t_read": None}]
+    bench.write_rows(tmp_path / "r.csv", rows)
+    back = bench.read_rows(tmp_path / "r.csv")
+    assert back[0]["cer"] == 0.3333 and back[0]["t_read"] == 0.0123 and back[0]["located"] == 1
+    assert back[1]["t_read"] is None and back[1]["exact"] == 0

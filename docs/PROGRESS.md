@@ -700,3 +700,28 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   EasyOCR (CPU); docTR and PaddleOCR could not be tried there (model downloads blocked), so
   their first run is on Kaggle, with a self-test cell that prints a few readings per engine and
   a failure in one engine does not stop the others. No benchmark number exists yet.
+- **Dev run 1 (Kaggle T4, 2026-12-19)**; numbers in `results/phase_b/dev_run1_compact.json` and
+  `results/phase_b/reproduction_check_run1.json`.
+  - *Rule 4 passed.* Tesseract on the packed cards: `final` 0.341 [0.287, 0.396] against Stage 8
+    0.329; `card_raw` 0.361 [0.307, 0.418] against Stage 8 `abl_no_preproc` 0.360 (both inside
+    the CI; 140 test frames, every 3rd).
+  - *Dev, 350 frames, 3398 fields, field CER on `card_raw` -> `card_prep`:* docTR parseq
+    0.210 -> 0.206, docTR crnn 0.209 -> 0.213, EasyOCR 0.454 -> 0.468, Tesseract 0.380 -> 0.366
+    (frozen `final` reading: 0.358).
+  - *Paired effect of the preprocessing, by rule 1:* helps Tesseract (-0.014 [-0.020, -0.008];
+    `final` -0.021) and docTR parseq (-0.005 [-0.008, -0.002]); hurts docTR crnn (+0.003
+    [0.001, 0.006]) and EasyOCR (+0.014 [0.010, 0.018]). Every effect is within 0.021 CER.
+  - *Same crops, different recogniser:* docTR 0.206-0.213 against Tesseract 0.358-0.380, a gap
+    about 7 times larger than any preprocessing effect, at a median 4.7 ms (crnn) / 19.6 ms
+    (parseq) against 116 ms (Tesseract base) and 230 ms (`final`) per field.
+  - *Reading:* once the card is found and straightened, the cleaning step (denoise + background
+    division) is worth at most about 0.02 CER on dev, and only for some engines; the large gain
+    over raw photos comes from locating and straightening (Stage 8: raw page 0.636 -> located card,
+    no cleaning 0.360 -> final 0.329). The recogniser choice matters more than the cleaning.
+  - *Caveats.* Recognition-only on padded crops: EasyOCR's number (0.454-0.468) says little about
+    EasyOCR in general, only about this adapter. Dev is frame 15 of each dev clip, so dev and
+    test CERs are not comparable with each other. PaddleOCR failed (the package had not been
+    installed); it now runs in its own virtual environment via `scripts/bench_paddle.py`.
+    GPU memory: torch peak allocation 120-160 MB for the three torch engines (EasyOCR 802 MB by
+    `nvidia-smi`, which includes the CUDA context). The Tesseract row's `device: gpu` is a
+    labelling slip (fixed in the notebook); Tesseract runs on the CPU.

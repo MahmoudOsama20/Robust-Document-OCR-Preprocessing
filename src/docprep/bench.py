@@ -199,3 +199,14 @@ def write_rows(path: Path, rows: list[dict]) -> None:
         w = csv.DictWriter(fh, fieldnames=cols)
         w.writeheader()
         w.writerows(rows)
+
+
+def read_rows(path: Path) -> list[dict]:
+    """Inverse of `write_rows` (types restored), e.g. for rows produced in another process."""
+    out: list[dict] = []
+    for r in csv.DictReader(path.open(encoding="utf-8")):
+        r["cer"], r["conf"] = float(r["cer"]), float(r["conf"])
+        r["exact"], r["located"] = int(r["exact"]), int(r["located"])
+        r["t_read"] = float(r["t_read"]) if r["t_read"] != "" else None
+        out.append(r)
+    return out
