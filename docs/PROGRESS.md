@@ -674,3 +674,29 @@ Goal: make the finished project easy to see and try. No pipeline code or result 
   template matched at 0.006 and returned 0/9 fields without any hint. The demo now warns when
   the match is below 0.15 (correct matches on the six examples score 0.45-0.89).
 - Tests: 48 passed (adds 3 demo tests).
+
+## Phase B (started 2026-12-19): benchmark against modern OCR engines
+
+Goal: test whether the pipeline also helps deep-learning OCR and a vision-language model, and
+what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was run.
+- **`scripts/pack_for_kaggle.py`** packs the evaluation frames for a private Kaggle dataset:
+  camera photo, straightened card, cleaned card (colour and gray), located corners, timing, and
+  the scoreable fields with their boxes and true values (`frames.jsonl`, `MANIFEST.json`).
+  Sets: dev (frame 15 of every dev clip, 350 frames), test (all 420 frames), MIDV-2019 test
+  types (168 frames). Output `dist/kaggle/` and `dist/docprep-bench.zip` (git-ignored).
+  `--verify-only` re-checks that every file exists and every box lies inside its card.
+- **Check on real frames** (3 frames of `07_chl_id`, 30 fields): Tesseract final reading on the
+  packed JPEG cards gives field CER 0.083, on the in-memory cards 0.086; 3 of 30 fields differ.
+  Only the packing was checked here (a test-split type, 3 frames); nothing was tuned and it is not a result.
+- **`19_esp_drvlic` stays untouched** until after the test run (test split; see PHASE_B.md).
+- Tests: 5 new (`tests/test_pack.py`), all pass; the rest of the suite that runs without the
+  dataset is unchanged and green.
+- **`src/docprep/bench.py` and `notebooks/phase_b_benchmark.ipynb`** (engines notebook). The module
+  scores any number of settings on the same packed fields (`run_settings`), gives the paired
+  preprocessing effect with the verdict of rule 1 (`summarise`, `effect_label`), per-field
+  latency (median, p95) and GPU memory, and checks Tesseract against Stage 8
+  (`compare_to_reference`). 8 tests (`tests/test_bench.py`); suite 49 passed without the dataset.
+  The notebook ran end to end in the cloud workspace on 2 packed frames with Tesseract and
+  EasyOCR (CPU); docTR and PaddleOCR could not be tried there (model downloads blocked), so
+  their first run is on Kaggle, with a self-test cell that prints a few readings per engine and
+  a failure in one engine does not stop the others. No benchmark number exists yet.
