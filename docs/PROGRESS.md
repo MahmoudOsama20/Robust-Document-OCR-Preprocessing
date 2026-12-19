@@ -652,10 +652,17 @@ Goal: make the finished project easy to see and try. No pipeline code or result 
 - **Demo** `space/app.py` (Gradio) over `space/demo_core.py` (no Gradio import, unit-tested in
   `tests/test_space.py`). Shows the detected outline, the straightened card, the cleaned card,
   the fields, and plain Tesseract on the raw photo as the "before".
-  `scripts/build_space.py` builds the Hugging Face Space bundle in `dist/space/`: the app, a copy
-  of `src/docprep`, the 50 templates and six example photos from test-split types
-  (`15_deu_id_old` HA, `24_fin_id` KA, `07_chl_id` CS, `16_deu_passport_new` TA, MIDV-2019
-  `DG21_15` and `LX24_15`), about 63 MB. `--push USER/SPACE` uploads it.
+  `scripts/build_space.py` builds the deployable bundle in `dist/space/`: the app, a Dockerfile
+  and `render.yaml`, a copy of `src/docprep`, the 50 templates and six example photos from
+  test-split types (`15_deu_id_old` HA, `24_fin_id` KA, `07_chl_id` CS, `16_deu_passport_new` TA,
+  MIDV-2019 `DG21_15` and `LX24_15`), about 63 MB. It is pushed as its own repository
+  (`docprep-demo`) and served by Render's free tier.
+- **Hosting.** Hugging Face now requires a paid plan for Gradio Spaces on CPU (402 on create),
+  so the demo moved to Render's free Docker tier. Measured in the cloud workspace, one read
+  peaks at 330-370 MB before Gradio, `auto` (50 templates) at 414 MB and about 24 s. So with
+  `DOCPREP_LOW_MEMORY=1` (set in the Dockerfile) the demo hides `auto`, serves one request at a
+  time, and shrinks photos to at most 1920 px. On the MIDV-2019 example `DG21_15` this gives
+  the same 6/8 exact fields as full resolution.
 - **README** badges, one-line headline, `docs/demo.png` (`scripts/make_demo_figure.py`:
   MIDV-2019 `DG21_15`, raw Tesseract finds no text, the pipeline reads 5 of 8 fields exactly;
   Tesseract 5.3.4 in the cloud workspace).

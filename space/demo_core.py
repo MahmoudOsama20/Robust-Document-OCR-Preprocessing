@@ -29,12 +29,20 @@ _CANDIDATES = [HERE / "templates", HERE.parent / "data" / "raw" / "midv500"]
 TEMPLATES = Path(os.environ.get("DOCPREP_TEMPLATES")
                  or next((p for p in _CANDIDATES if p.is_dir()), _CANDIDATES[0]))
 AUTO = "auto (tries every template, slow)"
+# Small hosts (Render free): no 'auto' (tries 50 templates, ~25 s and +80 MB) and big photos are
+# shrunk. MIDV-500 frames are 1080x1920, so 1920 px keeps the resolution the pipeline was tuned on.
+LOW_MEMORY = os.environ.get("DOCPREP_LOW_MEMORY", "") not in ("", "0")
+MAX_SIDE = 1920
 READING = {"color": "colour crop", "lep_otsu": "Tesseract binarized"}
 
 
 @lru_cache(maxsize=1)
 def doctypes() -> list[str]:
     return list_doctypes(TEMPLATES)
+
+
+def choices() -> list[str]:
+    return doctypes() if LOW_MEMORY else [AUTO, *doctypes()]
 
 
 def _templates(doctype: str):  # type: ignore[no-untyped-def]
@@ -71,6 +79,9 @@ def run(photo_rgb: np.ndarray | None, doctype: str, with_raw: bool = True) -> di
     if photo_rgb.ndim == 2:
         photo_rgb = cv2.cvtColor(photo_rgb, cv2.COLOR_GRAY2RGB)
     photo = cv2.cvtColor(photo_rgb[..., :3], cv2.COLOR_RGB2BGR)
+    scale = MAX_SIDE / max(photo.shape[:2])
+    if LOW_MEMORY and scale < 1:
+        photo = cv2.resize(photo, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA)
     t0 = time.perf_counter()
     res = read_photo(photo, _templates(doctype))
     raw = raw_tesseract(photo) if with_raw else ""

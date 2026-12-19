@@ -1,10 +1,11 @@
 """docprep demo: read a phone photo of an ID card with the frozen pipeline.
 
-Runs on Hugging Face Spaces (bundle built by scripts/build_space.py) or from the repo:
-    uv run --with gradio python space/app.py
+Runs from the repo:   uv run --with gradio python space/app.py
+or as a container on Render (bundle + Dockerfile built by scripts/build_space.py).
 """
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ sys.path.insert(0, str(HERE))
 
 import gradio as gr  # noqa: E402
 
-from demo_core import AUTO, doctypes, run  # noqa: E402
+from demo_core import LOW_MEMORY, choices, run  # noqa: E402
 
 REPO = "https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing"
 EXAMPLES = [  # file in examples/, document type, what it shows
@@ -57,7 +58,7 @@ with gr.Blocks(title="docprep: robust ID-card OCR") as demo:
     with gr.Row():
         with gr.Column(scale=1):
             photo = gr.Image(type="numpy", label="Photo of an ID card", height=420)
-            doctype = gr.Dropdown([AUTO, *doctypes()], value="15_deu_id_old",
+            doctype = gr.Dropdown(choices(), value="15_deu_id_old",
                                   label="Document type")
             show_raw = gr.Checkbox(True, label="Also run Tesseract on the raw photo (the 'before')")
             go = gr.Button("Read the card", variant="primary")
@@ -85,4 +86,6 @@ with gr.Blocks(title="docprep: robust ID-card OCR") as demo:
     gr.Markdown(FOOTER)
 
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=2).launch()
+    demo.queue(default_concurrency_limit=1 if LOW_MEMORY else 2).launch(
+        server_name=os.environ.get("HOST", "127.0.0.1"),
+        server_port=int(os.environ.get("PORT", 7860)))

@@ -1,12 +1,12 @@
-"""Assemble the Hugging Face Space bundle (and optionally upload it).
+"""Assemble the deployable demo bundle (Docker image for Render's free tier).
 
     uv run python scripts/build_space.py                     # -> dist/space/
-    uv run --with huggingface_hub python scripts/build_space.py --push USER/SPACE
 
-The bundle holds the demo app, a copy of src/docprep, the 50 blank MIDV-500 templates with their
-field boxes, and six example photos from document types held out from tuning (converted to JPEG).
-It needs the dataset downloaded by Stage 2 (data/raw/midv500, data/raw/midv2019).
-For --push, log in first (`uv run --with huggingface_hub hf auth login`) or set HF_TOKEN.
+The bundle holds the demo app, a Dockerfile and render.yaml, a copy of src/docprep, the 50 blank
+MIDV-500 templates with their field boxes, and six example photos from document types held out
+from tuning (converted to JPEG). It needs the dataset downloaded by Stage 2 (data/raw/midv500,
+data/raw/midv2019). dist/space/ can be its own git repository (the demo repo Render deploys);
+rebuilding keeps its .git folder.
 """
 from __future__ import annotations
 
@@ -33,13 +33,17 @@ EXAMPLES = {
 
 
 def build(out: Path = OUT) -> Path:
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
+    if (out / "pyproject.toml").exists() or out.resolve() in (REPO, REPO.parent):
+        sys.exit(f"refusing to clear {out}: it looks like a project folder, pick an empty one")
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.iterdir():                      # clear the previous build, keep .git
+        if old.name != ".git":
+            shutil.rmtree(old) if old.is_dir() else old.unlink()
     space = REPO / "space"
-    for name in ("app.py", "demo_core.py", "requirements.txt", "packages.txt"):
+    for name in ("app.py", "demo_core.py", "requirements.txt", "Dockerfile", "render.yaml",
+                 ".dockerignore"):
         shutil.copy2(space / name, out / name)
-    shutil.copy2(space / "SPACE_README.md", out / "README.md")
+    shutil.copy2(space / "DEMO_README.md", out / "README.md")
     shutil.copy2(REPO / "LICENSE", out / "LICENSE")
     shutil.copytree(REPO / "src" / "docprep", out / "docprep",
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -62,29 +66,17 @@ def build(out: Path = OUT) -> Path:
             sys.exit(f"missing example frame {RAW / rel}")
         cv2.imwrite(str(out / "examples" / name), img, [cv2.IMWRITE_JPEG_QUALITY, 92])
 
-    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 1e6
+    size = sum(p.stat().st_size for p in out.rglob("*")
+               if p.is_file() and ".git" not in p.relative_to(out).parts) / 1e6
     print(f"bundle: {out}  ({len(doctypes)} templates, {len(EXAMPLES)} examples, {size:.0f} MB)")
     return out
-
-
-def push(out: Path, repo_id: str) -> None:
-    from huggingface_hub import HfApi
-
-    api = HfApi()
-    api.create_repo(repo_id, repo_type="space", space_sdk="gradio", exist_ok=True)
-    api.upload_folder(folder_path=str(out), repo_id=repo_id, repo_type="space",
-                      commit_message="Update demo bundle")
-    print(f"uploaded: https://huggingface.co/spaces/{repo_id}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=OUT)
-    ap.add_argument("--push", metavar="USER/SPACE", help="upload the bundle to this Space")
     args = ap.parse_args()
-    out = build(args.out)
-    if args.push:
-        push(out, args.push)
+    build(args.out)
 
 
 if __name__ == "__main__":

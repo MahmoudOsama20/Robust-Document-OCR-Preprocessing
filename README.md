@@ -1,13 +1,13 @@
 # Robust Document OCR Preprocessing
 
 [![tests](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml/badge.svg)](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml)
-[![demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-ffcc4d)](https://huggingface.co/spaces/MahmoudOsama20/docprep-id-ocr)
+[![demo](https://img.shields.io/badge/live%20demo-Render-46e3b7)](https://docprep-demo.onrender.com)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
 
 **Halves Tesseract's field error on phone photos of ID cards, on document types the pipeline was
 never tuned on: CER 0.636 → 0.329 on the held-out MIDV-500 split.**
-[Try the live demo](https://huggingface.co/spaces/MahmoudOsama20/docprep-id-ocr) · [why no external thresholding](docs/threshold_decision.md) ·
+[Try the live demo](https://docprep-demo.onrender.com) (free instance, about a minute to wake) · [why no external thresholding](docs/threshold_decision.md) ·
 [lab notebook](docs/PROGRESS.md)
 
 ![A held-out photo: card found, straightened, lighting evened out, fields read](docs/demo.png)
@@ -155,10 +155,14 @@ writes `rectified.png` (the straightened card), `prepared.png` (what Tesseract r
 The web demo runs the same code:
 
 ```bash
-uv run --with gradio python space/app.py                      # local, http://127.0.0.1:7860
-uv run python scripts/build_space.py                          # Space bundle -> dist/space/
-uv run --with huggingface_hub python scripts/build_space.py --push USER/SPACE   # deploy
+uv run --with gradio python space/app.py          # local, http://127.0.0.1:7860
+uv run python scripts/build_space.py              # deployable bundle -> dist/space/
 ```
+
+`dist/space/` is the [docprep-demo](https://github.com/MahmoudOsama20/docprep-demo) repository:
+a Dockerfile with Tesseract that Render's free tier builds and serves. The free instance has
+little memory, so the hosted demo shrinks photos to 1920 px (the MIDV-500 frame size) and
+offers no `auto` document type.
 
 ### Reproducing every stage
 
@@ -184,7 +188,7 @@ src/docprep/     pipeline code: midv (data), localize + geometry + rectify (Stag
                  evaluation + stats (CIs), stress, cli
 scripts/         one script per stage, plus figure scripts
 tests/           unit tests (uv run pytest -q), run by GitHub Actions on every push
-space/           Gradio demo (app.py) and its Hugging Face Space config
+space/           Gradio demo (app.py) with its Dockerfile and Render config
 configs/         splits.json (frozen dev/test split)
 results/         every number and figure quoted in the docs
 docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md
