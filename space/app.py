@@ -1,7 +1,7 @@
 """docprep demo: read a phone photo of an ID card with the frozen pipeline.
 
 Runs from the repo:   uv run --with gradio python space/app.py
-or as a container on Render (bundle + Dockerfile built by scripts/build_space.py).
+or as a container on Railway (bundle + Dockerfile built by scripts/build_space.py).
 """
 from __future__ import annotations
 

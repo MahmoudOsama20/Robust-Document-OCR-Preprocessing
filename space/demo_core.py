@@ -29,10 +29,12 @@ _CANDIDATES = [HERE / "templates", HERE.parent / "data" / "raw" / "midv500"]
 TEMPLATES = Path(os.environ.get("DOCPREP_TEMPLATES")
                  or next((p for p in _CANDIDATES if p.is_dir()), _CANDIDATES[0]))
 AUTO = "auto (tries every template, slow)"
-# Small hosts (Render free): no 'auto' (tries 50 templates, ~25 s and +80 MB) and big photos are
+# Small hosts (Railway free plan): no 'auto' (tries 50 templates, ~25 s and +80 MB) and big photos are
 # shrunk. MIDV-500 frames are 1080x1920, so 1920 px keeps the resolution the pipeline was tuned on.
 LOW_MEMORY = os.environ.get("DOCPREP_LOW_MEMORY", "") not in ("", "0")
 MAX_SIDE = 1920
+# Correct matches on the examples score 0.45-0.89; a wrong document type scores near 0.
+WEAK_MATCH = 0.15
 READING = {"color": "colour crop", "lep_otsu": "Tesseract binarized"}
 
 
@@ -101,6 +103,10 @@ def run(photo_rgb: np.ndarray | None, doctype: str, with_raw: bool = True) -> di
         rows.append([f["field"], f["text"], expected, "✓" if ok else "✗", f["confidence"],
                      READING.get(f["reading"], f["reading"])])
     notes = []
+    if res["template_match"] < WEAK_MATCH:
+        notes.append(f"⚠ the card barely matches the **{res['doctype']}** template "
+                     f"({res['template_match']}): check the document type, the fields below "
+                     "are probably meaningless")
     if res["retake_suggested"]:
         notes.append(f"photo looks blurred (sharpness {res['sharpness']} < {BLUR_THRESHOLD}), "
                      "a retake would likely read better")

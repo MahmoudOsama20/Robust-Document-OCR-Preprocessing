@@ -1,11 +1,11 @@
-"""Assemble the deployable demo bundle (Docker image for Render's free tier).
+"""Assemble the deployable demo bundle (Docker image, served by Railway).
 
     uv run python scripts/build_space.py                     # -> dist/space/
 
-The bundle holds the demo app, a Dockerfile and render.yaml, a copy of src/docprep, the 50 blank
+The bundle holds the demo app, a Dockerfile, a copy of src/docprep, the 50 blank
 MIDV-500 templates with their field boxes, and six example photos from document types held out
 from tuning (converted to JPEG). It needs the dataset downloaded by Stage 2 (data/raw/midv500,
-data/raw/midv2019). dist/space/ can be its own git repository (the demo repo Render deploys);
+data/raw/midv2019). dist/space/ can be its own git repository (the demo repo Railway deploys);
 rebuilding keeps its .git folder.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ def build(out: Path = OUT) -> Path:
         if old.name != ".git":
             shutil.rmtree(old) if old.is_dir() else old.unlink()
     space = REPO / "space"
-    for name in ("app.py", "demo_core.py", "requirements.txt", "Dockerfile", "render.yaml",
+    for name in ("app.py", "demo_core.py", "requirements.txt", "Dockerfile",
                  ".dockerignore"):
         shutil.copy2(space / name, out / name)
     shutil.copy2(space / "DEMO_README.md", out / "README.md")

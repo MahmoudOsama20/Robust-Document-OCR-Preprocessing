@@ -1,13 +1,13 @@
 # Robust Document OCR Preprocessing
 
 [![tests](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml/badge.svg)](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml)
-[![demo](https://img.shields.io/badge/live%20demo-Render-46e3b7)](https://docprep-demo.onrender.com)
+[![demo](https://img.shields.io/badge/live%20demo-Railway-8a2be2)](https://docprep-demo-production.up.railway.app)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
 
 **Halves Tesseract's field error on phone photos of ID cards, on document types the pipeline was
 never tuned on: CER 0.636 → 0.329 on the held-out MIDV-500 split.**
-[Try the live demo](https://docprep-demo.onrender.com) (free instance, about a minute to wake) · [why no external thresholding](docs/threshold_decision.md) ·
+[Try the live demo](https://docprep-demo-production.up.railway.app) (free instance: may take a few seconds to wake) · [why no external thresholding](docs/threshold_decision.md) ·
 [lab notebook](docs/PROGRESS.md)
 
 ![A held-out photo: card found, straightened, lighting evened out, fields read](docs/demo.png)
@@ -160,7 +160,7 @@ uv run python scripts/build_space.py              # deployable bundle -> dist/sp
 ```
 
 `dist/space/` is the [docprep-demo](https://github.com/MahmoudOsama20/docprep-demo) repository:
-a Dockerfile with Tesseract that Render's free tier builds and serves. The free instance has
+a Dockerfile with Tesseract that Railway's free plan builds and serves. The free instance has
 little memory, so the hosted demo shrinks photos to 1920 px (the MIDV-500 frame size) and
 offers no `auto` document type.
 
@@ -188,7 +188,7 @@ src/docprep/     pipeline code: midv (data), localize + geometry + rectify (Stag
                  evaluation + stats (CIs), stress, cli
 scripts/         one script per stage, plus figure scripts
 tests/           unit tests (uv run pytest -q), run by GitHub Actions on every push
-space/           Gradio demo (app.py) with its Dockerfile and Render config
+space/           Gradio demo (app.py) with its Dockerfile
 configs/         splits.json (frozen dev/test split)
 results/         every number and figure quoted in the docs
 docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md

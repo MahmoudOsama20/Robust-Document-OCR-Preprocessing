@@ -653,12 +653,13 @@ Goal: make the finished project easy to see and try. No pipeline code or result 
   `tests/test_space.py`). Shows the detected outline, the straightened card, the cleaned card,
   the fields, and plain Tesseract on the raw photo as the "before".
   `scripts/build_space.py` builds the deployable bundle in `dist/space/`: the app, a Dockerfile
-  and `render.yaml`, a copy of `src/docprep`, the 50 templates and six example photos from
+  a copy of `src/docprep`, the 50 templates and six example photos from
   test-split types (`15_deu_id_old` HA, `24_fin_id` KA, `07_chl_id` CS, `16_deu_passport_new` TA,
   MIDV-2019 `DG21_15` and `LX24_15`), about 63 MB. It is pushed as its own repository
-  (`docprep-demo`) and served by Render's free tier.
+  (`docprep-demo`) and served by Railway's free plan.
 - **Hosting.** Hugging Face now requires a paid plan for Gradio Spaces on CPU (402 on create),
-  so the demo moved to Render's free Docker tier. Measured in the cloud workspace, one read
+  and Render's free tier asked for a card and offers 0.1 CPU, so the demo runs on Railway's
+  free plan (no card, up to 1 vCPU / 0.5 GB): https://docprep-demo-production.up.railway.app. Measured in the cloud workspace, one read
   peaks at 330-370 MB before Gradio, `auto` (50 templates) at 414 MB and about 24 s. So with
   `DOCPREP_LOW_MEMORY=1` (set in the Dockerfile) the demo hides `auto`, serves one request at a
   time, and shrinks photos to at most 1920 px. On the MIDV-2019 example `DG21_15` this gives
@@ -669,4 +670,7 @@ Goal: make the finished project easy to see and try. No pipeline code or result 
 - **Open issue found while picking examples:** `19_esp_drvlic` `TS19_15` is located with
   template match 0.854 but every field reads as noise. To investigate in Phase B (likely
   field boxes or orientation on that template).
+- **Wrong document type warning.** A German driving licence read with the `15_deu_id_old`
+  template matched at 0.006 and returned 0/9 fields without any hint. The demo now warns when
+  the match is below 0.15 (correct matches on the six examples score 0.45-0.89).
 - Tests: 48 passed (adds 3 demo tests).

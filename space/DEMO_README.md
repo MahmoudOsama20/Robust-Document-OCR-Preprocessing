@@ -1,7 +1,7 @@
 # docprep demo: robust ID-card OCR
 
-Live demo: **https://docprep-demo.onrender.com** (free instance: the first visit after a quiet
-period takes about a minute to wake up).
+Live demo: **https://docprep-demo-production.up.railway.app** (free instance: the first visit after a quiet
+period may take a little while to wake up).
 
 This repository is the deployable bundle of
 [Robust Document OCR Preprocessing](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing):

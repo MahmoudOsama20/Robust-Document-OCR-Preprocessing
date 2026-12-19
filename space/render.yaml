@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: docprep-demo
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile
-    healthCheckPath: /
-    autoDeploy: true
