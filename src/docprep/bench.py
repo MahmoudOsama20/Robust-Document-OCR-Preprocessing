@@ -194,13 +194,16 @@ def page_cer(page_text: str, gt: str) -> float:
 
 
 def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting],
-                      warmup: int = 2, progress_every: int = 25) -> list[dict]:
+                      warmup: int = 2, progress_every: int = 25,
+                      texts: dict[tuple[str, str], str] | None = None) -> list[dict]:
     """One row per (setting, frame, field), the same columns as `run_settings`.
 
     The fields are those of every frame, located or not. A raw-photo setting reads every frame; a
     card setting needs the document to have been found, and on an unlocated frame it scores 1.0
     like every other setting (decision rule 6). `t_read` is the time of the one call on the image,
-    stored on the frame's first field only so that a timing is per image, not per field.
+    stored on the frame's first field only so that a timing is per image, not per field. If
+    `texts` is given, the page text of every read is stored in it under (setting, frame id), so a
+    control can be scored afterwards without reading the images again.
     """
     rows: list[dict] = []
     warmed: set[str] = set()
@@ -225,6 +228,8 @@ def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting
                 if s.sync:
                     s.sync()
                 dt = time.perf_counter() - t1
+            if texts is not None:
+                texts[(s.name, fr["id"])] = text
             for k, f in enumerate(fr["fields"]):
                 c = page_cer(text, f["gt"]) if readable else 1.0
                 rows.append({**base, "setting": s.name, "field": f["name"],
@@ -233,6 +238,36 @@ def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting
                              "t_read": None if (dt is None or k) else round(dt, 5)})
         if i % progress_every == 0 or i == len(frames):
             print(f"  {i}/{len(frames)} frames  {time.perf_counter() - t0:.0f} s", flush=True)
+    return rows
+
+
+def null_control_rows(frames: list[dict], texts: dict[tuple[str, str], str]) -> list[dict]:
+    """Chance floor of the page score. Every frame's fields are scored against the page text the
+    same setting produced for a frame of a *different document type* (the next such frame in
+    list order), so any match is by chance. Rows are named `<setting>:null`, one per setting that
+    has texts, on every frame whose own text exists. A reader that emits more text scores better
+    here by luck alone; the gap between a setting and its null is what its reading is worth.
+    """
+    rows: list[dict] = []
+    ids = [fr["id"] for fr in frames]
+    for name in sorted({k[0] for k in texts}):
+        for i, fr in enumerate(frames):
+            if (name, fr["id"]) not in texts:
+                continue
+            other = next((frames[(i + d) % len(frames)] for d in range(1, len(frames))
+                          if frames[(i + d) % len(frames)]["doctype"] != fr["doctype"]
+                          and (name, ids[(i + d) % len(frames)]) in texts), None)
+            if other is None:
+                continue
+            page = texts[(name, other["id"])]
+            for f in fr["fields"]:
+                c = page_cer(page, f["gt"])
+                rows.append({"set": fr["set"], "doctype": fr["doctype"], "frame": fr["frame"],
+                             "clip": fr["clip"], "condition": fr["condition"],
+                             "device": fr["device"], "located": fr["located"],
+                             "setting": f"{name}:null", "field": f["name"], "ftype": f["ftype"],
+                             "gt": f["gt"], "pred": "", "cer": round(c, 4),
+                             "exact": int(c == 0.0), "conf": -1.0, "t_read": None})
     return rows
 
 

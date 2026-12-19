@@ -169,3 +169,20 @@ def test_page_rows_round_trip_through_summarise(pack) -> None:  # type: ignore[n
                                                                     lambda i: "ABC 123")], warmup=0)
     s = bench.summarise(rows, [("e:card_prep", "e:raw")])
     assert s["effects"]["e:card_prep - e:raw"]["mean_diff"] == -1.0
+
+
+def test_null_control_scores_against_another_document_types_text(pack) -> None:  # type: ignore[no-untyped-def]
+    root, frames = pack
+    other = {**frames[0], "id": "test/other", "doctype": "99_other", "frame": "o1",
+             "fields": [{"name": "z", "gt": "ZZZ", "ftype": "text", "box": None}]}
+    both = [frames[0], other]
+    texts: dict[tuple[str, str], str] = {}
+    s = bench.PageSetting("e:raw", "raw", lambda img: "ABC 123")
+    bench.run_page_settings(root, both, [s], warmup=0, texts=texts)
+    assert texts[("e:raw", frames[0]["id"])] == "ABC 123" and len(texts) == 2
+    texts[("e:raw", "test/other")] = "ZZZ"
+    null = bench.null_control_rows(both, texts)
+    by_frame = {r["frame"]: r for r in null}
+    assert {r["setting"] for r in null} == {"e:raw:null"}
+    assert by_frame["o1"]["cer"] == 1.0                # "ZZZ" against the first card's text
+    assert by_frame[frames[0]["frame"]]["cer"] > 0.0   # first card's fields against "ZZZ"

@@ -753,3 +753,31 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   `tests/test_bench.py`). Rules 7-10 added to `docs/PHASE_B.md` before any result exists. Local
   smoke test on 5 sample frames ran EasyOCR and Tesseract end to end (those 5 numbers are not
   results); docTR's page predictor is first exercised on Kaggle. Not run on dev yet.
+- **Whole-photo comparison, dev run 1 (Kaggle T4, 2026-12-19)**: `results/phase_b/dev_page_run1_compact.json`
+  (350 dev frames, 342 located, 3398 fields on all frames; page-level best-substring score, not
+  comparable with the crop table). CER on `raw` / `card_raw` / `card_prep`:
+  docTR parseq 0.181 / 0.219 / 0.210; docTR crnn 0.186 / 0.225 / 0.218; EasyOCR 0.352 / 0.351 /
+  0.365; Tesseract psm 3 0.681 / 0.415 / 0.339. Rule-1 style verdict of the end-to-end effect
+  (`card_prep - raw`): **helps Tesseract** (-0.343 [-0.379, -0.307]); **hurts** docTR parseq
+  (+0.029 [0.018, 0.041]), docTR crnn (+0.032 [0.021, 0.043]) and EasyOCR (+0.014 [0.003, 0.024]).
+  On found frames only the picture is the same (docTR +0.027 / +0.030, Tesseract -0.350), so the 8
+  unlocated frames do not explain it. Finding and straightening alone (`card_raw - raw`): helps
+  Tesseract (-0.267), hurts docTR (+0.036 / +0.038), not distinguishable from zero for EasyOCR.
+  Cleaning alone (`card_prep - card_raw`) on the whole card: helps Tesseract (-0.076), docTR parseq
+  (-0.009) and crnn (-0.007), hurts EasyOCR (+0.014); on the crop benchmark the same step
+  hurt crnn. Median ms per image (GPU for docTR/EasyOCR, CPU for Tesseract): docTR 288-422,
+  EasyOCR 573-1180, Tesseract 690-1130; pipeline time recorded at packing 2407 ms median
+  (parallel CPU workers, indicative only).
+  - **Correction to the Stage 9 / crop-benchmark reading.** The earlier statement that the large gain
+    over raw photos comes from locating and straightening holds for **Tesseract** (a layout-based
+    engine that is lost on a tilted photo, 0.681), and not for docTR or EasyOCR, which find tilted
+    text themselves: for them the pipeline, as it stands, makes the whole-photo score slightly worse.
+  - **Caveats, none tested yet.** (1) The page score rewards extra text (rule 11 control added).
+    (2) docTR reads the raw photo at its native resolution, while `card_raw` is the card resampled to
+    1011 px (in the one sample frame looked at, the card spans about 875 px of the photo, so it is upsampled) and warped: the interpolation may cost
+    detail. (3) Dev uses one frame per clip. Control run on dev, with page texts saved, is next.
+- **Whole-photo dev run 2 (2026-12-19)**: `results/phase_b/dev_page_run2_compact.json`. A repeat of
+  run 1 with the same (old) notebook, repo commit 75749459; it was **not** the chance-control run,
+  because the control code had not been pushed to GitHub (the notebook clones the repo). All 12
+  CERs, CIs, exact-match rates and 12 effect verdicts are identical to run 1 (checked by script);
+  median latency differs by at most 1.9%. The chance control (rule 11) is still to be run.

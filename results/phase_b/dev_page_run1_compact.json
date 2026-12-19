@@ -1,0 +1,477 @@
+{
+ "_provenance": "Printed 'compact' line of the dev run of notebooks/phase_b_whole_photo.ipynb on Kaggle (T4), 2026-12-19, repo commit 75749459803bf0cd4942f8194fa3c4ec3bb0d097, pack commit 3cd66013; copied verbatim from the notebook output the user uploaded (docprep__3_.ipynb). Fields are those of all 350 dev frames (3398), located or not. Page-level scoring (best-matching substring), not comparable with the crop benchmark.",
+ "frames": {
+  "all": 350,
+  "located": 342
+ },
+ "settings": {
+  "doctr_crnn:card_prep": [
+   0.2175,
+   [
+    0.186,
+    0.2474
+   ],
+   0.5962
+  ],
+  "doctr_crnn:card_raw": [
+   0.2245,
+   [
+    0.1926,
+    0.2555
+   ],
+   0.5951
+  ],
+  "doctr_crnn:raw": [
+   0.1859,
+   [
+    0.1603,
+    0.2112
+   ],
+   0.6024
+  ],
+  "doctr_parseq:card_prep": [
+   0.2098,
+   [
+    0.1794,
+    0.2398
+   ],
+   0.6112
+  ],
+  "doctr_parseq:card_raw": [
+   0.2189,
+   [
+    0.1877,
+    0.2503
+   ],
+   0.6098
+  ],
+  "doctr_parseq:raw": [
+   0.1807,
+   [
+    0.1561,
+    0.2056
+   ],
+   0.6148
+  ],
+  "easyocr:card_prep": [
+   0.3652,
+   [
+    0.3332,
+    0.3961
+   ],
+   0.3022
+  ],
+  "easyocr:card_raw": [
+   0.351,
+   [
+    0.3191,
+    0.382
+   ],
+   0.327
+  ],
+  "easyocr:raw": [
+   0.3516,
+   [
+    0.3224,
+    0.3798
+   ],
+   0.3108
+  ],
+  "tesseract:card_prep": [
+   0.3386,
+   [
+    0.3063,
+    0.3723
+   ],
+   0.382
+  ],
+  "tesseract:card_raw": [
+   0.4146,
+   [
+    0.3787,
+    0.4514
+   ],
+   0.3346
+  ],
+  "tesseract:raw": [
+   0.6814,
+   [
+    0.6434,
+    0.7181
+   ],
+   0.1569
+  ]
+ },
+ "timing_ms": {
+  "doctr_crnn:card_prep": [
+   292.01,
+   556.47
+  ],
+  "doctr_crnn:card_raw": [
+   287.79,
+   548.98
+  ],
+  "doctr_crnn:raw": [
+   326.54,
+   587.22
+  ],
+  "doctr_parseq:card_prep": [
+   378.06,
+   798.89
+  ],
+  "doctr_parseq:card_raw": [
+   358.46,
+   795.16
+  ],
+  "doctr_parseq:raw": [
+   421.64,
+   814.08
+  ],
+  "easyocr:card_prep": [
+   572.66,
+   1402.27
+  ],
+  "easyocr:card_raw": [
+   572.92,
+   1460.55
+  ],
+  "easyocr:raw": [
+   1180.35,
+   1948.11
+  ],
+  "tesseract:card_prep": [
+   778.9,
+   1844.21
+  ],
+  "tesseract:card_raw": [
+   690.38,
+   1561.88
+  ],
+  "tesseract:raw": [
+   1130.5,
+   1463.83
+  ]
+ },
+ "effects": {
+  "doctr_crnn:card_prep - doctr_crnn:raw": [
+   0.0316,
+   [
+    0.0207,
+    0.0427
+   ],
+   "hurts"
+  ],
+  "doctr_crnn:card_raw - doctr_crnn:raw": [
+   0.0386,
+   [
+    0.0263,
+    0.0504
+   ],
+   "hurts"
+  ],
+  "doctr_crnn:card_prep - doctr_crnn:card_raw": [
+   -0.0071,
+   [
+    -0.0147,
+    -0.0008
+   ],
+   "helps"
+  ],
+  "doctr_parseq:card_prep - doctr_parseq:raw": [
+   0.0291,
+   [
+    0.0177,
+    0.0405
+   ],
+   "hurts"
+  ],
+  "doctr_parseq:card_raw - doctr_parseq:raw": [
+   0.0382,
+   [
+    0.0262,
+    0.05
+   ],
+   "hurts"
+  ],
+  "doctr_parseq:card_prep - doctr_parseq:card_raw": [
+   -0.0091,
+   [
+    -0.0165,
+    -0.0026
+   ],
+   "helps"
+  ],
+  "easyocr:card_prep - easyocr:raw": [
+   0.0136,
+   [
+    0.0027,
+    0.024
+   ],
+   "hurts"
+  ],
+  "easyocr:card_raw - easyocr:raw": [
+   -0.0006,
+   [
+    -0.0111,
+    0.0094
+   ],
+   "not distinguishable from zero"
+  ],
+  "easyocr:card_prep - easyocr:card_raw": [
+   0.0142,
+   [
+    0.0088,
+    0.0196
+   ],
+   "hurts"
+  ],
+  "tesseract:card_prep - tesseract:raw": [
+   -0.3428,
+   [
+    -0.3787,
+    -0.3066
+   ],
+   "helps"
+  ],
+  "tesseract:card_raw - tesseract:raw": [
+   -0.2668,
+   [
+    -0.3072,
+    -0.2269
+   ],
+   "helps"
+  ],
+  "tesseract:card_prep - tesseract:card_raw": [
+   -0.076,
+   [
+    -0.1022,
+    -0.0504
+   ],
+   "helps"
+  ]
+ },
+ "on_located_frames_only": {
+  "settings": {
+   "doctr_crnn:card_prep": [
+    0.2027,
+    [
+     0.1751,
+     0.2321
+    ]
+   ],
+   "doctr_crnn:card_raw": [
+    0.2099,
+    [
+     0.1806,
+     0.2409
+    ]
+   ],
+   "doctr_crnn:raw": [
+    0.173,
+    [
+     0.1512,
+     0.197
+    ]
+   ],
+   "doctr_parseq:card_prep": [
+    0.1949,
+    [
+     0.1677,
+     0.2239
+    ]
+   ],
+   "doctr_parseq:card_raw": [
+    0.2041,
+    [
+     0.1752,
+     0.2342
+    ]
+   ],
+   "doctr_parseq:raw": [
+    0.1681,
+    [
+     0.146,
+     0.1922
+    ]
+   ],
+   "easyocr:card_prep": [
+    0.3532,
+    [
+     0.3228,
+     0.3858
+    ]
+   ],
+   "easyocr:card_raw": [
+    0.3387,
+    [
+     0.3084,
+     0.371
+    ]
+   ],
+   "easyocr:raw": [
+    0.3411,
+    [
+     0.3127,
+     0.3704
+    ]
+   ],
+   "tesseract:card_prep": [
+    0.3261,
+    [
+     0.2945,
+     0.3591
+    ]
+   ],
+   "tesseract:card_raw": [
+    0.4036,
+    [
+     0.3689,
+     0.4427
+    ]
+   ],
+   "tesseract:raw": [
+    0.6762,
+    [
+     0.6377,
+     0.7132
+    ]
+   ]
+  },
+  "effects": {
+   "doctr_crnn:card_prep - doctr_crnn:raw": [
+    0.0297,
+    [
+     0.0195,
+     0.0421
+    ],
+    "hurts"
+   ],
+   "doctr_crnn:card_raw - doctr_crnn:raw": [
+    0.0369,
+    [
+     0.0261,
+     0.0498
+    ],
+    "hurts"
+   ],
+   "doctr_crnn:card_prep - doctr_crnn:card_raw": [
+    -0.0072,
+    [
+     -0.0148,
+     -0.0007
+    ],
+    "helps"
+   ],
+   "doctr_parseq:card_prep - doctr_parseq:raw": [
+    0.0268,
+    [
+     0.0161,
+     0.0387
+    ],
+    "hurts"
+   ],
+   "doctr_parseq:card_raw - doctr_parseq:raw": [
+    0.0361,
+    [
+     0.0252,
+     0.0489
+    ],
+    "hurts"
+   ],
+   "doctr_parseq:card_prep - doctr_parseq:card_raw": [
+    -0.0093,
+    [
+     -0.0166,
+     -0.0029
+    ],
+    "helps"
+   ],
+   "easyocr:card_prep - easyocr:raw": [
+    0.0121,
+    [
+     0.0022,
+     0.0226
+    ],
+    "hurts"
+   ],
+   "easyocr:card_raw - easyocr:raw": [
+    -0.0024,
+    [
+     -0.0124,
+     0.0076
+    ],
+    "not distinguishable from zero"
+   ],
+   "easyocr:card_prep - easyocr:card_raw": [
+    0.0145,
+    [
+     0.009,
+     0.0199
+    ],
+    "hurts"
+   ],
+   "tesseract:card_prep - tesseract:raw": [
+    -0.3501,
+    [
+     -0.388,
+     -0.3121
+    ],
+    "helps"
+   ],
+   "tesseract:card_raw - tesseract:raw": [
+    -0.2727,
+    [
+     -0.3138,
+     -0.2308
+    ],
+    "helps"
+   ],
+   "tesseract:card_prep - tesseract:card_raw": [
+    -0.0774,
+    [
+     -0.1051,
+     -0.0516
+    ],
+    "helps"
+   ]
+  }
+ },
+ "pipeline_ms": {
+  "median": 2407.0,
+  "n": 342,
+  "note": "locate + rectify + clean, measured while packing on parallel CPU workers: indicative only"
+ },
+ "engines": [
+  {
+   "engine": "doctr_parseq",
+   "load_s": 13.0,
+   "config": "db_resnet50 + parseq, assume_straight_pages=False, detect_orientation=True",
+   "device": "gpu",
+   "torch_peak_alloc_mb": 681
+  },
+  {
+   "engine": "doctr_crnn",
+   "load_s": 4.4,
+   "config": "db_resnet50 + crnn_vgg16_bn, assume_straight_pages=False, detect_orientation=True",
+   "device": "gpu",
+   "torch_peak_alloc_mb": 1023
+  },
+  {
+   "engine": "easyocr",
+   "load_s": 3.9,
+   "config": "easyocr.Reader(['en']).readtext defaults, boxes put in reading order",
+   "device": "gpu",
+   "torch_peak_alloc_mb": 1262
+  },
+  {
+   "engine": "tesseract",
+   "load_s": 0.0,
+   "config": "--oem 1 --psm 3, lang eng",
+   "device": "cpu",
+   "torch_peak_alloc_mb": 9
+  }
+ ],
+ "failed": [],
+ "commit": "75749459803bf0cd4942f8194fa3c4ec3bb0d097",
+ "pack_commit": "3cd66013a2dbf348ea64bd17e36f32ab4c025e3c"
+}

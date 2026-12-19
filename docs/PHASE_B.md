@@ -85,6 +85,14 @@ end to end), `card_raw - raw` (finding and straightening), `card_prep - card_raw
    while packing on parallel CPU workers, indicative only.
 10. The test pass is one run of each of the three notebooks (crop benchmark, whole photo, VLM),
    all with settings frozen on dev beforehand.
+11. **Chance control (added after the run-1 dev results, dev only; a diagnostic, not a decision
+   rule).** The page score takes the best-matching substring, so a reader that prints more text
+   scores better by luck alone, and the raw photo gives docTR more text than the card does. The
+   control scores every frame's fields against the page text the same setting produced for a
+   frame of a *different document type* (`bench.null_control_rows`): the chance floor of that
+   setting. Run-1 results were obtained before this control existed and are reported as such.
+   The control is reported next to the setting's CER and median text length; it changes no
+   verdict already declared, and it is added to the single test pass unchanged.
 
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type
