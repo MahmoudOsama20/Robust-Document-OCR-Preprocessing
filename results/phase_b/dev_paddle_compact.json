@@ -1,0 +1,9 @@
+{"_provenance": "Copied verbatim from the compact line printed by the Paddle-only notebook (Kaggle, 2026-12-19, dev split, same pack, docprep commit 52778e62d791ceb6f5a4c0185075d9767221730a). PaddleOCR 3.x TextRecognition, model PP-OCRv5_server_rec, recognition only, run on the CPU in a separate process (the GPU build needs libnvToolsExt.so.1, absent on Kaggle), so its latency is a CPU figure and is not comparable with the GPU engines.",
+ "settings": {"paddleocr_cpu:card_prep": [0.2191, [0.1859, 0.2524], 0.5659], "paddleocr_cpu:card_raw": [0.2083, [0.1755, 0.2417], 0.5942]},
+ "settings_format": "[mean field CER, 95% cluster-bootstrap CI, exact-match rate]",
+ "timing_ms": {"paddleocr_cpu:card_prep": [95.75, 231.58], "paddleocr_cpu:card_raw": [95.81, 240.66]},
+ "timing_format": "[median ms per field, p95 ms per field], batch size 1, CPU",
+ "effects": {"paddleocr_cpu:card_prep - paddleocr_cpu:card_raw": [0.0108, [0.0079, 0.0139], "hurts"]},
+ "effects_format": "[mean paired CER difference prepared - raw, 95% CI, verdict by rule 1 of docs/PHASE_B.md]",
+ "engines": [{"engine": "paddleocr", "load_s": 35.1, "device": "cpu", "gpu_mb_nvidia_smi_delta": 0, "torch_peak_alloc_mb": null}],
+ "fields_per_setting": 3398, "frames": 350, "failed": []}

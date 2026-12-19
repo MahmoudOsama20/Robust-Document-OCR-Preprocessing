@@ -1,0 +1,122 @@
+{
+ "_provenance": "Printed compact line of the second, independent Kaggle run (fresh session, 2026-12-19, T4, dev split, docprep commit 52778e62d791ceb6f5a4c0185075d9767221730a, same pack). It ran the older notebook version, so the Rule 4 check ran again (identical numbers to run 1) and PaddleOCR failed (not installed). Effects are identical to run 1 and are not repeated.",
+ "settings": {
+  "doctr_crnn:card_prep": [
+   0.2126,
+   [
+    0.1813,
+    0.2443
+   ],
+   0.5103
+  ],
+  "doctr_crnn:card_raw": [
+   0.2094,
+   [
+    0.1784,
+    0.2407
+   ],
+   0.5135
+  ],
+  "doctr_parseq:card_prep": [
+   0.2057,
+   [
+    0.1758,
+    0.2372
+   ],
+   0.528
+  ],
+  "doctr_parseq:card_raw": [
+   0.2102,
+   [
+    0.1794,
+    0.2424
+   ],
+   0.5321
+  ],
+  "easyocr:card_prep": [
+   0.4683,
+   [
+    0.4306,
+    0.5056
+   ],
+   0.2616
+  ],
+  "easyocr:card_raw": [
+   0.4544,
+   [
+    0.4154,
+    0.4923
+   ],
+   0.2937
+  ],
+  "tesseract:card_prep": [
+   0.366,
+   [
+    0.3306,
+    0.4008
+   ],
+   0.4046
+  ],
+  "tesseract:card_raw": [
+   0.3795,
+   [
+    0.3435,
+    0.4146
+   ],
+   0.3941
+  ],
+  "tesseract:final": [
+   0.3584,
+   [
+    0.3228,
+    0.3938
+   ],
+   0.3935
+  ]
+ },
+ "settings_format": "[mean field CER, 95% cluster-bootstrap CI, exact-match rate]",
+ "timing_ms": {
+  "doctr_crnn:card_prep": [
+   4.97,
+   12.89
+  ],
+  "doctr_crnn:card_raw": [
+   4.85,
+   12.87
+  ],
+  "doctr_parseq:card_prep": [
+   20.22,
+   36.21
+  ],
+  "doctr_parseq:card_raw": [
+   20.09,
+   36.57
+  ],
+  "easyocr:card_prep": [
+   15.59,
+   28.7
+  ],
+  "easyocr:card_raw": [
+   13.54,
+   28.65
+  ],
+  "tesseract:card_prep": [
+   118.14,
+   191.45
+  ],
+  "tesseract:card_raw": [
+   117.56,
+   171.78
+  ],
+  "tesseract:final": [
+   233.01,
+   350.62
+  ]
+ },
+ "timing_format": "[median ms per field, p95 ms per field], batch size 1",
+ "identical_settings_to_run1": true,
+ "max_relative_change_in_median_latency_vs_run1": 0.073,
+ "failed": [
+  "paddleocr"
+ ]
+}

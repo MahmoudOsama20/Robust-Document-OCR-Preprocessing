@@ -24,7 +24,8 @@ gives field CER 0.083 against 0.086 for the in-memory cards, so compression does
 - **card_prep**: card_raw + noise-gated denoising + background division (the frozen pipeline).
 - **raw photo, whole page** (the "before" of the brief): the engine reads the full camera photo,
   a field counts by its best-matching substring of the page text (as `raw_full` in Stage 8).
-  Engines with a layout step or a VLM only; recogniser-only models are skipped here.
+  Engines with their own text detector only (docTR, EasyOCR, Tesseract); details under
+  "Whole-photo comparison" below.
 
 ## Engines
 Tesseract 5 (reference: base reading on both cards, plus the frozen `final` reading with its
@@ -32,6 +33,8 @@ gray ensemble on `card_prep`), EasyOCR, PaddleOCR (`PP-OCRv5_server_rec`), docTR
 and `parseq`). These four run as **recognition only** on the field crop, so the comparison
 isolates what the card looks like, not each engine's text detector. Qwen2.5-VL-3B-Instruct
 (4-bit if needed to fit a T4; prompt picked on dev from three candidates) gets its own notebook.
+PaddleOCR runs on the CPU in its own process (its GPU build needs a CUDA library that Kaggle's
+image lacks), labelled `paddleocr_cpu`: its accuracy is comparable, its latency is not.
 Notebook: `notebooks/phase_b_benchmark.ipynb` (engines) over `src/docprep/bench.py`.
 
 ## Metrics
@@ -59,6 +62,29 @@ Notebook: `notebooks/phase_b_benchmark.ipynb` (engines) over `src/docprep/bench.
 6. Frames where the document was not found count as errors (empty reading) in every setting,
    so they dilute the preprocessing effect toward zero rather than inflate it.
 5. The test benchmark is run once; a re-run is reported as such.
+
+## Whole-photo comparison (`notebooks/phase_b_whole_photo.ipynb`)
+The crop benchmark hands every engine the field boxes. This one does not: each engine reads a
+whole image with its **own detector and recogniser**, and a field counts by its best-matching
+substring of the page text (`bench.page_cer`, the Stage 8 `raw_full` scoring, so a field split
+over two text lines is penalised the same way for every engine). Engines: docTR
+(`db_resnet50` + `parseq`, and + `crnn_vgg16_bn`; rotated-text and orientation options on, the
+strongest setting offered to the raw photo), EasyOCR (`readtext`, boxes put in reading order by
+`bench.boxes_to_text`), Tesseract (`--psm 3`, `eng`). PaddleOCR's full pipeline and the VLM are
+left out here (CPU Paddle detection on 1920 px photos is too slow to be informative; the VLM has
+its own notebook). Inputs per engine: `raw` (camera photo, longest side 1920 px), `card_raw`,
+`card_prep`. Three paired effects per engine: `card_prep - raw` (what the whole pipeline is worth
+end to end), `card_raw - raw` (finding and straightening), `card_prep - card_raw` (cleaning).
+7. The fields scored are those of **every** dev/test frame, found or not. `raw` reads every
+   frame; `card_*` inputs score 1.0 on frames where the pipeline did not find the card (rule 6),
+   so pipeline failures are paid for in the end-to-end effect. A second table restricted to found
+   frames is reported next to it, never instead of it.
+8. The page metric and the crop metric are different (the crop metric gives the engine the box),
+   so their CERs are never put in one table or compared as if they measured the same thing.
+9. Timing here is per image, not per field; pipeline time is the `t_locate + t_preprocess` recorded
+   while packing on parallel CPU workers, indicative only.
+10. The test pass is one run of each of the three notebooks (crop benchmark, whole photo, VLM),
+   all with settings frozen on dev beforehand.
 
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type

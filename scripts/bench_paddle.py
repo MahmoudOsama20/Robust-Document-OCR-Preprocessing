@@ -1,7 +1,7 @@
 """Run PaddleOCR (recognition only, PP-OCRv5 server model) on the packed benchmark data.
 
-PaddlePaddle and PyTorch fight over CUDA libraries when they share a process, so the notebook
-runs this script in its own virtual environment and reads the CSV it writes.
+PaddlePaddle and PyTorch can fight over CUDA libraries when they share a process, so the
+notebook runs this script as a separate process and reads the CSV it writes.
 
     python scripts/bench_paddle.py --pack <dir with frames.jsonl> --sets dev --out <dir>
 Writes <out>/fields_<sets>_paddleocr.csv and <out>/info_paddleocr.json.

@@ -725,3 +725,31 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
     GPU memory: torch peak allocation 120-160 MB for the three torch engines (EasyOCR 802 MB by
     `nvidia-smi`, which includes the CUDA context). The Tesseract row's `device: gpu` is a
     labelling slip (fixed in the notebook); Tesseract runs on the CPU.
+- **Dev run 2 (fresh Kaggle session, same pack, 2026-12-19)**: `results/phase_b/dev_run2_compact.json`.
+  All nine settings give the same mean CER, CI and exact-match rate as run 1 (the metric is
+  deterministic); median per-field latency differs by at most 7.3% between sessions. The Rule 4
+  check repeated with identical numbers. PaddleOCR again missing: that session ran the older
+  notebook, in which Paddle was never installed. The current notebook installs it (CPU build,
+  separate process), because Paddle's GPU build needs `libnvToolsExt.so.1`, which Kaggle's image
+  lacks; a Paddle-only run follows. In run 1 the CPU Paddle self-test read the first four test
+  fields correctly (e.g. `Shqiptare/Albanian`), 350 dev frames took 745 s on CPU.
+- **Dev benchmark complete: five engines** (`results/phase_b/dev_run1_compact.json`,
+  `dev_run2_compact.json`, `dev_paddle_compact.json`). PaddleOCR (CPU, recognition only,
+  `PP-OCRv5_server_rec`): CER 0.208 [0.176, 0.242] on `card_raw`, 0.219 [0.186, 0.252] on
+  `card_prep`; effect +0.011 [0.008, 0.014], so rule 1 says "hurts"; median 96 ms per field on the
+  CPU (not comparable with the GPU engines).
+  - Preprocessing (denoise + background division) on dev, by rule 1: helps Tesseract and docTR
+    parseq; hurts EasyOCR, docTR crnn and PaddleOCR. The absolute effect never exceeds 0.021 CER.
+  - Best recognisers on the same crops: docTR parseq 0.206 (cleaned), PaddleOCR 0.208 (not
+    cleaned), docTR crnn 0.209 (not cleaned); all clearly ahead of Tesseract 0.358-0.380 and
+    EasyOCR 0.454-0.468 (CIs do not overlap between these two groups).
+  - Possible reading, **not tested**: the cleaning was designed and tuned for Tesseract; recognisers
+    trained on natural images with augmentation may not need it or may lose cues from it.
+  - Still to do before the single test run: Qwen2.5-VL-3B (own notebook) and the whole-photo
+    comparison of Phase B (raw photo through a detector + recogniser against our pipeline + the same
+    recogniser).
+- **Whole-photo comparison built (2026-12-19)**: `notebooks/phase_b_whole_photo.ipynb`,
+  `bench.PageSetting` / `run_page_settings` / `page_cer` / `boxes_to_text`, 5 new tests (14 in
+  `tests/test_bench.py`). Rules 7-10 added to `docs/PHASE_B.md` before any result exists. Local
+  smoke test on 5 sample frames ran EasyOCR and Tesseract end to end (those 5 numbers are not
+  results); docTR's page predictor is first exercised on Kaggle. Not run on dev yet.

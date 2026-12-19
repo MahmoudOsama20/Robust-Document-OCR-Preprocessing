@@ -24,7 +24,7 @@ from numpy.typing import NDArray
 
 from .evaluation import agg, paired_diff
 from .fieldocr import FINAL_OPTIONS, OcrOptions, read_field
-from .metrics import field_cer
+from .metrics import best_substring_distance, field_cer, normalize
 from .rectify import crop_field
 
 Image = NDArray[np.uint8]
@@ -151,6 +151,89 @@ def timing(rows: list[dict]) -> dict[str, dict]:
             out[name] = {"n": len(t), "median_ms": round(statistics.median(t) * 1000, 2),
                          "p95_ms": round(t[min(len(t) - 1, int(0.95 * len(t)))] * 1000, 2)}
     return out
+
+
+@dataclass(frozen=True)
+class PageSetting:
+    """A whole-image reader: detector and recogniser together, one call per image.
+
+    `image` is the packed variant it reads: "raw" (the camera photo), "card_raw" (located and
+    straightened) or "card_prep" (plus the project's cleaning). Used for the whole-photo
+    comparison, scored as in Stage 8: a field counts by its best-matching piece of the page text.
+    """
+    name: str                                 # e.g. "doctr_parseq:raw"
+    image: str
+    read: Callable[[Image], str]
+    sync: Callable[[], None] | None = None
+
+
+def boxes_to_text(items: Iterable[tuple[float, float, float, float, str]]) -> str:
+    """Reading order for detectors that return loose boxes (x0, y0, x1, y1, text): boxes whose
+    vertical centre falls inside the previous box of the line join that line; lines top to
+    bottom, words left to right. Lines are joined with a newline."""
+    boxes = sorted(items, key=lambda b: (b[1] + b[3]) / 2)
+    lines: list[list[tuple[float, float, float, float, str]]] = []
+    for b in boxes:
+        cy = (b[1] + b[3]) / 2
+        if lines:
+            ref = lines[-1][-1]
+            if ref[1] <= cy <= ref[3]:
+                lines[-1].append(b)
+                continue
+        lines.append([b])
+    return "\n".join(" ".join(w[4] for w in sorted(line, key=lambda b: b[0])) for line in lines)
+
+
+def page_cer(page_text: str, gt: str) -> float:
+    """Stage 8 whole-page score: edit distance of the field to its best-matching substring of the
+    page text, over the field length, capped at 1.0 (empty ground truth counts as 0)."""
+    target = normalize(gt)
+    if not target:
+        return 0.0
+    return min(1.0, best_substring_distance(target, normalize(page_text)) / len(target))
+
+
+def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting],
+                      warmup: int = 2, progress_every: int = 25) -> list[dict]:
+    """One row per (setting, frame, field), the same columns as `run_settings`.
+
+    The fields are those of every frame, located or not. A raw-photo setting reads every frame; a
+    card setting needs the document to have been found, and on an unlocated frame it scores 1.0
+    like every other setting (decision rule 6). `t_read` is the time of the one call on the image,
+    stored on the frame's first field only so that a timing is per image, not per field.
+    """
+    rows: list[dict] = []
+    warmed: set[str] = set()
+    t0 = time.perf_counter()
+    for i, fr in enumerate(frames, 1):
+        base = {"set": fr["set"], "doctype": fr["doctype"], "frame": fr["frame"],
+                "clip": fr["clip"], "condition": fr["condition"], "device": fr["device"],
+                "located": fr["located"]}
+        for s in settings:
+            readable = s.image == "raw" or bool(fr["located"])
+            text, dt = "", None
+            if readable:
+                img = load_cards(root, fr, [s.image])[s.image]
+                if s.name not in warmed:
+                    for _ in range(warmup):
+                        s.read(img)
+                    warmed.add(s.name)
+                if s.sync:
+                    s.sync()
+                t1 = time.perf_counter()
+                text = s.read(img)
+                if s.sync:
+                    s.sync()
+                dt = time.perf_counter() - t1
+            for k, f in enumerate(fr["fields"]):
+                c = page_cer(text, f["gt"]) if readable else 1.0
+                rows.append({**base, "setting": s.name, "field": f["name"],
+                             "ftype": f["ftype"], "gt": f["gt"], "pred": "",
+                             "cer": round(c, 4), "exact": int(c == 0.0), "conf": -1.0,
+                             "t_read": None if (dt is None or k) else round(dt, 5)})
+        if i % progress_every == 0 or i == len(frames):
+            print(f"  {i}/{len(frames)} frames  {time.perf_counter() - t0:.0f} s", flush=True)
+    return rows
 
 
 def summarise(rows: list[dict], effects: list[tuple[str, str]]) -> dict:
