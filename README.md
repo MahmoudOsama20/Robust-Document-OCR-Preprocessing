@@ -1,5 +1,17 @@
 # Robust Document OCR Preprocessing
 
+[![tests](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml/badge.svg)](https://github.com/MahmoudOsama20/Robust-Document-OCR-Preprocessing/actions/workflows/tests.yml)
+[![demo](https://img.shields.io/badge/demo-Hugging%20Face%20Space-ffcc4d)](https://huggingface.co/spaces/MahmoudOsama20/docprep-id-ocr)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
+
+**Halves Tesseract's field error on phone photos of ID cards, on document types the pipeline was
+never tuned on: CER 0.636 → 0.329 on the held-out MIDV-500 split.**
+[Try the live demo](https://huggingface.co/spaces/MahmoudOsama20/docprep-id-ocr) · [why no external thresholding](docs/threshold_decision.md) ·
+[lab notebook](docs/PROGRESS.md)
+
+![A held-out photo: card found, straightened, lighting evened out, fields read](docs/demo.png)
+
 Phone photos of ID cards are often taken at an angle, in dim light or with shadows, and
 Tesseract reads them badly. This project builds a preprocessing pipeline that cleans such a
 photo before OCR and measures, field by field, how much it helps. The dataset is MIDV-500,
@@ -140,6 +152,14 @@ uv run docprep read photo.jpg --doctype auto       # try all 50 templates
 writes `rectified.png` (the straightened card), `prepared.png` (what Tesseract reads) and
 `fields.json`. It warns when the photo looks too blurred.
 
+The web demo runs the same code:
+
+```bash
+uv run --with gradio python space/app.py                      # local, http://127.0.0.1:7860
+uv run python scripts/build_space.py                          # Space bundle -> dist/space/
+uv run --with huggingface_hub python scripts/build_space.py --push USER/SPACE   # deploy
+```
+
 ### Reproducing every stage
 
 | Stage | Command | Output |
@@ -151,7 +171,7 @@ writes `rectified.png` (the straightened card), `prepared.png` (what Tesseract r
 | 6 Denoising | `scripts/stage6_denoise.py --phase all`, `scripts/stage6b_gated_denoise.py` | `results/stage6*` |
 | 7 Reading | `scripts/stage7_fieldocr.py --phase all` | `results/stage7_*` |
 | 8 Test (once) | `scripts/stage2_download.py --dataset midv2019 --types <test types>`, `scripts/stage8_final_test.py --final-test-run`, `scripts/stage8_rescore.py` | `results/stage8_*` |
-| Figures | `scripts/make_stage5_figures.py`, `scripts/make_stage9_figures.py` | `results/figures/` |
+| Figures | `scripts/make_stage5_figures.py`, `scripts/make_stage9_figures.py`, `scripts/make_demo_figure.py` | `results/figures/`, `docs/demo.png` |
 
 Run each with `uv run python ...`. Every script prints its own runtime, and each stage's
 entry in `docs/PROGRESS.md` records the machine and Tesseract version.
@@ -163,7 +183,8 @@ src/docprep/     pipeline code: midv (data), localize + geometry + rectify (Stag
                  photometric (4), binarize (5), denoise (6), fieldocr (7), pipeline (frozen),
                  evaluation + stats (CIs), stress, cli
 scripts/         one script per stage, plus figure scripts
-tests/           unit tests (uv run pytest -q)
+tests/           unit tests (uv run pytest -q), run by GitHub Actions on every push
+space/           Gradio demo (app.py) and its Hugging Face Space config
 configs/         splits.json (frozen dev/test split)
 results/         every number and figure quoted in the docs
 docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md

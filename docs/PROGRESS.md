@@ -641,3 +641,25 @@ Tests: `uv run pytest -q` -> 41 passed (adds a test for `Field.scoreable`).
   per-step contributions on test, protocol, quick start, how to reproduce each stage,
   limitations.
 - Tests: `uv run pytest -q` -> 44 passed (adds `tests/test_cli.py`).
+
+## Phase A: public release (2026-12-19)
+
+Goal: make the finished project easy to see and try. No pipeline code or result changed.
+- **License** MIT (`LICENSE`), with a note that MIDV data keeps its own terms.
+- **CI** `.github/workflows/tests.yml`: Ubuntu, apt Tesseract, `uv sync --locked`,
+  `uv run pytest -q` on every push. The suite needs only the bundled sample frame
+  (checked in the cloud workspace: 48 passed with no dataset present).
+- **Demo** `space/app.py` (Gradio) over `space/demo_core.py` (no Gradio import, unit-tested in
+  `tests/test_space.py`). Shows the detected outline, the straightened card, the cleaned card,
+  the fields, and plain Tesseract on the raw photo as the "before".
+  `scripts/build_space.py` builds the Hugging Face Space bundle in `dist/space/`: the app, a copy
+  of `src/docprep`, the 50 templates and six example photos from test-split types
+  (`15_deu_id_old` HA, `24_fin_id` KA, `07_chl_id` CS, `16_deu_passport_new` TA, MIDV-2019
+  `DG21_15` and `LX24_15`), about 63 MB. `--push USER/SPACE` uploads it.
+- **README** badges, one-line headline, `docs/demo.png` (`scripts/make_demo_figure.py`:
+  MIDV-2019 `DG21_15`, raw Tesseract finds no text, the pipeline reads 5 of 8 fields exactly;
+  Tesseract 5.3.4 in the cloud workspace).
+- **Open issue found while picking examples:** `19_esp_drvlic` `TS19_15` is located with
+  template match 0.854 but every field reads as noise. To investigate in Phase B (likely
+  field boxes or orientation on that template).
+- Tests: 48 passed (adds 3 demo tests).

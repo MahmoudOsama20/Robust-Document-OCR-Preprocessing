@@ -29,3 +29,6 @@ results/failures/
 # Downloaded Tesseract language models
 configs/tessdata/
 
+
+# Space bundle built by scripts/build_space.py
+dist/
