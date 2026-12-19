@@ -32,3 +32,6 @@ configs/tessdata/
 
 # Space bundle built by scripts/build_space.py
 dist/
+
+# docprep read --out scratch output
+out/

@@ -1,6 +1,6 @@
 [project]
 name = "docprep"
-version = "0.1.0"
+version = "1.0.0"
 description = "Robust preprocessing of phone photos of ID documents for Tesseract OCR (MIDV-500 / MIDV-2019)"
 readme = "README.md"
 authors = [
