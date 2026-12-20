@@ -1,0 +1,323 @@
+{
+ "_provenance": "scripts/page_diagnostics.py on the Qwen run-2 fields CSV and page texts, with --frames dist/kaggle/frames.jsonl --mislocated 0.10; exploratory (rule: splits settle nothing)",
+ "frames": 345,
+ "found": 337,
+ "settings": {
+  "qwen25vl3b:card_prep": {
+   "cer_found": 0.1308,
+   "cer_ci95": [
+    0.1099,
+    0.1541
+   ],
+   "chance": 0.5583,
+   "chance_ci95": [
+    0.5455,
+    0.5715
+   ]
+  },
+  "qwen25vl3b:card_raw": {
+   "cer_found": 0.1326,
+   "cer_ci95": [
+    0.1106,
+    0.1569
+   ],
+   "chance": 0.5503,
+   "chance_ci95": [
+    0.5386,
+    0.5626
+   ]
+  },
+  "qwen25vl3b:raw": {
+   "cer_found": 0.1423,
+   "cer_ci95": [
+    0.122,
+    0.1648
+   ],
+   "chance": 0.5435,
+   "chance_ci95": [
+    0.5325,
+    0.5551
+   ]
+  }
+ },
+ "by_doctype": {
+  "qwen25vl3b": {
+   "01_alb_id": {
+    "n": 97,
+    "effect": -0.0473
+   },
+   "03_aut_id_old": {
+    "n": 81,
+    "effect": -0.0202
+   },
+   "04_aut_id": {
+    "n": 64,
+    "effect": 0.0077
+   },
+   "06_bra_passport": {
+    "n": 136,
+    "effect": 0.0034
+   },
+   "08_chn_homereturn": {
+    "n": 45,
+    "effect": 0.0616
+   },
+   "10_cze_id": {
+    "n": 88,
+    "effect": -0.0639
+   },
+   "12_deu_drvlic_new": {
+    "n": 90,
+    "effect": -0.0105
+   },
+   "14_deu_id_new": {
+    "n": 81,
+    "effect": 0.0115
+   },
+   "17_deu_passport_old": {
+    "n": 120,
+    "effect": -0.0295
+   },
+   "18_dza_passport": {
+    "n": 133,
+    "effect": -0.0601
+   },
+   "20_esp_id_new": {
+    "n": 99,
+    "effect": 0.0367
+   },
+   "22_est_id": {
+    "n": 72,
+    "effect": -0.0163
+   },
+   "23_fin_drvlic": {
+    "n": 99,
+    "effect": 0.003
+   },
+   "26_hrv_drvlic": {
+    "n": 88,
+    "effect": -0.0073
+   },
+   "27_hrv_passport": {
+    "n": 137,
+    "effect": 0.0201
+   },
+   "28_hun_passport": {
+    "n": 146,
+    "effect": -0.0227
+   },
+   "30_ita_drvlic": {
+    "n": 100,
+    "effect": 0.0136
+   },
+   "31_jpn_drvlic": {
+    "n": 20,
+    "effect": 0.0375
+   },
+   "32_lva_passport": {
+    "n": 151,
+    "effect": 0.011
+   },
+   "34_mda_passport": {
+    "n": 158,
+    "effect": -0.1163
+   },
+   "35_nor_drvlic": {
+    "n": 80,
+    "effect": 0.0089
+   },
+   "36_pol_drvlic": {
+    "n": 105,
+    "effect": 0.0267
+   },
+   "37_prt_id": {
+    "n": 90,
+    "effect": 0.0291
+   },
+   "38_rou_drvlic": {
+    "n": 100,
+    "effect": -0.0048
+   },
+   "39_rus_internalpassport": {
+    "n": 18,
+    "effect": 0.1093
+   },
+   "40_srb_id": {
+    "n": 40,
+    "effect": -0.0091
+   },
+   "41_srb_passport": {
+    "n": 168,
+    "effect": -0.0128
+   },
+   "42_svk_id": {
+    "n": 100,
+    "effect": 0.1244
+   },
+   "43_tur_id": {
+    "n": 78,
+    "effect": -0.009
+   },
+   "44_ukr_id": {
+    "n": 54,
+    "effect": -0.0532
+   },
+   "45_ukr_passport": {
+    "n": 64,
+    "effect": 0.0115
+   },
+   "46_ury_passport": {
+    "n": 150,
+    "effect": -0.0279
+   },
+   "47_usa_bordercrossing": {
+    "n": 85,
+    "effect": -0.1503
+   },
+   "48_usa_passportcard": {
+    "n": 108,
+    "effect": -0.0507
+   },
+   "50_xpo_id": {
+    "n": 90,
+    "effect": 0.0236
+   }
+  }
+ },
+ "by_ftype": {
+  "qwen25vl3b": {
+   "numeric": {
+    "n": 973,
+    "effect": -0.0178
+   },
+   "text": {
+    "n": 2362,
+    "effect": -0.0089
+   }
+  }
+ },
+ "by_condition": {
+  "qwen25vl3b": {
+   "clutter": {
+    "n": 703,
+    "effect": -0.024
+   },
+   "hand": {
+    "n": 682,
+    "effect": -0.0104
+   },
+   "keyboard": {
+    "n": 702,
+    "effect": -0.0429
+   },
+   "partial": {
+    "n": 555,
+    "effect": 0.0398
+   },
+   "table": {
+    "n": 693,
+    "effect": -0.009
+   }
+  }
+ },
+ "by_device": {
+  "qwen25vl3b": {
+   "galaxy_s3": {
+    "n": 1627,
+    "effect": 0.0006
+   },
+   "iphone5": {
+    "n": 1708,
+    "effect": -0.0229
+   }
+  }
+ },
+ "leave_one_condition_out": {
+  "qwen25vl3b": {
+   "clutter": {
+    "effect": -0.0081,
+    "ci95": [
+     -0.0244,
+     0.0084
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "hand": {
+    "effect": -0.0118,
+    "ci95": [
+     -0.0281,
+     0.0042
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "keyboard": {
+    "effect": -0.0031,
+    "ci95": [
+     -0.02,
+     0.014
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "partial": {
+    "effect": -0.0217,
+    "ci95": [
+     -0.0369,
+     -0.0066
+    ],
+    "verdict": "helps"
+   },
+   "table": {
+    "effect": -0.0121,
+    "ci95": [
+     -0.0301,
+     0.0043
+    ],
+    "verdict": "not distinguishable from zero"
+   }
+  }
+ },
+ "localization": {
+  "threshold": 0.1,
+  "frames_well_located": 306,
+  "frames_mislocated": 31,
+  "mislocated_by_condition": {
+   "clutter": 3,
+   "hand": 4,
+   "partial": 24
+  },
+  "effects": {
+   "well_located: qwen25vl3b:card_prep - qwen25vl3b:raw": {
+    "effect": -0.0263,
+    "ci95": [
+     -0.0407,
+     -0.0138
+    ],
+    "verdict": "helps"
+   },
+   "mislocated: qwen25vl3b:card_prep - qwen25vl3b:raw": {
+    "effect": 0.1638,
+    "ci95": [
+     0.0923,
+     0.2388
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: qwen25vl3b:card_raw - qwen25vl3b:raw": {
+    "effect": -0.0249,
+    "ci95": [
+     -0.0389,
+     -0.0121
+    ],
+    "verdict": "helps"
+   },
+   "mislocated: qwen25vl3b:card_raw - qwen25vl3b:raw": {
+    "effect": 0.1702,
+    "ci95": [
+     0.1028,
+     0.2439
+    ],
+    "verdict": "hurts"
+   }
+  }
+ }
+}

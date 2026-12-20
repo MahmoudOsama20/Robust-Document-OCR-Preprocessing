@@ -1,0 +1,371 @@
+{
+ "_provenance": "Kaggle T4x2 run of notebooks/phase_b_qwen_vl.ipynb, 2026-12-20, repo commit 686de9fe; summary_page_dev_vlm.json as written by the notebook, recomputed from fields_dev_page_qwen25vl3b.csv with 0 mismatches. 'paired_vs_doctr_parseq' added offline from the two fields CSVs (bench.summarise; verdict 'helps' = Qwen lower CER).",
+ "settings": {
+  "qwen25vl3b:card_prep": {
+   "n_fields": 3398,
+   "n_clips": 345,
+   "mean_cer": 0.1469,
+   "cer_ci95": [
+    0.1223,
+    0.1722
+   ],
+   "exact_rate": 0.6901,
+   "exact_ci95": [
+    0.6595,
+    0.7218
+   ]
+  },
+  "qwen25vl3b:card_raw": {
+   "n_fields": 3398,
+   "n_clips": 345,
+   "mean_cer": 0.1487,
+   "cer_ci95": [
+    0.1228,
+    0.1744
+   ],
+   "exact_rate": 0.6966,
+   "exact_ci95": [
+    0.6658,
+    0.7276
+   ]
+  },
+  "qwen25vl3b:raw": {
+   "n_fields": 3398,
+   "n_clips": 345,
+   "mean_cer": 0.153,
+   "cer_ci95": [
+    0.1306,
+    0.176
+   ],
+   "exact_rate": 0.6566,
+   "exact_ci95": [
+    0.6259,
+    0.6873
+   ]
+  }
+ },
+ "effects": {
+  "qwen25vl3b:card_prep - qwen25vl3b:raw": {
+   "a": "qwen25vl3b:card_prep",
+   "b": "qwen25vl3b:raw",
+   "n_fields": 3398,
+   "mean_diff": -0.0061,
+   "ci95": [
+    -0.0215,
+    0.0089
+   ],
+   "verdict": "not distinguishable from zero"
+  },
+  "qwen25vl3b:card_raw - qwen25vl3b:raw": {
+   "a": "qwen25vl3b:card_raw",
+   "b": "qwen25vl3b:raw",
+   "n_fields": 3398,
+   "mean_diff": -0.0043,
+   "ci95": [
+    -0.0195,
+    0.0109
+   ],
+   "verdict": "not distinguishable from zero"
+  },
+  "qwen25vl3b:card_prep - qwen25vl3b:card_raw": {
+   "a": "qwen25vl3b:card_prep",
+   "b": "qwen25vl3b:card_raw",
+   "n_fields": 3398,
+   "mean_diff": -0.0018,
+   "ci95": [
+    -0.0081,
+    0.0047
+   ],
+   "verdict": "not distinguishable from zero"
+  }
+ },
+ "on_located_frames_only": {
+  "settings": {
+   "qwen25vl3b:card_prep": [
+    0.1308,
+    [
+     0.1099,
+     0.1541
+    ]
+   ],
+   "qwen25vl3b:card_raw": [
+    0.1326,
+    [
+     0.1106,
+     0.1569
+    ]
+   ],
+   "qwen25vl3b:raw": [
+    0.1423,
+    [
+     0.122,
+     0.1648
+    ]
+   ]
+  },
+  "effects": {
+   "qwen25vl3b:card_prep - qwen25vl3b:raw": [
+    -0.0115,
+    [
+     -0.0266,
+     0.0029
+    ],
+    "not distinguishable from zero"
+   ],
+   "qwen25vl3b:card_raw - qwen25vl3b:raw": [
+    -0.0097,
+    [
+     -0.0254,
+     0.0049
+    ],
+    "not distinguishable from zero"
+   ],
+   "qwen25vl3b:card_prep - qwen25vl3b:card_raw": [
+    -0.0018,
+    [
+     -0.0086,
+     0.0048
+    ],
+    "not distinguishable from zero"
+   ]
+  }
+ },
+ "frames_not_used_for_prompt_choice": {
+  "n_frames": 280,
+  "settings": {
+   "qwen25vl3b:card_prep": [
+    0.1637,
+    [
+     0.1327,
+     0.195
+    ]
+   ],
+   "qwen25vl3b:card_raw": [
+    0.165,
+    [
+     0.1341,
+     0.197
+    ]
+   ],
+   "qwen25vl3b:raw": [
+    0.1629,
+    [
+     0.1355,
+     0.1902
+    ]
+   ]
+  },
+  "effects": {
+   "qwen25vl3b:card_prep - qwen25vl3b:raw": [
+    0.0008,
+    [
+     -0.0183,
+     0.0185
+    ],
+    "not distinguishable from zero"
+   ],
+   "qwen25vl3b:card_raw - qwen25vl3b:raw": [
+    0.0021,
+    [
+     -0.0169,
+     0.0198
+    ],
+    "not distinguishable from zero"
+   ],
+   "qwen25vl3b:card_prep - qwen25vl3b:card_raw": [
+    -0.0012,
+    [
+     -0.0091,
+     0.0063
+    ],
+    "not distinguishable from zero"
+   ]
+  }
+ },
+ "frames": {
+  "all": 350,
+  "located": 342
+ },
+ "chance_control": {
+  "null_cer": {
+   "qwen25vl3b:card_prep:null": [
+    0.5583,
+    [
+     0.5455,
+     0.5715
+    ]
+   ],
+   "qwen25vl3b:card_raw:null": [
+    0.5503,
+    [
+     0.5386,
+     0.5626
+    ]
+   ],
+   "qwen25vl3b:raw:null": [
+    0.5435,
+    [
+     0.5325,
+     0.5551
+    ]
+   ]
+  },
+  "median_chars": {
+   "qwen25vl3b:card_prep": 214,
+   "qwen25vl3b:card_raw": 197,
+   "qwen25vl3b:raw": 194
+  },
+  "note": "found frames only: CER of each frame's fields against another found frame's page text of a different document type; compare with on_located_frames_only"
+ },
+ "prompt_choice": {
+  "scores": {
+   "P1": 0.0945,
+   "P2": 0.0989,
+   "P3": 0.096
+  },
+  "per_input": {
+   "P1": {
+    "raw": 0.1151,
+    "card_raw": 0.0862,
+    "card_prep": 0.0823
+   },
+   "P2": {
+    "raw": 0.1126,
+    "card_raw": 0.0896,
+    "card_prep": 0.0945
+   },
+   "P3": {
+    "raw": 0.1026,
+    "card_raw": 0.0958,
+    "card_prep": 0.0896
+   }
+  },
+  "chosen": "P1"
+ },
+ "prompt_id": "P1",
+ "generation": {
+  "images": 1034,
+  "truncated": 51,
+  "empty_text": 4,
+  "median_tokens": 121,
+  "median_visual_tokens": 1222,
+  "per_input": {
+   "raw": {
+    "truncated": 20,
+    "median_tokens": 118
+   },
+   "card_raw": {
+    "truncated": 11,
+    "median_tokens": 120
+   },
+   "card_prep": {
+    "truncated": 20,
+    "median_tokens": 126
+   }
+  }
+ },
+ "latency_batch1": {
+  "qwen25vl3b:raw": {
+   "n": 15,
+   "median_s": 9.0,
+   "p95_s": 22.73,
+   "median_tokens": 102
+  },
+  "qwen25vl3b:card_raw": {
+   "n": 15,
+   "median_s": 7.43,
+   "p95_s": 21.01,
+   "median_tokens": 107
+  },
+  "qwen25vl3b:card_prep": {
+   "n": 15,
+   "median_s": 7.28,
+   "p95_s": 21.39,
+   "median_tokens": 104
+  },
+  "peak_gpu_alloc_mb_per_device": [
+   8809,
+   0
+  ]
+ },
+ "model": {
+  "id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "dtype": "float16_vf32",
+  "batch_size": 8,
+  "load": [
+   {
+    "dtype": "float16",
+    "load_s": 68.1,
+    "ok": true,
+    "text": "PASSPORT\nSMITH ANNA\nNo 4821 7365\nDATE OF BIRTH 14.03.1987",
+    "n_visual_tokens": 828,
+    "seconds": 9.19,
+    "canary": {
+     "n": 24,
+     "degenerate": 24,
+     "dtype": "float16",
+     "median_visual_tokens": 1222
+    }
+   },
+   {
+    "dtype": "float16",
+    "failed": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_50/665788742.py\", line 36, in load_ladder\n    raise RuntimeError(f\"{cn['degenerate']} of {cn['n']} canary images gave degenerate output\")\nRuntimeError: 24 of 24 canary images gave degenerate output\n"
+   },
+   {
+    "dtype": "float16_vf32",
+    "load_s": 4.7,
+    "ok": true,
+    "text": "PASSPORT\nSMITH ANNA\nNo 4821 7365\nDATE OF BIRTH 14.03.1987",
+    "n_visual_tokens": 828,
+    "seconds": 3.78,
+    "canary": {
+     "n": 24,
+     "degenerate": 0,
+     "dtype": "float16_vf32",
+     "median_visual_tokens": 1222
+    }
+   }
+  ],
+  "max_pixels": 1003520,
+  "min_pixels": 200704,
+  "max_new_tokens": 384,
+  "repetition_penalty": 1.05,
+  "transformers": "4.57.1",
+  "torch": "2.11.0+cu130",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "repo_commit": "686de9fe4f10f5ae34c2f0463cf1568b284f4934",
+ "pack_commit": "3cd66013a2dbf348ea64bd17e36f32ab4c025e3c",
+ "paired_vs_doctr_parseq": {
+  "qwen25vl3b:raw - doctr_parseq:raw": [
+   -0.0277,
+   [
+    -0.0427,
+    -0.0116
+   ],
+   "helps",
+   3398
+  ],
+  "qwen25vl3b:card_prep - doctr_parseq:raw": [
+   -0.0338,
+   [
+    -0.0465,
+    -0.022
+   ],
+   "helps",
+   3398
+  ],
+  "qwen25vl3b:card_prep - doctr_parseq:card_prep": [
+   -0.0629,
+   [
+    -0.0765,
+    -0.0496
+   ],
+   "helps",
+   3398
+  ]
+ }
+}

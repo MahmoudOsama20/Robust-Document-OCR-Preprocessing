@@ -906,3 +906,33 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
     canary of those frames is meaningful. Tests 71 pass; the tiny-model notebook flow passes with the
     canary stubbed (a random model's noise looks degenerate, which also shows the ladder rejecting it).
   - Not yet known: which rung will pass on a real T4. fp32 would roughly double the run time.
+- **Qwen2.5-VL-3B dev run 2 (2026-12-20): valid.** Kaggle T4x2, repo commit 686de9fe,
+  `results/phase_b/dev_vlm_run2_compact.json` (summary recomputed from the fields CSV: 0 mismatches,
+  3398 fields per setting).
+  - Precision (rule 15): plain fp16 passed the self-test but gave degenerate output on **24 of 24**
+    canary images, so the overflow reproduces image by image; fp16 with a float32 vision tower
+    (`float16_vf32`) passed the self-test and 0 of 24 and was used. No degenerate output in the
+    whole run (1034 images; 51 cut at 384 tokens, 4 empty). So the overflow was in the vision
+    tower, not the language model.
+  - Prompt (rule 13, 70 frames, this precision): P1 0.0945, P3 0.0960, P2 0.0989, so **P1**, the same
+    prompt the void run picked.
+  - Dev, 350 frames, page CER: `raw` 0.153 [0.131, 0.176], `card_raw` 0.149, `card_prep` 0.147
+    [0.122, 0.172]. Every pipeline effect is **not distinguishable from zero**: end to end
+    `card_prep - raw` -0.006 [-0.022, 0.009]; on the 280 frames not used for prompt choice +0.001
+    [-0.018, 0.019]; on found frames -0.012 [-0.027, 0.003]. Chance floors are alike for the three
+    inputs (0.544 / 0.550 / 0.558, median 194-214 characters), so luck does not move this comparison.
+  - Against the best whole-photo engine, paired on the same fields (offline): Qwen on the raw
+    photo is better than docTR parseq on the raw photo by -0.028 [-0.043, -0.012], and Qwen on the
+    pipeline's card by -0.034 [-0.047, -0.022]. It is the most accurate whole-image reader on dev.
+    The price is speed: batch-1 median 9.0 s per raw photo and 7.3 s per card on one T4 (about 100
+    generated tokens, p95 about 21-23 s), against 0.42 s / 0.38 s for docTR parseq; peak 8.8 GB on GPU 0.
+  - Localization split (exploratory, `results/phase_b/dev_vlm_diagnostics.json`), same 31
+    mislocated frames as before: on the 306 well-located frames the pipeline **helps** Qwen,
+    `card_prep - raw` -0.026 [-0.041, -0.014]; on the 31 mislocated frames it hurts, +0.164
+    [0.092, 0.239]. The two cancel in the average. That is the same structure as for docTR, now with a
+    real gain underneath, which makes the Phase E localization confidence (send doubtful frames
+    to the raw photo) the obvious next step. It is designed on dev and frozen before the test run,
+    or reported as post-hoc.
+  - Texts: 2 raw outputs are long invented lists of Russian place names (`HS08_15`, `PS22_15`), a
+    hallucination rather than an overflow; a few short outputs are correct non-Latin text.
+  - Settings to freeze for the single test pass: `PROMPT_ID_FROZEN = "P1"`, `FORCE_DTYPE = "float16_vf32"`.
