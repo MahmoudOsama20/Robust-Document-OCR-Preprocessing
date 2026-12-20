@@ -123,8 +123,22 @@ page score (`bench.page_cer`, best-matching substring) on the same three inputs,
    split, which changes nothing but speed.
 15. **Precision is engineering, not tuning.** The model is loaded in fp16 on one T4 first. A
    self-test must read a rendered card ("PASSPORT", "SMITH", "4821", "1987"); if loading or the
-   self-test fails, the notebook falls back to fp32 spread over both GPUs and tests again. The
-   precision that passes is recorded in the summary and nothing else is varied.
+   self-test fails, the notebook falls back to the next precision and tests again. The precision
+   that passes is recorded in the summary and nothing else is varied.
+   **Amendment 2026-12-20, after the first dev run and before any result was kept.** That run
+   (fp16, self-test passed) is **invalid**: 104 of 350 raw-photo outputs, 13 of 342 `card_raw` and
+   5 of 342 `card_prep` outputs were 384 times "!" (an fp16 overflow: the logits turn to NaN and the
+   first vocabulary entry wins every step), which the small self-test image could not trigger. Its
+   numbers are not results (`results/phase_b/dev_vlm_run1_fp16_INVALID.json`, failed frames in
+   `vlm_fp16_failures.json`) and its prompt choice is void. The ladder is now fp16, fp16 with a
+   float32 vision tower, fp32 over both GPUs (`docprep.vlm.DTYPES`); a precision is accepted only if
+   the self-test passes **and** a canary of 24 dev images, mostly the frames that overflowed in
+   run 1, gives no degenerate output (cut at the token limit with no letter or digit,
+   `Reading.degenerate`). During the run, a degenerate output rejects that precision at once and the run restarts from
+   scratch in the next one (cache kept per precision, never reused across them). The test run uses
+   the precision accepted on dev (`FORCE_DTYPE`), no ladder. Prompt choice
+   (rule 13) is repeated from scratch in the accepted precision, by the same code on the same
+   frames, because the earlier choice came from corrupted outputs; the three prompts are unchanged.
 16. **Reporting and latency.** The dev numbers are reported on all 350 frames **and** on the 280
    frames not used for prompt choice. Latency is measured separately, one image at a time (batch
    size 1, including processor and generation, excluding image decoding), on the first 17 located

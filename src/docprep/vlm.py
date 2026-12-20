@@ -44,6 +44,13 @@ class Reading:
     truncated: bool        # stopped at max_new_tokens instead of by the model
     n_visual: int          # visual tokens the image became
 
+    @property
+    def degenerate(self) -> bool:
+        """A text cut off at the token limit that holds no letter or digit, e.g. 384 times "!".
+        That is what a half-precision overflow looks like (the logits turn to NaN and the
+        first vocabulary entry wins every step), not something the model chose to write."""
+        return self.truncated and not any(ch.isalnum() for ch in self.text)
+
 
 class Reader:
     """A loaded model plus its processor; `read` turns images into texts in batches."""
@@ -105,19 +112,25 @@ class Reader:
                     + self._read_safe(images[mid:], prompt, max_new_tokens, torch))
 
 
+DTYPES = ("float16", "float16_vf32", "float32")
+
+
 def load(dtype: str = "float16", batch_size: int = 8, model_id: str = MODEL_ID) -> Reader:
-    """Load Qwen2.5-VL-3B-Instruct. `float16` on GPU 0 first; `float32` is spread over every GPU
-    (an engineering fallback for when fp16 gives garbage on a T4, not a tuning knob)."""
+    """Load Qwen2.5-VL-3B-Instruct. `float16` on GPU 0 first. `float16_vf32` is the same with the
+    vision tower kept in float32; `float32` is spread over every GPU. The last two are engineering
+    fallbacks for when fp16 gives garbage on a T4 (see `canary`), not tuning knobs."""
     import torch
     import transformers
     from transformers import AutoProcessor, Qwen2_5_VLForConditionalGeneration
-    td = {"float16": torch.float16, "float32": torch.float32, "bfloat16": torch.bfloat16}[dtype]
-    kw = {"device_map": {"": 0}} if dtype == "float16" else {"device_map": "auto"}
+    td = {"float16": torch.float16, "float16_vf32": torch.float16, "float32": torch.float32}[dtype]
+    kw = {"device_map": {"": 0}} if dtype.startswith("float16") else {"device_map": "auto"}
     try:
         model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, dtype=td, **kw)
     except TypeError:                                  # older transformers call it torch_dtype
         model = Qwen2_5_VLForConditionalGeneration.from_pretrained(model_id, torch_dtype=td, **kw)
     model.eval()
+    if dtype == "float16_vf32":
+        model.model.visual.float()          # the processor's pixel values are cast to the tower's dtype
     processor = AutoProcessor.from_pretrained(model_id, min_pixels=MIN_PIXELS, max_pixels=MAX_PIXELS)
     ip = processor.image_processor
     ip.min_pixels, ip.max_pixels = MIN_PIXELS, MAX_PIXELS
@@ -151,3 +164,16 @@ def self_test(reader: Reader) -> dict:
     if not ok:
         raise RuntimeError(f"self-test failed ({reader.dtype}): {r.text!r}")
     return info
+
+
+def canary(reader: Reader, images: Sequence[Image], prompt: str | None = None, max_new_tokens: int = 24) -> dict:
+    """Read `images` for a few tokens and count the degenerate outputs (`Reading.degenerate`).
+
+    The self-test above uses one small picture and cannot see an overflow that only large inputs
+    trigger, which is how the first fp16 dev run produced 384 "!" for 29% of the raw photos while
+    the self-test passed. The notebook feeds this the frames that failed then, plus others; a
+    precision passes only if none of them is degenerate.
+    """
+    res = reader.read(images, prompt or PROMPTS["P1"], max_new_tokens=max_new_tokens)
+    return {"n": len(res), "degenerate": sum(r.degenerate for r in res), "dtype": reader.dtype,
+            "median_visual_tokens": sorted(r.n_visual for r in res)[len(res) // 2] if res else 0}

@@ -886,3 +886,23 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   - Tests: `tests/test_vlm.py` (5 tests: prompts fixed, OOM split keeps order, single image that does
     not fit raises, self-test pass/fail, rendered image) and three new `bench` tests; 69 pass here
     without the two network-dependent files.
+- **Qwen2.5-VL-3B first dev run (2026-12-20): invalid, fp16 overflow.** Kaggle T4, transformers
+  4.57.1, fp16 passed the self-test (828 visual tokens) and ran 1034 images in about 2 h. The
+  fields CSV recomputes exactly from the summary (3398 fields per setting) but the texts show
+  the failure: 104 of 350 raw outputs, 13 of 342 `card_raw` and 5 of 342 `card_prep` outputs are 384
+  times "!" (whole raw 29%, mostly the large 1920 px photos with ~1220 visual tokens). The headline
+  (`raw` 0.441, `card_raw` 0.177, `card_prep` 0.152, pipeline "helps" -0.289) is therefore partly a
+  measurement of the overflow and is **not quoted anywhere**; the file is kept as
+  `results/phase_b/dev_vlm_run1_fp16_INVALID.json`. What was learned: the self-test must include
+  large inputs; the prompt choice (P1) came from corrupted outputs and is void; the other 4
+  `empty_text` and a few short outputs are not "!" runs and are left for the rerun to show.
+  - Fix before the rerun (rule 15 amendment in `docs/PHASE_B.md`): precision ladder fp16 ->
+    fp16 with float32 vision tower -> fp32, each accepted only after the self-test and a canary on
+    the overflowed frames (`vlm.canary`), a degenerate output during the run rejecting that
+    precision and restarting in the next one within the same run (a stop would have looped: Run All
+    restarts at fp16, whose canary passes), prompt choice repeated from scratch, a new cache file so
+    run 1's outputs are never reused, and the test run tied to the dev precision (`FORCE_DTYPE`).
+    Overflowed raw frames are spread over 39 of 44 run-1 batches, so the overflow is per image and a
+    canary of those frames is meaningful. Tests 71 pass; the tiny-model notebook flow passes with the
+    canary stubbed (a random model's noise looks degenerate, which also shows the ladder rejecting it).
+  - Not yet known: which rung will pass on a real T4. fp32 would roughly double the run time.

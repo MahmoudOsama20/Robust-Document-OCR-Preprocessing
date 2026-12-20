@@ -66,3 +66,17 @@ def test_self_test_passes_only_when_the_card_is_read():
 def test_rendered_test_image_is_a_colour_card_shape():
     img = vlm.render_test_image()
     assert img.shape == (640, 1010, 3) and img.min() < 100 and img.max() > 200
+
+
+def test_degenerate_means_cut_off_and_no_letter_or_digit():
+    assert vlm.Reading("!" * 384, 384, True, 1000).degenerate
+    assert vlm.Reading("", 384, True, 1000).degenerate
+    assert not vlm.Reading("!!!", 3, False, 1000).degenerate          # the model stopped by itself
+    assert not vlm.Reading("No 4821 !!!", 384, True, 1000).degenerate
+
+
+def test_canary_counts_degenerate_outputs():
+    reader = SimpleNamespace(dtype="float16", read=lambda imgs, prompt, max_new_tokens=0: [
+        vlm.Reading("!" * 24 if i % 2 else "SMITH", 24, True, 1200) for i in range(len(imgs))])
+    out = vlm.canary(reader, [object()] * 6)
+    assert out == {"n": 6, "degenerate": 3, "dtype": "float16", "median_visual_tokens": 1200}
