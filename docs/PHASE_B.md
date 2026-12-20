@@ -32,7 +32,8 @@ Tesseract 5 (reference: base reading on both cards, plus the frozen `final` read
 gray ensemble on `card_prep`), EasyOCR, PaddleOCR (`PP-OCRv5_server_rec`), docTR (`crnn_vgg16_bn`
 and `parseq`). These four run as **recognition only** on the field crop, so the comparison
 isolates what the card looks like, not each engine's text detector. Qwen2.5-VL-3B-Instruct
-(4-bit if needed to fit a T4; prompt picked on dev from three candidates) gets its own notebook.
+(fp16 on a T4, fp32 over both T4s if fp16 fails its self-test; prompt picked on dev from three
+candidates) gets its own notebook; see "Vision-language model" below.
 PaddleOCR runs on the CPU in its own process (its GPU build needs a CUDA library that Kaggle's
 image lacks), labelled `paddleocr_cpu`: its accuracy is comparable, its latency is not.
 Notebook: `notebooks/phase_b_benchmark.ipynb` (engines) over `src/docprep/bench.py`.
@@ -99,6 +100,37 @@ end to end), `card_raw - raw` (finding and straightening), `card_prep - card_raw
    obtained before this control existed and are reported as such. The control is reported next
    to the setting's CER and median text length; it changes no verdict already declared, and the
    test cell computes it unchanged for `test` and `midv2019` (added to the cell 2026-12-20).
+
+## Vision-language model (`notebooks/phase_b_qwen_vl.ipynb`, rules fixed 2026-12-20 before any run)
+Qwen2.5-VL-3B-Instruct reads the **whole image** like the engines above and is scored with the same
+page score (`bench.page_cer`, best-matching substring) on the same three inputs, `raw`, `card_raw`,
+`card_prep`, so its numbers sit next to the whole-photo table and never next to the crop table
+(rule 8). Setting names are `qwen25vl3b:<input>`.
+
+12. **Inputs and budget.** Every input is resized by the model's own processor to between
+   256 and 1280 visual tokens (`min_pixels = 256*28*28`, `max_pixels = 1280*28*28`), so the photo
+   and the card get the same budget. Unlocated frames score 1.0 on card inputs (rule 6).
+13. **Prompt choice.** Three prompts are fixed here (`docprep.vlm.PROMPTS`: P1 plain "read all the
+   text", P2 "identity document, transcribe every piece of text", P3 "keep line breaks, skip what
+   is unreadable"). They are tried on a **selection subset of dev: every 5th dev frame, 70
+   frames**, on all three inputs. A prompt's score is the mean over the three inputs of the mean
+   field CER (`bench.choose_prompt`); the lowest wins, a tie goes to the lower number. The choice
+   is made once, by that code, and is not revisited. No further prompt is tried.
+14. **Generation.** Greedy decoding, `max_new_tokens = 384`, repetition penalty 1.05 (the value
+   the model ships with), batches of images with left padding. The number of generated tokens and
+   whether a text hit the 384 limit are recorded for every image (`generations_dev.jsonl`) and
+   reported; truncated texts are scored as they are. A batch that does not fit in GPU memory is
+   split, which changes nothing but speed.
+15. **Precision is engineering, not tuning.** The model is loaded in fp16 on one T4 first. A
+   self-test must read a rendered card ("PASSPORT", "SMITH", "4821", "1987"); if loading or the
+   self-test fails, the notebook falls back to fp32 spread over both GPUs and tests again. The
+   precision that passes is recorded in the summary and nothing else is varied.
+16. **Reporting and latency.** The dev numbers are reported on all 350 frames **and** on the 280
+   frames not used for prompt choice. Latency is measured separately, one image at a time (batch
+   size 1, including processor and generation, excluding image decoding), on the first 17 located
+   dev frames for each input, the first 2 being warm-up (15 timed images per input), with peak GPU memory; the batched run's
+   per-image time is not a latency. The test pass (rule 10) needs `PROMPT_ID` set to the chosen
+   prompt, runs once, and the guard refuses a second run.
 
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type

@@ -198,3 +198,35 @@ def test_null_control_leaves_out_frames_where_the_card_was_not_found(pack) -> No
     null = bench.null_control_rows(both, texts)
     assert {r["frame"] for r in null} == {frames[0]["frame"], "o1"}     # 'g1' is neither scored ...
     assert all(r["cer"] == 0.0 for r in null)                            # ... nor used as a partner
+
+
+def test_page_rows_from_texts_matches_run_page_settings(pack) -> None:  # type: ignore[no-untyped-def]
+    root, frames = pack
+    texts: dict[tuple[str, str], str] = {}
+    live = bench.run_page_settings(root, frames, [bench.PageSetting("e:raw", "raw", lambda i: "ABC 123"),
+                                                  bench.PageSetting("e:card_prep", "card_prep", lambda i: "ABC 12")],
+                                   warmup=0, texts=texts)
+    again = bench.page_rows_from_texts(frames, {"e:raw": "raw", "e:card_prep": "card_prep"}, texts)
+    strip = lambda rs: [{k: v for k, v in r.items() if k != "t_read"} for r in rs]
+    assert strip(live) == strip(again) and all(r["t_read"] is None for r in again)
+
+
+def test_page_rows_from_texts_scores_unlocated_cards_one_and_flags_missing_text(pack) -> None:  # type: ignore[no-untyped-def]
+    _, frames = pack
+    gone = [{**frames[0], "located": 0}]
+    rows = bench.page_rows_from_texts(gone, {"e:card_raw": "card_raw"}, {})
+    assert {r["cer"] for r in rows} == {1.0}
+    with pytest.raises(KeyError):
+        bench.page_rows_from_texts(frames, {"e:raw": "raw"}, {})
+
+
+def test_choose_prompt_averages_inputs_and_breaks_ties_by_order() -> None:
+    def rows(setting: str, cers: list[float]) -> list[dict]:
+        return [{"setting": setting, "cer": c} for c in cers]
+    r = rows("P1:raw", [0.5, 0.5]) + rows("P1:card_raw", [0.1, 0.1]) + \
+        rows("P2:raw", [0.2, 0.2]) + rows("P2:card_raw", [0.3, 0.3]) + \
+        rows("P3:raw", [0.2, 0.2]) + rows("P3:card_raw", [0.3, 0.3])
+    c = bench.choose_prompt(r, ["P1", "P2", "P3"])
+    assert c["scores"] == {"P1": 0.3, "P2": 0.25, "P3": 0.25} and c["chosen"] == "P2"
+    with pytest.raises(ValueError):
+        bench.choose_prompt(r, ["P9"])

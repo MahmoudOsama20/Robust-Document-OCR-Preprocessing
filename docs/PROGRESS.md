@@ -867,3 +867,22 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
     downstream knows. A localization confidence that routes doubtful frames to the raw-photo reader
     (Phase E, trust layer) is the natural next step; it is designed on dev and frozen before the
     test run, or reported as post-hoc.
+- **Qwen2.5-VL-3B notebook built (2026-12-20), not yet run.** Rules 12-16 were written into
+  `docs/PHASE_B.md` first ("Vision-language model": inputs and visual-token budget, the three fixed
+  prompts, prompt choice on every 5th dev frame by `bench.choose_prompt`, greedy generation with
+  a 384-token cap recorded per image, fp16-then-fp32 as engineering only, batch-1 latency
+  definition, one guarded test run). Code: `src/docprep/vlm.py` (model, batching, OOM splitting,
+  rendered-card self-test) and `notebooks/phase_b_qwen_vl.ipynb`, which writes
+  `fields_dev_page_qwen25vl3b.csv` and `page_texts_dev_vlm.jsonl` in the format
+  `scripts/page_diagnostics.py` already reads.
+  - What was checked here and what was not: the cloud workspace cannot download the real weights
+    (Hugging Face is blocked) and has no GPU. The batching, left padding, stop-token and truncation
+    bookkeeping, the pixel cap (828 visual tokens for a 1010x640 card, 1232 for a large photo, under
+    the 1280 limit), batch-invariance of the output (same text for an image alone or inside a batch)
+    and the whole notebook flow including the guarded test cell were run on a **tiny random
+    Qwen2.5-VL** built locally with transformers 4.57.1 (outputs are noise, so no accuracy number
+    comes from it). Whether fp16 works on a T4 and what the real model reads are first known after
+    the Kaggle run; the self-test and the fp32 fallback exist for exactly that.
+  - Tests: `tests/test_vlm.py` (5 tests: prompts fixed, OOM split keeps order, single image that does
+    not fit raises, self-test pass/fail, rendered image) and three new `bench` tests; 69 pass here
+    without the two network-dependent files.

@@ -193,27 +193,43 @@ def page_cer(page_text: str, gt: str) -> float:
     return min(1.0, best_substring_distance(target, normalize(page_text)) / len(target))
 
 
+def _page_rows(fr: dict, setting: str, readable: bool, text: str, dt: float | None) -> list[dict]:
+    """The field rows of one frame for one whole-image setting (shared by every page runner, so
+    all of them score identically). `dt` goes on the first field only: a timing is per image."""
+    base = {"set": fr["set"], "doctype": fr["doctype"], "frame": fr["frame"],
+            "clip": fr["clip"], "condition": fr["condition"], "device": fr["device"],
+            "located": fr["located"]}
+    rows = []
+    for k, f in enumerate(fr["fields"]):
+        c = page_cer(text, f["gt"]) if readable else 1.0
+        rows.append({**base, "setting": setting, "field": f["name"], "ftype": f["ftype"],
+                     "gt": f["gt"], "pred": "", "cer": round(c, 4), "exact": int(c == 0.0),
+                     "conf": -1.0, "t_read": None if (dt is None or k) else round(dt, 5)})
+    return rows
+
+
+def is_readable(image: str, fr: dict) -> bool:
+    """A raw-photo setting reads every frame; a card setting needs the document to have been
+    found (on an unlocated frame it scores 1.0 like every other setting, decision rule 6)."""
+    return image == "raw" or bool(fr["located"])
+
+
 def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting],
                       warmup: int = 2, progress_every: int = 25,
                       texts: dict[tuple[str, str], str] | None = None) -> list[dict]:
     """One row per (setting, frame, field), the same columns as `run_settings`.
 
-    The fields are those of every frame, located or not. A raw-photo setting reads every frame; a
-    card setting needs the document to have been found, and on an unlocated frame it scores 1.0
-    like every other setting (decision rule 6). `t_read` is the time of the one call on the image,
-    stored on the frame's first field only so that a timing is per image, not per field. If
-    `texts` is given, the page text of every read is stored in it under (setting, frame id), so a
-    control can be scored afterwards without reading the images again.
+    The fields are those of every frame, located or not (see `is_readable`). `t_read` is the time
+    of the one call on the image, stored on the frame's first field only so that a timing is per
+    image, not per field. If `texts` is given, the page text of every read is stored in it under
+    (setting, frame id), so a control can be scored afterwards without reading the images again.
     """
     rows: list[dict] = []
     warmed: set[str] = set()
     t0 = time.perf_counter()
     for i, fr in enumerate(frames, 1):
-        base = {"set": fr["set"], "doctype": fr["doctype"], "frame": fr["frame"],
-                "clip": fr["clip"], "condition": fr["condition"], "device": fr["device"],
-                "located": fr["located"]}
         for s in settings:
-            readable = s.image == "raw" or bool(fr["located"])
+            readable = is_readable(s.image, fr)
             text, dt = "", None
             if readable:
                 img = load_cards(root, fr, [s.image])[s.image]
@@ -230,15 +246,52 @@ def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting
                 dt = time.perf_counter() - t1
             if texts is not None:
                 texts[(s.name, fr["id"])] = text
-            for k, f in enumerate(fr["fields"]):
-                c = page_cer(text, f["gt"]) if readable else 1.0
-                rows.append({**base, "setting": s.name, "field": f["name"],
-                             "ftype": f["ftype"], "gt": f["gt"], "pred": "",
-                             "cer": round(c, 4), "exact": int(c == 0.0), "conf": -1.0,
-                             "t_read": None if (dt is None or k) else round(dt, 5)})
+            rows += _page_rows(fr, s.name, readable, text, dt)
         if i % progress_every == 0 or i == len(frames):
             print(f"  {i}/{len(frames)} frames  {time.perf_counter() - t0:.0f} s", flush=True)
     return rows
+
+
+def page_rows_from_texts(frames: list[dict], inputs: dict[str, str],
+                         texts: dict[tuple[str, str], str]) -> list[dict]:
+    """Score page texts that were produced elsewhere (e.g. in batches by a vision-language model).
+
+    `inputs` maps a setting name to the image it read ("raw", "card_raw", "card_prep"); `texts`
+    holds (setting, frame id) -> text for every readable frame. Rows are exactly those
+    `run_page_settings` would give for the same texts; `t_read` is None (batched reads have no
+    per-image time). A readable frame with no text is an error, not a silent 1.0.
+    """
+    rows: list[dict] = []
+    for fr in frames:
+        for name, image in inputs.items():
+            readable = is_readable(image, fr)
+            if readable and (name, fr["id"]) not in texts:
+                raise KeyError(f"no text for {name} on {fr['id']}")
+            rows += _page_rows(fr, name, readable, texts.get((name, fr["id"]), ""), None)
+    return rows
+
+
+def choose_prompt(rows: list[dict], prompts: list[str]) -> dict:
+    """Pre-declared prompt selection (docs/PHASE_B.md, rule 13).
+
+    Rows are named `<prompt>:<input>`. A prompt's score is the mean over its inputs of the mean
+    field CER; the lowest score wins and a tie goes to the prompt listed first.
+    """
+    scores: dict[str, float] = {}
+    detail: dict[str, dict[str, float]] = {}
+    for p in prompts:
+        per_input: dict[str, list[float]] = {}
+        for r in rows:
+            name, _, image = r["setting"].partition(":")
+            if name == p:
+                per_input.setdefault(image, []).append(float(r["cer"]))
+        if not per_input:
+            raise ValueError(f"no rows for prompt {p}")
+        detail[p] = {i: round(sum(v) / len(v), 4) for i, v in per_input.items()}
+        scores[p] = round(sum(detail[p].values()) / len(detail[p]), 4)
+    best = min(scores.values())
+    return {"scores": scores, "per_input": detail,
+            "chosen": next(p for p in prompts if scores[p] == best)}
 
 
 def null_control_rows(frames: list[dict], texts: dict[tuple[str, str], str]) -> list[dict]:
