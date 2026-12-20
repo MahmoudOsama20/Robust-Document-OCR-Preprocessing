@@ -1,0 +1,157 @@
+{
+ "_provenance": "Chance-control dev run of notebooks/phase_b_whole_photo.ipynb (repo commit b221c2ee78ca61b7f0f7fea97b5ba22ea3641774, Kaggle T4, 2026-12-20), copied from the uploaded notebook output (docprep__5_.ipynb). All four engines ran. Settings (CER, CI, exact) and the 12 effect verdicts printed in this run are identical to dev_page_run1_compact.json; only timing and the chance control are new. The control as run scores frames against another document type's text and does not exclude unlocated frames; recomputed on found frames only (dev_page_diagnostics.json) every chance floor moves by at most 0.002.",
+ "timing_ms": {
+  "doctr_crnn:card_prep": [
+   289.21,
+   537.49
+  ],
+  "doctr_crnn:card_raw": [
+   280.71,
+   534.83
+  ],
+  "doctr_crnn:raw": [
+   321.08,
+   565.44
+  ],
+  "doctr_parseq:card_prep": [
+   360.74,
+   770.89
+  ],
+  "doctr_parseq:card_raw": [
+   353.18,
+   766.83
+  ],
+  "doctr_parseq:raw": [
+   402.78,
+   788.4
+  ],
+  "easyocr:card_prep": [
+   544.2,
+   1346.0
+  ],
+  "easyocr:card_raw": [
+   546.41,
+   1388.1
+  ],
+  "easyocr:raw": [
+   1141.5,
+   1888.4
+  ],
+  "tesseract:card_prep": [
+   721.98,
+   1738.86
+  ],
+  "tesseract:card_raw": [
+   639.05,
+   1427.41
+  ],
+  "tesseract:raw": [
+   1054.47,
+   1364.03
+  ]
+ },
+ "chance_control": {
+  "null_cer": {
+   "doctr_crnn:card_prep:null": [
+    0.5346,
+    [
+     0.5245,
+     0.5449
+    ]
+   ],
+   "doctr_crnn:card_raw:null": [
+    0.5559,
+    [
+     0.542,
+     0.5705
+    ]
+   ],
+   "doctr_crnn:raw:null": [
+    0.5288,
+    [
+     0.5188,
+     0.5395
+    ]
+   ],
+   "doctr_parseq:card_prep:null": [
+    0.5329,
+    [
+     0.5225,
+     0.5436
+    ]
+   ],
+   "doctr_parseq:card_raw:null": [
+    0.5505,
+    [
+     0.5366,
+     0.5651
+    ]
+   ],
+   "doctr_parseq:raw:null": [
+    0.5316,
+    [
+     0.5219,
+     0.5417
+    ]
+   ],
+   "easyocr:card_prep:null": [
+    0.588,
+    [
+     0.5755,
+     0.6006
+    ]
+   ],
+   "easyocr:card_raw:null": [
+    0.5745,
+    [
+     0.5633,
+     0.5858
+    ]
+   ],
+   "easyocr:raw:null": [
+    0.5757,
+    [
+     0.5656,
+     0.5867
+    ]
+   ],
+   "tesseract:card_prep:null": [
+    0.591,
+    [
+     0.5745,
+     0.6079
+    ]
+   ],
+   "tesseract:card_raw:null": [
+    0.6385,
+    [
+     0.6177,
+     0.6612
+    ]
+   ],
+   "tesseract:raw:null": [
+    0.8681,
+    [
+     0.8523,
+     0.8838
+    ]
+   ]
+  },
+  "median_chars": {
+   "doctr_crnn:card_prep": 215,
+   "doctr_crnn:card_raw": 204,
+   "doctr_crnn:raw": 235,
+   "doctr_parseq:card_prep": 215,
+   "doctr_parseq:card_raw": 207,
+   "doctr_parseq:raw": 239,
+   "easyocr:card_prep": 136,
+   "easyocr:card_raw": 143,
+   "easyocr:raw": 171,
+   "tesseract:card_prep": 200,
+   "tesseract:card_raw": 139,
+   "tesseract:raw": 19
+  }
+ },
+ "commit": "b221c2ee78ca61b7f0f7fea97b5ba22ea3641774",
+ "pack_commit": "3cd66013a2dbf348ea64bd17e36f32ab4c025e3c"
+}

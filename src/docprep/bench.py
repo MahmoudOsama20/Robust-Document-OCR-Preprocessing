@@ -242,21 +242,24 @@ def run_page_settings(root: Path, frames: list[dict], settings: list[PageSetting
 
 
 def null_control_rows(frames: list[dict], texts: dict[tuple[str, str], str]) -> list[dict]:
-    """Chance floor of the page score. Every frame's fields are scored against the page text the
-    same setting produced for a frame of a *different document type* (the next such frame in
-    list order), so any match is by chance. Rows are named `<setting>:null`, one per setting that
-    has texts, on every frame whose own text exists. A reader that emits more text scores better
-    here by luck alone; the gap between a setting and its null is what its reading is worth.
+    """Chance floor of the page score, on the frames where the pipeline found the card.
+
+    Every such frame's fields are scored against the page text the same setting produced for
+    another *found* frame of a *different document type* (the next one in list order), so any
+    match is by chance. Frames where the card was not found are left out on both sides: their
+    card text is empty, which would push the chance floor of the card inputs up and put the three
+    inputs on different footing. Compare these rows with the settings' CER on found frames
+    (`on_located_frames_only`). Rows are named `<setting>:null`. A reader that prints more text
+    scores better here by luck alone; the gap between a setting and its null is what its reading
+    is worth.
     """
     rows: list[dict] = []
-    ids = [fr["id"] for fr in frames]
+    found = [fr for fr in frames if fr["located"]]
     for name in sorted({k[0] for k in texts}):
-        for i, fr in enumerate(frames):
-            if (name, fr["id"]) not in texts:
-                continue
-            other = next((frames[(i + d) % len(frames)] for d in range(1, len(frames))
-                          if frames[(i + d) % len(frames)]["doctype"] != fr["doctype"]
-                          and (name, ids[(i + d) % len(frames)]) in texts), None)
+        usable = [fr for fr in found if (name, fr["id"]) in texts]
+        for i, fr in enumerate(usable):
+            other = next((usable[(i + d) % len(usable)] for d in range(1, len(usable))
+                          if usable[(i + d) % len(usable)]["doctype"] != fr["doctype"]), None)
             if other is None:
                 continue
             page = texts[(name, other["id"])]

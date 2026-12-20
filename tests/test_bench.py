@@ -186,3 +186,15 @@ def test_null_control_scores_against_another_document_types_text(pack) -> None: 
     assert {r["setting"] for r in null} == {"e:raw:null"}
     assert by_frame["o1"]["cer"] == 1.0                # "ZZZ" against the first card's text
     assert by_frame[frames[0]["frame"]]["cer"] > 0.0   # first card's fields against "ZZZ"
+
+
+def test_null_control_leaves_out_frames_where_the_card_was_not_found(pack) -> None:  # type: ignore[no-untyped-def]
+    _, frames = pack
+    gone = {**frames[0], "id": "test/gone", "doctype": "98_gone", "frame": "g1", "located": 0,
+            "fields": [{"name": "z", "gt": "ABC 123", "ftype": "text", "box": None}]}
+    other = {**frames[0], "id": "test/other", "doctype": "99_other", "frame": "o1"}
+    both = [frames[0], gone, other]
+    texts = {("e:card", f["id"]): "ABC 123" if f["located"] else "" for f in both}
+    null = bench.null_control_rows(both, texts)
+    assert {r["frame"] for r in null} == {frames[0]["frame"], "o1"}     # 'g1' is neither scored ...
+    assert all(r["cer"] == 0.0 for r in null)                            # ... nor used as a partner

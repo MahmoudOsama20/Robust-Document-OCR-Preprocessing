@@ -59,11 +59,13 @@ Notebook: `notebooks/phase_b_benchmark.ipynb` (engines) over `src/docprep/bench.
    (`tesseract:final` against Stage 8 `final`, `tesseract:card_raw` against `abl_no_preproc`).
    Those Stage 8 numbers are already published, so no decision depends on it; no other engine
    touches test before the dev settings are frozen.
+5. The test benchmark is run once; a re-run is reported as such.
 6. Frames where the document was not found count as errors (empty reading) in every setting,
    so they dilute the preprocessing effect toward zero rather than inflate it.
-5. The test benchmark is run once; a re-run is reported as such.
 
 ## Whole-photo comparison (`notebooks/phase_b_whole_photo.ipynb`)
+Added 2026-12-19, after the crop-benchmark dev runs and **before** any whole-photo run (rules
+7-10); rule 11 was added later, as it says.
 The crop benchmark hands every engine the field boxes. This one does not: each engine reads a
 whole image with its **own detector and recogniser**, and a field counts by its best-matching
 substring of the page text (`bench.page_cer`, the Stage 8 `raw_full` scoring, so a field split
@@ -89,10 +91,14 @@ end to end), `card_raw - raw` (finding and straightening), `card_prep - card_raw
    rule).** The page score takes the best-matching substring, so a reader that prints more text
    scores better by luck alone, and the raw photo gives docTR more text than the card does. The
    control scores every frame's fields against the page text the same setting produced for a
-   frame of a *different document type* (`bench.null_control_rows`): the chance floor of that
-   setting. Run-1 results were obtained before this control existed and are reported as such.
-   The control is reported next to the setting's CER and median text length; it changes no
-   verdict already declared, and it is added to the single test pass unchanged.
+   found frame of a *different document type* (`bench.null_control_rows`; frames where the card
+   was not found are left out on both sides, so the three inputs are on the same footing): the
+   chance floor of that setting, to be read next to the CER on found frames. The first control
+   run (2026-12-20) still included unlocated frames; recomputing it on found frames moved every
+   floor by at most 0.002 (`results/phase_b/dev_page_diagnostics.json`). Run-1 results were
+   obtained before this control existed and are reported as such. The control is reported next
+   to the setting's CER and median text length; it changes no verdict already declared, and the
+   test cell computes it unchanged for `test` and `midv2019` (added to the cell 2026-12-20).
 
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type
@@ -101,3 +107,10 @@ tune the pipeline on test data. It stays in every benchmark number as it is. Aft
 it is diagnosed (field boxes or orientation of that template) and any fix is reported separately
 as a post-hoc result, never folded into the benchmark. Dev types are checked for the same
 symptom first (a type where every field reads as noise despite a good template match).
+**Dev check done 2026-12-20** (audit; `results/phase_b/dev_page_diagnostics.json`, section
+`localization`): no dev type has the symptom on all its frames (worst type for docTR parseq
+on the whole card: mean CER 0.487), but single frames do. Of 337
+found dev frames with fields, 31 are mislocated (largest corner error above 10% of the card
+diagonal; 24 of them `partial`), which is the Stage 3 localization weakness, and a few well-located
+frames are still unreadable to docTR on the card (e.g. `HS04_15`, `CA20_15`, `HS28_15`). Whether
+`TS19_15` is a mislocation or a field-box problem is decided only after the test run.

@@ -35,3 +35,6 @@ dist/
 
 # docprep read --out scratch output
 out/
+
+# copies of chat outputs saved into the repo folder
+Claude outputs/

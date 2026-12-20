@@ -1,0 +1,1204 @@
+{
+ "frames": 345,
+ "found": 337,
+ "settings": {
+  "doctr_crnn:card_prep": {
+   "cer_found": 0.2027,
+   "cer_ci95": [
+    0.1751,
+    0.2321
+   ],
+   "chance": 0.536,
+   "chance_ci95": [
+    0.5263,
+    0.5457
+   ]
+  },
+  "doctr_crnn:card_raw": {
+   "cer_found": 0.2099,
+   "cer_ci95": [
+    0.1806,
+    0.2409
+   ],
+   "chance": 0.5575,
+   "chance_ci95": [
+    0.5438,
+    0.5718
+   ]
+  },
+  "doctr_crnn:raw": {
+   "cer_found": 0.173,
+   "cer_ci95": [
+    0.1512,
+    0.197
+   ],
+   "chance": 0.5306,
+   "chance_ci95": [
+    0.5203,
+    0.5405
+   ]
+  },
+  "doctr_parseq:card_prep": {
+   "cer_found": 0.1949,
+   "cer_ci95": [
+    0.1677,
+    0.2239
+   ],
+   "chance": 0.5343,
+   "chance_ci95": [
+    0.5242,
+    0.5446
+   ]
+  },
+  "doctr_parseq:card_raw": {
+   "cer_found": 0.2041,
+   "cer_ci95": [
+    0.1752,
+    0.2342
+   ],
+   "chance": 0.552,
+   "chance_ci95": [
+    0.5381,
+    0.5658
+   ]
+  },
+  "doctr_parseq:raw": {
+   "cer_found": 0.1681,
+   "cer_ci95": [
+    0.146,
+    0.1922
+   ],
+   "chance": 0.5336,
+   "chance_ci95": [
+    0.5235,
+    0.543
+   ]
+  },
+  "easyocr:card_prep": {
+   "cer_found": 0.3532,
+   "cer_ci95": [
+    0.3228,
+    0.3858
+   ],
+   "chance": 0.5894,
+   "chance_ci95": [
+    0.5768,
+    0.6017
+   ]
+  },
+  "easyocr:card_raw": {
+   "cer_found": 0.3387,
+   "cer_ci95": [
+    0.3084,
+    0.371
+   ],
+   "chance": 0.5756,
+   "chance_ci95": [
+    0.5643,
+    0.5867
+   ]
+  },
+  "easyocr:raw": {
+   "cer_found": 0.3411,
+   "cer_ci95": [
+    0.3127,
+    0.3704
+   ],
+   "chance": 0.5767,
+   "chance_ci95": [
+    0.5661,
+    0.587
+   ]
+  },
+  "tesseract:card_prep": {
+   "cer_found": 0.3261,
+   "cer_ci95": [
+    0.2945,
+    0.3591
+   ],
+   "chance": 0.5923,
+   "chance_ci95": [
+    0.5765,
+    0.609
+   ]
+  },
+  "tesseract:card_raw": {
+   "cer_found": 0.4036,
+   "cer_ci95": [
+    0.3689,
+    0.4427
+   ],
+   "chance": 0.6401,
+   "chance_ci95": [
+    0.6192,
+    0.6625
+   ]
+  },
+  "tesseract:raw": {
+   "cer_found": 0.6762,
+   "cer_ci95": [
+    0.6377,
+    0.7132
+   ],
+   "chance": 0.8665,
+   "chance_ci95": [
+    0.8501,
+    0.8818
+   ]
+  }
+ },
+ "by_doctype": {
+  "doctr_crnn": {
+   "01_alb_id": {
+    "n": 97,
+    "effect": 0.0446
+   },
+   "03_aut_id_old": {
+    "n": 81,
+    "effect": -0.0102
+   },
+   "04_aut_id": {
+    "n": 64,
+    "effect": 0.0507
+   },
+   "06_bra_passport": {
+    "n": 136,
+    "effect": 0.0321
+   },
+   "08_chn_homereturn": {
+    "n": 45,
+    "effect": -0.0443
+   },
+   "10_cze_id": {
+    "n": 88,
+    "effect": 0.04
+   },
+   "12_deu_drvlic_new": {
+    "n": 90,
+    "effect": -0.0141
+   },
+   "14_deu_id_new": {
+    "n": 81,
+    "effect": -0.0066
+   },
+   "17_deu_passport_old": {
+    "n": 120,
+    "effect": 0.019
+   },
+   "18_dza_passport": {
+    "n": 133,
+    "effect": -0.0502
+   },
+   "20_esp_id_new": {
+    "n": 99,
+    "effect": 0.093
+   },
+   "22_est_id": {
+    "n": 72,
+    "effect": 0.0072
+   },
+   "23_fin_drvlic": {
+    "n": 99,
+    "effect": 0.0073
+   },
+   "26_hrv_drvlic": {
+    "n": 88,
+    "effect": 0.013
+   },
+   "27_hrv_passport": {
+    "n": 137,
+    "effect": 0.0524
+   },
+   "28_hun_passport": {
+    "n": 146,
+    "effect": 0.0775
+   },
+   "30_ita_drvlic": {
+    "n": 100,
+    "effect": 0.0147
+   },
+   "31_jpn_drvlic": {
+    "n": 20,
+    "effect": 0.0
+   },
+   "32_lva_passport": {
+    "n": 151,
+    "effect": 0.0256
+   },
+   "34_mda_passport": {
+    "n": 158,
+    "effect": 0.0272
+   },
+   "35_nor_drvlic": {
+    "n": 80,
+    "effect": -0.0092
+   },
+   "36_pol_drvlic": {
+    "n": 105,
+    "effect": 0.0346
+   },
+   "37_prt_id": {
+    "n": 90,
+    "effect": 0.0049
+   },
+   "38_rou_drvlic": {
+    "n": 100,
+    "effect": 0.0569
+   },
+   "39_rus_internalpassport": {
+    "n": 18,
+    "effect": 0.1
+   },
+   "40_srb_id": {
+    "n": 40,
+    "effect": 0.0073
+   },
+   "41_srb_passport": {
+    "n": 168,
+    "effect": 0.0179
+   },
+   "42_svk_id": {
+    "n": 100,
+    "effect": 0.1036
+   },
+   "43_tur_id": {
+    "n": 78,
+    "effect": 0.058
+   },
+   "44_ukr_id": {
+    "n": 54,
+    "effect": 0.0182
+   },
+   "45_ukr_passport": {
+    "n": 64,
+    "effect": 0.084
+   },
+   "46_ury_passport": {
+    "n": 150,
+    "effect": 0.0733
+   },
+   "47_usa_bordercrossing": {
+    "n": 85,
+    "effect": 0.016
+   },
+   "48_usa_passportcard": {
+    "n": 108,
+    "effect": 0.0012
+   },
+   "50_xpo_id": {
+    "n": 90,
+    "effect": 0.0563
+   }
+  },
+  "doctr_parseq": {
+   "01_alb_id": {
+    "n": 97,
+    "effect": 0.0379
+   },
+   "03_aut_id_old": {
+    "n": 81,
+    "effect": -0.0237
+   },
+   "04_aut_id": {
+    "n": 64,
+    "effect": 0.0598
+   },
+   "06_bra_passport": {
+    "n": 136,
+    "effect": 0.0378
+   },
+   "08_chn_homereturn": {
+    "n": 45,
+    "effect": -0.0769
+   },
+   "10_cze_id": {
+    "n": 88,
+    "effect": 0.0224
+   },
+   "12_deu_drvlic_new": {
+    "n": 90,
+    "effect": -0.0234
+   },
+   "14_deu_id_new": {
+    "n": 81,
+    "effect": -0.0077
+   },
+   "17_deu_passport_old": {
+    "n": 120,
+    "effect": 0.0105
+   },
+   "18_dza_passport": {
+    "n": 133,
+    "effect": -0.0376
+   },
+   "20_esp_id_new": {
+    "n": 99,
+    "effect": 0.1247
+   },
+   "22_est_id": {
+    "n": 72,
+    "effect": 0.0184
+   },
+   "23_fin_drvlic": {
+    "n": 99,
+    "effect": -0.0071
+   },
+   "26_hrv_drvlic": {
+    "n": 88,
+    "effect": 0.0142
+   },
+   "27_hrv_passport": {
+    "n": 137,
+    "effect": 0.0587
+   },
+   "28_hun_passport": {
+    "n": 146,
+    "effect": 0.0699
+   },
+   "30_ita_drvlic": {
+    "n": 100,
+    "effect": 0.0089
+   },
+   "31_jpn_drvlic": {
+    "n": 20,
+    "effect": 0.0
+   },
+   "32_lva_passport": {
+    "n": 151,
+    "effect": 0.0261
+   },
+   "34_mda_passport": {
+    "n": 158,
+    "effect": 0.0127
+   },
+   "35_nor_drvlic": {
+    "n": 80,
+    "effect": -0.0068
+   },
+   "36_pol_drvlic": {
+    "n": 105,
+    "effect": 0.012
+   },
+   "37_prt_id": {
+    "n": 90,
+    "effect": -0.0105
+   },
+   "38_rou_drvlic": {
+    "n": 100,
+    "effect": 0.0463
+   },
+   "39_rus_internalpassport": {
+    "n": 18,
+    "effect": 0.0815
+   },
+   "40_srb_id": {
+    "n": 40,
+    "effect": -0.0096
+   },
+   "41_srb_passport": {
+    "n": 168,
+    "effect": 0.0144
+   },
+   "42_svk_id": {
+    "n": 100,
+    "effect": 0.1392
+   },
+   "43_tur_id": {
+    "n": 78,
+    "effect": 0.0357
+   },
+   "44_ukr_id": {
+    "n": 54,
+    "effect": 0.0198
+   },
+   "45_ukr_passport": {
+    "n": 64,
+    "effect": 0.0971
+   },
+   "46_ury_passport": {
+    "n": 150,
+    "effect": 0.0611
+   },
+   "47_usa_bordercrossing": {
+    "n": 85,
+    "effect": 0.0096
+   },
+   "48_usa_passportcard": {
+    "n": 108,
+    "effect": 0.0108
+   },
+   "50_xpo_id": {
+    "n": 90,
+    "effect": 0.0474
+   }
+  },
+  "easyocr": {
+   "01_alb_id": {
+    "n": 97,
+    "effect": 0.0246
+   },
+   "03_aut_id_old": {
+    "n": 81,
+    "effect": -0.0118
+   },
+   "04_aut_id": {
+    "n": 64,
+    "effect": -0.0038
+   },
+   "06_bra_passport": {
+    "n": 136,
+    "effect": -0.0348
+   },
+   "08_chn_homereturn": {
+    "n": 45,
+    "effect": -0.0031
+   },
+   "10_cze_id": {
+    "n": 88,
+    "effect": -0.0208
+   },
+   "12_deu_drvlic_new": {
+    "n": 90,
+    "effect": -0.0277
+   },
+   "14_deu_id_new": {
+    "n": 81,
+    "effect": -0.0173
+   },
+   "17_deu_passport_old": {
+    "n": 120,
+    "effect": 0.0489
+   },
+   "18_dza_passport": {
+    "n": 133,
+    "effect": 0.0208
+   },
+   "20_esp_id_new": {
+    "n": 99,
+    "effect": 0.0415
+   },
+   "22_est_id": {
+    "n": 72,
+    "effect": 0.012
+   },
+   "23_fin_drvlic": {
+    "n": 99,
+    "effect": 0.004
+   },
+   "26_hrv_drvlic": {
+    "n": 88,
+    "effect": 0.0397
+   },
+   "27_hrv_passport": {
+    "n": 137,
+    "effect": 0.0071
+   },
+   "28_hun_passport": {
+    "n": 146,
+    "effect": 0.043
+   },
+   "30_ita_drvlic": {
+    "n": 100,
+    "effect": 0.0421
+   },
+   "31_jpn_drvlic": {
+    "n": 20,
+    "effect": -0.04
+   },
+   "32_lva_passport": {
+    "n": 151,
+    "effect": 0.0106
+   },
+   "34_mda_passport": {
+    "n": 158,
+    "effect": -0.0236
+   },
+   "35_nor_drvlic": {
+    "n": 80,
+    "effect": 0.0112
+   },
+   "36_pol_drvlic": {
+    "n": 105,
+    "effect": 0.0069
+   },
+   "37_prt_id": {
+    "n": 90,
+    "effect": 0.0819
+   },
+   "38_rou_drvlic": {
+    "n": 100,
+    "effect": 0.0157
+   },
+   "39_rus_internalpassport": {
+    "n": 18,
+    "effect": 0.0389
+   },
+   "40_srb_id": {
+    "n": 40,
+    "effect": -0.0293
+   },
+   "41_srb_passport": {
+    "n": 168,
+    "effect": -0.0224
+   },
+   "42_svk_id": {
+    "n": 100,
+    "effect": 0.0916
+   },
+   "43_tur_id": {
+    "n": 78,
+    "effect": 0.0649
+   },
+   "44_ukr_id": {
+    "n": 54,
+    "effect": -0.0134
+   },
+   "45_ukr_passport": {
+    "n": 64,
+    "effect": 0.0171
+   },
+   "46_ury_passport": {
+    "n": 150,
+    "effect": 0.0047
+   },
+   "47_usa_bordercrossing": {
+    "n": 85,
+    "effect": 0.0001
+   },
+   "48_usa_passportcard": {
+    "n": 108,
+    "effect": -0.033
+   },
+   "50_xpo_id": {
+    "n": 90,
+    "effect": 0.062
+   }
+  },
+  "tesseract": {
+   "01_alb_id": {
+    "n": 97,
+    "effect": -0.1863
+   },
+   "03_aut_id_old": {
+    "n": 81,
+    "effect": -0.3776
+   },
+   "04_aut_id": {
+    "n": 64,
+    "effect": -0.3228
+   },
+   "06_bra_passport": {
+    "n": 136,
+    "effect": -0.1455
+   },
+   "08_chn_homereturn": {
+    "n": 45,
+    "effect": -0.5409
+   },
+   "10_cze_id": {
+    "n": 88,
+    "effect": -0.6464
+   },
+   "12_deu_drvlic_new": {
+    "n": 90,
+    "effect": -0.5247
+   },
+   "14_deu_id_new": {
+    "n": 81,
+    "effect": -0.4686
+   },
+   "17_deu_passport_old": {
+    "n": 120,
+    "effect": -0.4511
+   },
+   "18_dza_passport": {
+    "n": 133,
+    "effect": -0.575
+   },
+   "20_esp_id_new": {
+    "n": 99,
+    "effect": -0.343
+   },
+   "22_est_id": {
+    "n": 72,
+    "effect": -0.4624
+   },
+   "23_fin_drvlic": {
+    "n": 99,
+    "effect": -0.3582
+   },
+   "26_hrv_drvlic": {
+    "n": 88,
+    "effect": -0.636
+   },
+   "27_hrv_passport": {
+    "n": 137,
+    "effect": -0.4416
+   },
+   "28_hun_passport": {
+    "n": 146,
+    "effect": -0.4761
+   },
+   "30_ita_drvlic": {
+    "n": 100,
+    "effect": -0.2709
+   },
+   "31_jpn_drvlic": {
+    "n": 20,
+    "effect": -0.3817
+   },
+   "32_lva_passport": {
+    "n": 151,
+    "effect": -0.0624
+   },
+   "34_mda_passport": {
+    "n": 158,
+    "effect": -0.2495
+   },
+   "35_nor_drvlic": {
+    "n": 80,
+    "effect": -0.2394
+   },
+   "36_pol_drvlic": {
+    "n": 105,
+    "effect": -0.5481
+   },
+   "37_prt_id": {
+    "n": 90,
+    "effect": -0.1493
+   },
+   "38_rou_drvlic": {
+    "n": 100,
+    "effect": -0.6144
+   },
+   "39_rus_internalpassport": {
+    "n": 18,
+    "effect": -0.225
+   },
+   "40_srb_id": {
+    "n": 40,
+    "effect": -0.0874
+   },
+   "41_srb_passport": {
+    "n": 168,
+    "effect": -0.0787
+   },
+   "42_svk_id": {
+    "n": 100,
+    "effect": -0.45
+   },
+   "43_tur_id": {
+    "n": 78,
+    "effect": -0.3982
+   },
+   "44_ukr_id": {
+    "n": 54,
+    "effect": -0.3519
+   },
+   "45_ukr_passport": {
+    "n": 64,
+    "effect": -0.389
+   },
+   "46_ury_passport": {
+    "n": 150,
+    "effect": -0.2807
+   },
+   "47_usa_bordercrossing": {
+    "n": 85,
+    "effect": -0.3084
+   },
+   "48_usa_passportcard": {
+    "n": 108,
+    "effect": -0.2655
+   },
+   "50_xpo_id": {
+    "n": 90,
+    "effect": -0.2207
+   }
+  }
+ },
+ "by_ftype": {
+  "doctr_crnn": {
+   "numeric": {
+    "n": 973,
+    "effect": 0.0188
+   },
+   "text": {
+    "n": 2362,
+    "effect": 0.0342
+   }
+  },
+  "doctr_parseq": {
+   "numeric": {
+    "n": 973,
+    "effect": 0.0119
+   },
+   "text": {
+    "n": 2362,
+    "effect": 0.0329
+   }
+  },
+  "easyocr": {
+   "numeric": {
+    "n": 973,
+    "effect": -0.0031
+   },
+   "text": {
+    "n": 2362,
+    "effect": 0.0183
+   }
+  },
+  "tesseract": {
+   "numeric": {
+    "n": 973,
+    "effect": -0.3613
+   },
+   "text": {
+    "n": 2362,
+    "effect": -0.3454
+   }
+  }
+ },
+ "by_condition": {
+  "doctr_crnn": {
+   "clutter": {
+    "n": 703,
+    "effect": 0.0152
+   },
+   "hand": {
+    "n": 682,
+    "effect": 0.0245
+   },
+   "keyboard": {
+    "n": 702,
+    "effect": 0.0209
+   },
+   "partial": {
+    "n": 555,
+    "effect": 0.0856
+   },
+   "table": {
+    "n": 693,
+    "effect": 0.0138
+   }
+  },
+  "doctr_parseq": {
+   "clutter": {
+    "n": 703,
+    "effect": 0.0142
+   },
+   "hand": {
+    "n": 682,
+    "effect": 0.0283
+   },
+   "keyboard": {
+    "n": 702,
+    "effect": 0.0111
+   },
+   "partial": {
+    "n": 555,
+    "effect": 0.0833
+   },
+   "table": {
+    "n": 693,
+    "effect": 0.0087
+   }
+  },
+  "easyocr": {
+   "clutter": {
+    "n": 703,
+    "effect": 0.0008
+   },
+   "hand": {
+    "n": 682,
+    "effect": 0.0142
+   },
+   "keyboard": {
+    "n": 702,
+    "effect": 0.0035
+   },
+   "partial": {
+    "n": 555,
+    "effect": 0.0528
+   },
+   "table": {
+    "n": 693,
+    "effect": -0.0025
+   }
+  },
+  "tesseract": {
+   "clutter": {
+    "n": 703,
+    "effect": -0.3743
+   },
+   "hand": {
+    "n": 682,
+    "effect": -0.3335
+   },
+   "keyboard": {
+    "n": 702,
+    "effect": -0.4078
+   },
+   "partial": {
+    "n": 555,
+    "effect": -0.2469
+   },
+   "table": {
+    "n": 693,
+    "effect": -0.3659
+   }
+  }
+ },
+ "by_device": {
+  "doctr_crnn": {
+   "galaxy_s3": {
+    "n": 1627,
+    "effect": 0.0466
+   },
+   "iphone5": {
+    "n": 1708,
+    "effect": 0.0136
+   }
+  },
+  "doctr_parseq": {
+   "galaxy_s3": {
+    "n": 1627,
+    "effect": 0.0387
+   },
+   "iphone5": {
+    "n": 1708,
+    "effect": 0.0155
+   }
+  },
+  "easyocr": {
+   "galaxy_s3": {
+    "n": 1627,
+    "effect": 0.0267
+   },
+   "iphone5": {
+    "n": 1708,
+    "effect": -0.0018
+   }
+  },
+  "tesseract": {
+   "galaxy_s3": {
+    "n": 1627,
+    "effect": -0.2944
+   },
+   "iphone5": {
+    "n": 1708,
+    "effect": -0.4031
+   }
+  }
+ },
+ "leave_one_condition_out": {
+  "doctr_crnn": {
+   "clutter": {
+    "effect": 0.0336,
+    "ci95": [
+     0.0213,
+     0.0477
+    ],
+    "verdict": "hurts"
+   },
+   "hand": {
+    "effect": 0.0311,
+    "ci95": [
+     0.0198,
+     0.044
+    ],
+    "verdict": "hurts"
+   },
+   "keyboard": {
+    "effect": 0.0321,
+    "ci95": [
+     0.019,
+     0.0464
+    ],
+    "verdict": "hurts"
+   },
+   "partial": {
+    "effect": 0.0186,
+    "ci95": [
+     0.0091,
+     0.0288
+    ],
+    "verdict": "hurts"
+   },
+   "table": {
+    "effect": 0.0339,
+    "ci95": [
+     0.0205,
+     0.048
+    ],
+    "verdict": "hurts"
+   }
+  },
+  "doctr_parseq": {
+   "clutter": {
+    "effect": 0.0302,
+    "ci95": [
+     0.0181,
+     0.0444
+    ],
+    "verdict": "hurts"
+   },
+   "hand": {
+    "effect": 0.0264,
+    "ci95": [
+     0.015,
+     0.0393
+    ],
+    "verdict": "hurts"
+   },
+   "keyboard": {
+    "effect": 0.031,
+    "ci95": [
+     0.0173,
+     0.0454
+    ],
+    "verdict": "hurts"
+   },
+   "partial": {
+    "effect": 0.0155,
+    "ci95": [
+     0.006,
+     0.0256
+    ],
+    "verdict": "hurts"
+   },
+   "table": {
+    "effect": 0.0315,
+    "ci95": [
+     0.0178,
+     0.046
+    ],
+    "verdict": "hurts"
+   }
+  },
+  "easyocr": {
+   "clutter": {
+    "effect": 0.0151,
+    "ci95": [
+     0.0032,
+     0.0281
+    ],
+    "verdict": "hurts"
+   },
+   "hand": {
+    "effect": 0.0115,
+    "ci95": [
+     0.0003,
+     0.0222
+    ],
+    "verdict": "hurts"
+   },
+   "keyboard": {
+    "effect": 0.0144,
+    "ci95": [
+     0.003,
+     0.0258
+    ],
+    "verdict": "hurts"
+   },
+   "partial": {
+    "effect": 0.0039,
+    "ci95": [
+     -0.0065,
+     0.0154
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "table": {
+    "effect": 0.0159,
+    "ci95": [
+     0.0037,
+     0.0289
+    ],
+    "verdict": "hurts"
+   }
+  },
+  "tesseract": {
+   "clutter": {
+    "effect": -0.3436,
+    "ci95": [
+     -0.3837,
+     -0.3022
+    ],
+    "verdict": "helps"
+   },
+   "hand": {
+    "effect": -0.3543,
+    "ci95": [
+     -0.3971,
+     -0.3134
+    ],
+    "verdict": "helps"
+   },
+   "keyboard": {
+    "effect": -0.3347,
+    "ci95": [
+     -0.3764,
+     -0.2942
+    ],
+    "verdict": "helps"
+   },
+   "partial": {
+    "effect": -0.3707,
+    "ci95": [
+     -0.4107,
+     -0.3298
+    ],
+    "verdict": "helps"
+   },
+   "table": {
+    "effect": -0.3459,
+    "ci95": [
+     -0.3857,
+     -0.3045
+    ],
+    "verdict": "helps"
+   }
+  }
+ },
+ "localization": {
+  "threshold": 0.1,
+  "frames_well_located": 306,
+  "frames_mislocated": 31,
+  "mislocated_by_condition": {
+   "clutter": 3,
+   "hand": 4,
+   "partial": 24
+  },
+  "effects": {
+   "well_located: doctr_crnn:card_prep - doctr_crnn:raw": {
+    "effect": 0.0168,
+    "ci95": [
+     0.0085,
+     0.026
+    ],
+    "verdict": "hurts"
+   },
+   "mislocated: doctr_crnn:card_prep - doctr_crnn:raw": {
+    "effect": 0.1825,
+    "ci95": [
+     0.1055,
+     0.2624
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: doctr_crnn:card_raw - doctr_crnn:raw": {
+    "effect": 0.0221,
+    "ci95": [
+     0.0129,
+     0.032
+    ],
+    "verdict": "hurts"
+   },
+   "mislocated: doctr_crnn:card_raw - doctr_crnn:raw": {
+    "effect": 0.2122,
+    "ci95": [
+     0.1477,
+     0.2785
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: doctr_parseq:card_prep - doctr_parseq:raw": {
+    "effect": 0.0134,
+    "ci95": [
+     0.0056,
+     0.0224
+    ],
+    "verdict": "hurts"
+   },
+   "mislocated: doctr_parseq:card_prep - doctr_parseq:raw": {
+    "effect": 0.1853,
+    "ci95": [
+     0.1029,
+     0.2729
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: doctr_parseq:card_raw - doctr_parseq:raw": {
+    "effect": 0.0204,
+    "ci95": [
+     0.0118,
+     0.0297
+    ],
+    "verdict": "hurts"
+   },
+   "mislocated: doctr_parseq:card_raw - doctr_parseq:raw": {
+    "effect": 0.2216,
+    "ci95": [
+     0.1551,
+     0.2944
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: easyocr:card_prep - easyocr:raw": {
+    "effect": 0.0021,
+    "ci95": [
+     -0.007,
+     0.0114
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "mislocated: easyocr:card_prep - easyocr:raw": {
+    "effect": 0.1295,
+    "ci95": [
+     0.0743,
+     0.1945
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: easyocr:card_raw - easyocr:raw": {
+    "effect": -0.0113,
+    "ci95": [
+     -0.0207,
+     -0.0019
+    ],
+    "verdict": "helps"
+   },
+   "mislocated: easyocr:card_raw - easyocr:raw": {
+    "effect": 0.1028,
+    "ci95": [
+     0.0502,
+     0.1684
+    ],
+    "verdict": "hurts"
+   },
+   "well_located: tesseract:card_prep - tesseract:raw": {
+    "effect": -0.3681,
+    "ci95": [
+     -0.4083,
+     -0.3294
+    ],
+    "verdict": "helps"
+   },
+   "mislocated: tesseract:card_prep - tesseract:raw": {
+    "effect": -0.1366,
+    "ci95": [
+     -0.2197,
+     -0.0609
+    ],
+    "verdict": "helps"
+   },
+   "well_located: tesseract:card_raw - tesseract:raw": {
+    "effect": -0.289,
+    "ci95": [
+     -0.3321,
+     -0.2456
+    ],
+    "verdict": "helps"
+   },
+   "mislocated: tesseract:card_raw - tesseract:raw": {
+    "effect": -0.0795,
+    "ci95": [
+     -0.1592,
+     -0.0077
+    ],
+    "verdict": "helps"
+   }
+  }
+ }
+}

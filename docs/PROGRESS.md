@@ -781,3 +781,89 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   because the control code had not been pushed to GitHub (the notebook clones the repo). All 12
   CERs, CIs, exact-match rates and 12 effect verdicts are identical to run 1 (checked by script);
   median latency differs by at most 1.9%. The chance control (rule 11) is still to be run.
+- **Whole-photo chance control, dev (Kaggle T4, 2026-12-20)**: `results/phase_b/dev_page_run3_control_compact.json`
+  (repo commit b221c2ee, all four engines). CERs, CIs, exact rates and the 12 effect verdicts are
+  identical to run 1 (third identical run); median latency differs by at most 7.4% (Tesseract, CPU).
+  Chance floor (CER of the fields against another document type's page text, same setting):
+  docTR crnn 0.529 / 0.556 / 0.535 and parseq 0.532 / 0.551 / 0.533 on `raw` / `card_raw` /
+  `card_prep`; EasyOCR 0.576 / 0.575 / 0.588; Tesseract 0.868 / 0.639 / 0.591. Median page text
+  (characters), docTR crnn / parseq: raw 235 / 239, card_raw 204 / 207, card_prep 215 / 215.
+  - Reading. The floor is far above every real CER (docTR 0.18-0.22 against about 0.53), so the
+    engines do read the fields. Tesseract on the raw photo (19 characters, CER 0.681 against a floor
+    of 0.868) barely reads at all; the "pipeline helps Tesseract" result stands.
+  - For docTR the raw photo's floor is lower than the card's (more text, more luck). **Corrected
+    numbers are in the diagnostics entry below**; an estimate made here from the first control
+    run (a 0.011 inflation of the card floors, and shares of 44% / 23%) was wrong and is withdrawn:
+    the recomputation on found frames moves no floor by more than 0.002.
+  - The control as run scored and paired frames where the pipeline did not find the card (empty
+    card text). `bench.null_control_rows` now uses found frames only, and the notebook prints the
+    floor next to the CER on found frames. `scripts/page_diagnostics.py` recomputes the floor and
+    splits the end-to-end effect from two files the notebook writes (`fields_dev_page_*.csv`,
+    `page_texts_dev.jsonl`), with no GPU.
+- **Whole-photo diagnostics, dev (2026-12-20)**: `scripts/page_diagnostics.py` on the five files of
+  the control run, output in `results/phase_b/dev_page_diagnostics.json` (345 of the 350 dev frames
+  have scoreable fields, 337 of them found; all numbers below are on found frames). Exploratory:
+  the splits were chosen after seeing the dev results and describe this data, they are not tests.
+  - **Chance floor, corrected** (found frames; `raw` / `card_raw` / `card_prep`): docTR crnn 0.531 /
+    0.558 / 0.536, parseq 0.534 / 0.552 / 0.534; EasyOCR 0.577 / 0.576 / 0.589; Tesseract 0.867 /
+    0.640 / 0.592. CER on found frames: crnn 0.173 / 0.210 / 0.203, parseq 0.168 / 0.204 / 0.195.
+    - Finding and straightening alone (`card_raw - raw`): CER gap 0.037 (crnn), 0.036 (parseq); floor
+      gap 0.027 and 0.018, i.e. about three quarters and half of it is luck from extra text.
+    - End to end (`card_prep - raw`): CER gap 0.030 and 0.027; floor gap 0.005 and 0.001 (18% and
+      3%). The verdict "the pipeline does not help docTR on the whole photo" stands.
+    - Cleaning alone (`card_prep - card_raw`): CER -0.007 / -0.009 but floor -0.022 / -0.018, so the
+      small "cleaning helps docTR" verdicts of the whole-card comparison are within what extra
+      printed text alone would give; they are not evidence that cleaning helps docTR.
+  - **Where the end-to-end penalty sits (docTR, EasyOCR).** It is broad: the pipeline is worse than
+    the raw photo on 28 of 35 document types for crnn and 25 of 35 for parseq, more on text fields
+    (+0.034 / +0.033) than on numeric fields (+0.019 / +0.012). By capture condition it is
+    concentrated in `partial`: docTR parseq +0.083, crnn +0.086, EasyOCR +0.053, against +0.009 to
+    +0.028 (docTR) and -0.003 to +0.014 (EasyOCR) in clutter, hand, keyboard and table. Leaving
+    `partial` out, the effect is still positive for docTR (parseq +0.016 [0.006, 0.026], crnn
+    +0.019 [0.009, 0.029]) and not distinguishable from zero for EasyOCR (+0.004 [-0.007, 0.015]).
+    By device: Galaxy S3 +0.039 (parseq) / +0.047 (crnn) against iPhone 5 +0.016 / +0.014.
+  - **Tesseract**: helps on every one of the 35 document types and under every condition
+    (-0.25 to -0.41), also without `partial` (-0.371 [-0.411, -0.330]).
+  - Possible reasons given here at first (empty canvas in `partial` cards, resampling of the
+    Galaxy S3 frames) were guesses; the audit entry below measures the main one: mislocated cards.
+    Nothing in the pipeline is changed on the strength of these splits (rule 2).
+- **Audit before the VLM step (2026-12-20).**
+  - Files: every Phase B file is byte-identical in the project folder and the working copy; the
+    project folder has nothing changed after the last push (b221c2ee) except the files committed
+    since. GitHub is at b221c2ee, so the null-control fix, `scripts/page_diagnostics.py`, its tests
+    and the last three results files are not pushed yet. Two stray copies were pushed by mistake:
+    `Claude outputs/phase_b_paddle_only.ipynb` and `notebooks/phase_b_whole_photo-1.ipynb`
+    (`Claude outputs/` is now in `.gitignore`).
+  - Tests: the CI command (`uv sync --locked`, `uv run pytest -q`) on the tree as it will be after the
+    next push: 73 passed (71 before the two tests added in this audit). No lint finding in a Phase B
+    file; the one possible bug flagged in older code (B023, `scripts/stage8_final_test.py:127`) is a
+    false positive (the closure is called in the same loop pass), so the Stage 8 numbers stand.
+  - Numbers: the whole-photo summary recomputed independently from the five per-field CSVs matches
+    `dev_page_run1_compact.json` exactly (12 settings, 12 effects, 0 mismatches; 3398 fields per
+    setting, the same fields in every setting, every unlocated card row at 1.0). The 43 derived
+    claims of the whole-photo entries were recomputed from their results files: all agree (four
+    differ only by rounding an exact half up). Crop-benchmark and Rule 4 numbers match their files.
+  - Fixed: decision rules 5 and 6 were listed out of order (content unchanged); the whole-photo
+    rules now say when they were written; the whole-photo test cell did **not** compute the rule-11
+    chance control although rule 11 says the test pass carries it. It now does (with its own page
+    texts, `page_texts_test.jsonl`), checked end to end on the five sample frames.
+  - **New finding: "found" is not "found correctly".** Promised by the `19_esp_drvlic` note and
+    not done until now: dev frames checked for the symptom. With the pack's located and annotated
+    corners (`scripts/page_diagnostics.py --frames`, section `localization` of
+    `results/phase_b/dev_page_diagnostics.json`; exploratory, chosen after seeing the dev
+    results): 31 of 337 found dev frames are mislocated (largest corner error above 10% of the card
+    diagonal), 24 of them `partial`, 4 `hand`, 3 `clutter`. This is the localization weakness
+    already measured in Stage 3 (`best` within 10 px on 30% of `partial` frames). End-to-end effect
+    `card_prep - raw`:
+    - mislocated frames: docTR parseq +0.185 [0.103, 0.273], crnn +0.183, EasyOCR +0.130,
+      Tesseract -0.137 (the pipeline still helps Tesseract, which reads almost nothing on the raw photo);
+    - well-located frames (306): docTR parseq +0.013 [0.006, 0.022], crnn +0.017 [0.009, 0.026],
+      both still "hurts"; EasyOCR +0.002 [-0.007, 0.011], not distinguishable from zero; Tesseract
+      -0.368 [-0.408, -0.329].
+    So about half of docTR's end-to-end penalty comes from 31 mislocated cards (9% of found
+    frames), which a raw-photo engine never suffers; the rest is small and its cause is not known
+    (on well-located `partial` frames parseq +0.027 [-0.004, 0.067], not distinguishable from zero).
+  - Consequence for the write-up: the pipeline reports a card as found when it is not, and nothing
+    downstream knows. A localization confidence that routes doubtful frames to the raw-photo reader
+    (Phase E, trust layer) is the natural next step; it is designed on dev and frozen before the
+    test run, or reported as post-hoc.
