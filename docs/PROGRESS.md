@@ -980,3 +980,28 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
     left for docTR is the small penalty on well-located cards measured before (+0.013); for
     Qwen the rule turns the pipeline into a measurable gain. The rule was chosen after seeing the
     dev localization split, so the dev numbers are optimistic; the test pass is the check.
+- **Check before the test pass (2026-12-21).** GitHub (`07b949a`) matches the workspace except
+  `results/phase_b/loc_signals_dev.jsonl` (Windows line endings only, content identical) and the
+  untracked scratch notebook `phase_b_paddle_only.ipynb`. Found: `tests/test_loc_signals.py` passed
+  here only because this workspace has a template image the repo does not, so **CI failed on
+  `07b949a`**. Fixed: the test skips when the committed sample has no template, and
+  `scripts/loc_signals.py --root` now also locates the template (it used the default folder;
+  results unchanged on the PC, where both are the same). GitHub tree plus fix: 87 passed, 1 skipped.
+  The routed dev numbers were recomputed with independent pandas code (no `docprep.route`): all
+  five engines identical, 307 frames kept, 32 / 36 mislocated and 3 / 306 well-located routed. All
+  three test cells are guarded (`FROZEN_CONFIRMED = False`) and run once (`TEST_RUN_DONE`), but each
+  needs variables from its dev cells, so a test session reruns dev first (Qwen: about 2 h extra).
+- **Prepared the single test pass (2026-12-21), nothing run on test yet.**
+  - `TEST_ONLY` switch in all three notebooks (generator output post-processed by
+    `/tmp/nb/add_test_only.py`, cloud helper): the dev cells are skipped and the test cell builds
+    its effect list (and for Qwen its model record) with the dev formulas. Checked on the sample
+    pack with Tesseract (crop and whole photo) and the tiny stand-in Qwen: test summaries identical
+    to the old dev-then-test flow, dev mode unchanged. Saves about 3 GPU hours.
+  - `scripts/loc_signals.py --set test|midv2019 --frozen-rule-confirmed`: refuses without the flag
+    and refuses to overwrite an existing file (computed once). MIDV-2019 frames are read from their
+    own folder with MIDV-500 templates (`--tpl-root`), as when packing.
+  - `scripts/route_report.py`: applies the frozen rule to existing readings; on dev it reproduces
+    `dev_route_rule.json` exactly, so the test analysis is fixed before the test.
+  - `docs/PHASE_B.md`, section "Frozen for the single test pass": every setting, and the procedure.
+  - Tests: 76 passed, 1 skipped here (the localization test needs a template the repo sample lacks;
+    run against a complete sample it passes, 3 / 3).

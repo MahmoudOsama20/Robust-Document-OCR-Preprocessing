@@ -176,6 +176,32 @@ single test pass.
    frozen rule unchanged. Its routed numbers are reported next to the existing settings; nothing
    decided earlier changes.
 
+## Frozen for the single test pass (2026-12-21)
+Everything below is fixed; the test pass changes none of it and is run once (rule 10).
+
+- **Data:** the Kaggle pack `docprep-bench`, packed at commit `3cd66013` (test 420 frames, 413
+  located; MIDV-2019 168, 165 located). Card positions, cards and cleaning are the packed ones.
+- **Pipeline:** the frozen Stage 9 pipeline as packed (localization `s3_best`, rectification to
+  ISO size at 300 DPI, noise-gated denoising, `color_div31` / `lum_div31`; Tesseract `final`).
+- **Crop benchmark** (`notebooks/phase_b_benchmark.ipynb`): Tesseract (base and `final`),
+  EasyOCR, docTR `crnn_vgg16_bn` and `parseq`, PaddleOCR on CPU; settings as in the dev runs.
+- **Whole photo** (`notebooks/phase_b_whole_photo.ipynb`): docTR parseq / crnn (db_resnet50,
+  rotated pages), EasyOCR, Tesseract psm 3; inputs `raw`, `card_raw`, `card_prep`.
+- **Qwen2.5-VL-3B** (`notebooks/phase_b_qwen_vl.ipynb`): prompt `P1`, precision `float16_vf32`
+  (`FORCE_DTYPE`), transformers 4.57.1, `max_pixels` 1280x28x28, greedy, 384 new tokens.
+- **Localization confidence:** read the raw photo when no card was found or
+  `pack_aspect_err > 0.11565` (rule 19); signals from `scripts/loc_signals.py --set test|midv2019
+  --frozen-rule-confirmed` (computed once), applied by `scripts/route_report.py`, which reproduces
+  the dev numbers of `results/phase_b/dev_route_rule.json` exactly.
+- **Analysis:** decision rule 1 per effect; chance control (rule 11) in the whole-photo and Qwen
+  test cells; `19_esp_drvlic` is diagnosed only afterwards and reported as post-hoc.
+
+Procedure: signals on the PC (`--set test`, `--set midv2019`); then each notebook once on Kaggle
+with `TEST_ONLY = True` and `FROZEN_CONFIRMED = True` (Qwen also `FORCE_DTYPE = "float16_vf32"`,
+`PROMPT_ID_FROZEN = "P1"`); then `route_report.py --set test` and `--set midv2019`. In test-only
+mode the dev cells are skipped and the test cell builds its own effect list with the dev formula;
+on the sample pack its summary is identical to the old dev-then-test flow (all three notebooks).
+
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type
 is in the **test** split, so it is not inspected or fixed before the test run: doing so would

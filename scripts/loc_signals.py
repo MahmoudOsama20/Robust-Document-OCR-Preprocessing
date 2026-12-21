@@ -23,8 +23,10 @@ cards were cut with. These are deterministic (template correlation and geometry 
 unlike a fresh run, whose keypoint RANSAC is not seeded and changes the choice on a few frames.
 A confidence rule is designed and applied on the `pack_` signals.
 
-Only the dev split is accepted: the test and MIDV-2019 frames are scored once, with the rule
-frozen, in the single test pass (docs/PHASE_B.md rule 10).
+By default only the dev split is read. The test and MIDV-2019 frames are scored once, in the
+single test pass, with the rule already frozen (docs/PHASE_B.md rules 10 and 20):
+    uv run python scripts/loc_signals.py --set test --frozen-rule-confirmed
+    uv run python scripts/loc_signals.py --set midv2019 --frozen-rule-confirmed
 
 Run on the lab PC, in the project folder (about 10-15 minutes on 4-8 cores):
     uv run python scripts/loc_signals.py
@@ -49,7 +51,7 @@ from docprep.geometry import (
     refine_corners,
     verify,
 )
-from docprep.midv import MIDV500_DIR, list_frames, load_template
+from docprep.midv import MIDV500_DIR, MIDV2019_DIR, list_frames, load_template
 from docprep.paths import REPO_ROOT
 
 
@@ -85,8 +87,9 @@ def signals(item: tuple) -> dict:
     from docprep.localize import localize
     fid, doctype, name, root = item[:4]
     pack_quad = item[4] if len(item) > 4 else None
+    tpl_root = item[5] if len(item) > 5 else root
     ref = next(f for f in list_frames([doctype], Path(root)) if f.name == name)
-    tpl = load_template(doctype)
+    tpl = load_template(doctype, Path(tpl_root))
     img = ref.image()
     rec: dict = {"id": fid}
     if pack_quad is not None:
@@ -123,19 +126,29 @@ def signals(item: tuple) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--frames", type=Path, default=REPO_ROOT / "dist" / "kaggle" / "frames.jsonl")
-    ap.add_argument("--out", type=Path, default=REPO_ROOT / "results" / "phase_b" / "loc_signals_dev.jsonl")
-    ap.add_argument("--root", type=Path, default=MIDV500_DIR, help="MIDV-500 folder")
+    ap.add_argument("--set", default="dev", choices=("dev", "test", "midv2019"))
+    ap.add_argument("--frozen-rule-confirmed", action="store_true",
+                    help="required for test / midv2019: the single test pass, rule frozen")
+    ap.add_argument("--out", type=Path, default=None, help="default results/phase_b/loc_signals_<set>.jsonl")
+    ap.add_argument("--root", type=Path, default=None, help="frames folder (default: by set)")
+    ap.add_argument("--tpl-root", type=Path, default=MIDV500_DIR, help="MIDV-500 folder (templates)")
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     ap.add_argument("--limit", type=int, default=None, help="(debug) first N frames only")
     args = ap.parse_args(argv)
 
+    if args.set != "dev" and not args.frozen_rule_confirmed:
+        sys.exit(f"--set {args.set} is part of the single test pass: add --frozen-rule-confirmed")
+    root = args.root or (MIDV2019_DIR if args.set == "midv2019" else MIDV500_DIR)
+    out = args.out or REPO_ROOT / "results" / "phase_b" / f"loc_signals_{args.set}.jsonl"
+    if args.set != "dev" and out.exists():
+        sys.exit(f"{out} exists: the test signals are computed once")
     packed = [json.loads(line) for line in args.frames.read_text(encoding="utf-8").splitlines()]
-    dev = [f for f in packed if f["set"] == "dev"][: args.limit]
+    dev = [f for f in packed if f["set"] == args.set][: args.limit]
     if not dev:
-        sys.exit("no dev frames in " + str(args.frames))
-    items = [(f["id"], f["doctype"], f["frame"], str(args.root), f.get("quad")) for f in dev]
+        sys.exit(f"no {args.set} frames in {args.frames}")
+    items = [(f["id"], f["doctype"], f["frame"], str(root), f.get("quad"), str(args.tpl_root)) for f in dev]
     by_id = {f["id"]: f for f in dev}
-    print(f"{len(items)} dev frames, {args.workers} workers", flush=True)
+    print(f"{len(items)} {args.set} frames, {args.workers} workers", flush=True)
     rows = []
     ex = ProcessPoolExecutor(args.workers) if args.workers > 1 else None
     results = ex.map(signals, items, chunksize=2) if ex else map(signals, items)
@@ -156,15 +169,15 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         if ex:
             ex.shutdown()
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.out, "w", encoding="utf-8") as fh:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
     loc = [r for r in rows if r["located"]]
     bad = [r for r in loc if r["corner_error"] > 0.10]
     pbad = [r for r in rows if r.get("pack_corner_error") is not None and r["pack_corner_error"] > 0.10]
     diffs = sorted(r["pack_quad_diff_px"] for r in loc if "pack_quad_diff_px" in r)
-    print(f"wrote {args.out}")
+    print(f"wrote {out}")
     if diffs:
         print(f"corner difference to the pack: median {diffs[len(diffs) // 2]:.3f} px, max {diffs[-1]:.3f} px")
     print(f"located {len(loc)} / {len(rows)}; same result as the pack: "
