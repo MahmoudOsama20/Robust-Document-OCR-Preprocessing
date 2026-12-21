@@ -936,3 +936,47 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   - Texts: 2 raw outputs are long invented lists of Russian place names (`HS08_15`, `PS22_15`), a
     hallucination rather than an overflow; a few short outputs are correct non-Latin text.
   - Settings to freeze for the single test pass: `PROMPT_ID_FROZEN = "P1"`, `FORCE_DTYPE = "float16_vf32"`.
+- **Localization confidence, step 1 (2026-12-21): signals script.** Plan B agreed: before the
+  single test pass, design on dev a rule that sends doubtful card locations to the raw-photo
+  reader, freeze it, then run the test once with it. The pipeline's own confidence
+  (`Located.score`, masked template correlation) was not stored by the packing script, so
+  `scripts/loc_signals.py` re-runs the frozen localization on the 350 dev photos (dev only by
+  construction) and records the run-time signals: chosen score and source, both candidates'
+  scores, keypoint inliers, the margin and corner agreement between the two candidates, and quad
+  geometry (area, aspect error against the template, smallest angle, corners outside the photo).
+  `corner_error` (against the annotated corners) is recorded as the target only.
+  - Found while testing: keypoint RANSAC is not seeded, so repeated localization of one photo
+    differs by about 0.1 px and 0.0004 in score (sample frame, 4 calls). Too small to change any
+    result; the frozen pipeline is left as it is and the script compares with the pack at a 2 px
+    tolerance, reporting the median and largest difference. Tests: `tests/test_loc_signals.py`
+    (2 tests; same choice as `locate_document` on the sample frame, geometry signals).
+  - First PC run (2026-12-21, 15 workers): 342 / 350 located, as packed. 322 / 350 matched the
+    pack at 2 px; of the other 28, 24 are keypoint jitter of 2-7 px on frames with few inliers,
+    and 4 change the chosen position: `PS20_15` and `PA35_15` (packed `edge`, corner error 0.25 and
+    0.27) come out right on the rerun (0.04), `HA48_15` gets worse (0.04 -> 0.10), `HS20_15` moves
+    22 px. So the pack, and every benchmark reading made from it, is one draw of a slightly random
+    localization; seeding it is a Phase F item and the frozen pipeline is not changed now.
+    Consequence: the confidence rule must judge the **packed** position (the readings and the test
+    cards come from it). The script now also scores the packed quad (`pack_score`, `pack_` geometry,
+    `pack_corner_error`), all deterministic, and the jitter tolerance is 10 px.
+  - Exploratory first look on the rerun positions (35 of 342 above 0.10 corner error): AUC of
+    `aspect_err` 0.967, `score` 0.920, `kp_inliers` 0.908, `agree` 0.906, `min_angle` 0.848,
+    `margin` 0.835; `outside_frac` 0.622, `area_frac` 0.611. To be redone on the `pack_` signals.
+- **Localization confidence, steps 2-3 (2026-12-21): rule chosen and applied on dev.** Second PC run
+  of `scripts/loc_signals.py`: 345 / 350 match the pack at the 10 px tolerance, 342 packed positions
+  scored, 36 mislocated. Rules 17-20 were written into `docs/PHASE_B.md` before any rule was applied
+  to a reading. By rule 18 (localization alone, Youden's J): **read the raw photo when no card was
+  found or `pack_aspect_err > 0.11565`**. It routes 32 / 36 mislocated and 3 / 306 well-located
+  frames; 307 of 350 dev frames keep the card. `results/phase_b/dev_route_rule.json`.
+  - Effect on dev (existing readings, rule 1 verdicts, page CER; routed vs raw, routed vs card_prep):
+    - Qwen2.5-VL-3B: routed **0.131** vs raw 0.153 (-0.022 [-0.035, -0.011], helps) and vs card_prep
+      0.147 (-0.016, helps). The pipeline goes from "no difference" to a clear gain.
+    - docTR parseq: 0.196 vs raw 0.181 (+0.015 [0.007, 0.024], still hurts) and vs card_prep 0.210
+      (-0.014, helps); crnn the same pattern (+0.018 vs raw, -0.014 vs card_prep).
+    - EasyOCR: 0.355 vs raw 0.352 (not distinguishable) and vs card_prep 0.365 (-0.010, helps).
+    - Tesseract: 0.345 vs card_prep 0.339 (+0.007 [0.001, 0.013], hurts) and vs raw 0.681 (-0.336):
+      for an engine that cannot read the raw photo, falling back to it costs a little.
+  - Reading: the rule removes most of the damage mislocated cards did, for every engine. What is
+    left for docTR is the small penalty on well-located cards measured before (+0.013); for
+    Qwen the rule turns the pipeline into a measurable gain. The rule was chosen after seeing the
+    dev localization split, so the dev numbers are optimistic; the test pass is the check.

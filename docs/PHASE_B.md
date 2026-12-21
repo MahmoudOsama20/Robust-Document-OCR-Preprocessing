@@ -146,6 +146,36 @@ page score (`bench.page_cer`, best-matching substring) on the same three inputs,
    per-image time is not a latency. The test pass (rule 10) needs `PROMPT_ID` set to the chosen
    prompt, runs once, and the guard refuses a second run.
 
+## Localization confidence: read the raw photo when the card position is doubtful (fixed 2026-12-21, before it was applied to any reading)
+Dev showed (exploratory) that the pipeline hurts every whole-image reader on the ~10% of found
+cards that are in the wrong place and helps or is neutral elsewhere. This rule was written after
+seeing that split, before computing what any rule does to the readings, and is tested once in the
+single test pass.
+
+17. **Signals.** Only what the pipeline has at run time for the position it actually used (the
+   packed quad): `pack_score` (masked template correlation), `pack_aspect_err` (|log| of quad aspect
+   over template aspect) and `pack_min_angle` (smallest corner angle), from
+   `scripts/loc_signals.py`. Deterministic for a given photo and quad.
+18. **Choosing the rule, on dev, from localization alone.** The target is "mislocated": corner error
+   above 0.10 of the card diagonal (36 of 342 located dev frames). Candidates: a threshold on one
+   signal, or "either of" `pack_score` low or `pack_aspect_err` high. Each is scored by Youden's
+   J (share of mislocated frames routed minus share of well-located frames routed); thresholds sit
+   halfway between neighbouring dev values. The best single signal is kept unless the two-signal
+   rule beats it by at least 0.02 in J; ties go to fewer routed frames. No OCR reading is used to
+   choose. Code: `docprep.route.choose_rule`.
+19. **What the rule does.** A frame is read from the card (`card_prep`) when the card was found and
+   the rule trusts it, and from the raw photo otherwise (including frames where no card was found,
+   which rule 6 otherwise scores 1.0). The routed setting is `<engine>:routed`; it is compared with
+   `<engine>:raw` and `<engine>:card_prep` by rule 1, per engine, on the same fields. On dev this
+   uses the readings already made (whole-photo notebook and Qwen run 2); no new run.
+   **Chosen 2026-12-21 (`results/phase_b/dev_route_rule.json`), frozen:** read the raw photo when no
+   card was found or `pack_aspect_err > 0.11565`. On dev it routes 32 of 36 mislocated and 3 of 306
+   well-located frames (J 0.879); best single alternatives `pack_score < 0.436` (J 0.732) and
+   `pack_min_angle < 85.6` (J 0.567); the two-signal rule reached J 0.882, short of the 0.02 margin.
+20. **Test.** The test pass computes the same signals for the packed test positions and applies the
+   frozen rule unchanged. Its routed numbers are reported next to the existing settings; nothing
+   decided earlier changes.
+
 ## Known open issue: `19_esp_drvlic`
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type
 is in the **test** split, so it is not inspected or fixed before the test run: doing so would
