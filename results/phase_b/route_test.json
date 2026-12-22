@@ -1,0 +1,286 @@
+{
+ "set": "test",
+ "rule": {
+  "pack_aspect_err": 0.11565
+ },
+ "frames": 420,
+ "card_kept": 377,
+ "engines": {
+  "doctr_crnn": {
+   "settings": {
+    "doctr_crnn:card_prep": [
+     0.1845,
+     [
+      0.157,
+      0.2151
+     ],
+     3858
+    ],
+    "doctr_crnn:raw": [
+     0.143,
+     [
+      0.1218,
+      0.167
+     ],
+     3858
+    ],
+    "doctr_crnn:routed": [
+     0.1634,
+     [
+      0.1387,
+      0.1903
+     ],
+     3858
+    ]
+   },
+   "effects": {
+    "doctr_crnn:routed - doctr_crnn:raw": [
+     0.0203,
+     [
+      0.0122,
+      0.0286
+     ],
+     "hurts"
+    ],
+    "doctr_crnn:routed - doctr_crnn:card_prep": [
+     -0.0211,
+     [
+      -0.0384,
+      -0.0072
+     ],
+     "helps"
+    ],
+    "doctr_crnn:card_prep - doctr_crnn:raw": [
+     0.0415,
+     [
+      0.0249,
+      0.0596
+     ],
+     "hurts"
+    ]
+   }
+  },
+  "doctr_parseq": {
+   "settings": {
+    "doctr_parseq:card_prep": [
+     0.1784,
+     [
+      0.1512,
+      0.2084
+     ],
+     3858
+    ],
+    "doctr_parseq:raw": [
+     0.1389,
+     [
+      0.1177,
+      0.1629
+     ],
+     3858
+    ],
+    "doctr_parseq:routed": [
+     0.1582,
+     [
+      0.1347,
+      0.1844
+     ],
+     3858
+    ]
+   },
+   "effects": {
+    "doctr_parseq:routed - doctr_parseq:raw": [
+     0.0193,
+     [
+      0.011,
+      0.0274
+     ],
+     "hurts"
+    ],
+    "doctr_parseq:routed - doctr_parseq:card_prep": [
+     -0.0202,
+     [
+      -0.0372,
+      -0.0067
+     ],
+     "helps"
+    ],
+    "doctr_parseq:card_prep - doctr_parseq:raw": [
+     0.0395,
+     [
+      0.0233,
+      0.0571
+     ],
+     "hurts"
+    ]
+   }
+  },
+  "easyocr": {
+   "settings": {
+    "easyocr:card_prep": [
+     0.311,
+     [
+      0.277,
+      0.3488
+     ],
+     3858
+    ],
+    "easyocr:raw": [
+     0.2948,
+     [
+      0.2657,
+      0.3277
+     ],
+     3858
+    ],
+    "easyocr:routed": [
+     0.2948,
+     [
+      0.2629,
+      0.3307
+     ],
+     3858
+    ]
+   },
+   "effects": {
+    "easyocr:routed - easyocr:raw": [
+     -0.0,
+     [
+      -0.0093,
+      0.0094
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:routed - easyocr:card_prep": [
+     -0.0162,
+     [
+      -0.0292,
+      -0.0059
+     ],
+     "helps"
+    ],
+    "easyocr:card_prep - easyocr:raw": [
+     0.0162,
+     [
+      0.0015,
+      0.0326
+     ],
+     "hurts"
+    ]
+   }
+  },
+  "qwen25vl3b": {
+   "settings": {
+    "qwen25vl3b:card_prep": [
+     0.1076,
+     [
+      0.0845,
+      0.1319
+     ],
+     3858
+    ],
+    "qwen25vl3b:raw": [
+     0.1178,
+     [
+      0.094,
+      0.1439
+     ],
+     3858
+    ],
+    "qwen25vl3b:routed": [
+     0.0966,
+     [
+      0.0778,
+      0.1173
+     ],
+     3858
+    ]
+   },
+   "effects": {
+    "qwen25vl3b:routed - qwen25vl3b:raw": [
+     -0.0213,
+     [
+      -0.0407,
+      -0.0056
+     ],
+     "helps"
+    ],
+    "qwen25vl3b:routed - qwen25vl3b:card_prep": [
+     -0.011,
+     [
+      -0.0219,
+      -0.003
+     ],
+     "helps"
+    ],
+    "qwen25vl3b:card_prep - qwen25vl3b:raw": [
+     -0.0103,
+     [
+      -0.0319,
+      0.0089
+     ],
+     "not distinguishable from zero"
+    ]
+   }
+  },
+  "tesseract": {
+   "settings": {
+    "tesseract:card_prep": [
+     0.3016,
+     [
+      0.2661,
+      0.3443
+     ],
+     3858
+    ],
+    "tesseract:raw": [
+     0.6428,
+     [
+      0.5942,
+      0.6921
+     ],
+     3858
+    ],
+    "tesseract:routed": [
+     0.305,
+     [
+      0.2672,
+      0.3474
+     ],
+     3858
+    ]
+   },
+   "effects": {
+    "tesseract:routed - tesseract:raw": [
+     -0.3378,
+     [
+      -0.3848,
+      -0.2883
+     ],
+     "helps"
+    ],
+    "tesseract:routed - tesseract:card_prep": [
+     0.0035,
+     [
+      -0.007,
+      0.0155
+     ],
+     "not distinguishable from zero"
+    ],
+    "tesseract:card_prep - tesseract:raw": [
+     -0.3412,
+     [
+      -0.3904,
+      -0.2916
+     ],
+     "helps"
+    ]
+   }
+  }
+ },
+ "localization": {
+  "located": 413,
+  "mislocated": 45,
+  "mislocated_routed": 32,
+  "well_located_routed": 4
+ }
+}

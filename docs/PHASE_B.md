@@ -202,7 +202,50 @@ with `TEST_ONLY = True` and `FROZEN_CONFIRMED = True` (Qwen also `FORCE_DTYPE = 
 mode the dev cells are skipped and the test cell builds its own effect list with the dev formula;
 on the sample pack its summary is identical to the old dev-then-test flow (all three notebooks).
 
+## Test results: the single pass (2026-12-21)
+Run once with everything above frozen (Kaggle, repo commit `03935147`, `TEST_ONLY` sessions);
+every summary recomputed from its fields CSV with 0 mismatches. Test = 14 unseen MIDV-500 document
+types, 420 frames, 3858 fields; MIDV-2019 = the same types under distortion and low light, 168
+frames, 1644 fields. Page CER (whole image, best-matching substring) unless marked crop.
+Files: `results/phase_b/test_{crop,page,vlm}_summary.json`, `route_{test,midv2019}.json`.
+
+| Whole image, test | raw photo | pipeline card | card with confidence rule |
+|---|---|---|---|
+| Qwen2.5-VL-3B | 0.118 | 0.108 | **0.097** |
+| docTR parseq | **0.139** | 0.178 | 0.158 |
+| docTR crnn | **0.143** | 0.185 | 0.163 |
+| EasyOCR | **0.295** | 0.311 | **0.295** |
+| Tesseract | 0.643 | **0.302** | 0.305 |
+
+Verdicts (rule 1) and whether they repeat the dev verdict:
+- **Tesseract:** the pipeline helps, whole image `card_prep - raw` -0.341 [-0.390, -0.292], crop
+  `final - card_raw` -0.023 [-0.031, -0.015]. Same as dev.
+- **docTR (both), EasyOCR, whole image:** the pipeline hurts end to end (+0.040, +0.042, +0.016).
+  Same as dev. Crop: crnn, EasyOCR and PaddleOCR hurt (same as dev); parseq crop
+  -0.0023 [-0.0047, 0.0001] is not distinguishable from zero (dev said "helps": **not repeated**).
+- **Qwen2.5-VL-3B:** pipeline alone not distinguishable from zero (-0.010 [-0.032, 0.009]), as on dev.
+  **With the confidence rule it helps:** routed vs raw -0.021 [-0.041, -0.006], routed vs card
+  -0.011 [-0.022, -0.003]. Same verdicts as dev; the rule's main claim holds on unseen documents.
+- **Confidence rule, other engines:** it recovers most of the card penalty (routed vs card helps for
+  docTR -0.021 / -0.020 and EasyOCR -0.016) but docTR is still better on the raw photo; for Tesseract
+  routed vs card is not distinguishable from zero (+0.004; dev said "hurts"). Localization: 32 of 45
+  mislocated test frames routed (dev 32 / 36), 4 of 368 well-located.
+- **MIDV-2019:** Tesseract still gains a lot from the pipeline (-0.334); docTR is still hurt; Qwen
+  and EasyOCR show no difference. **The confidence rule does not transfer:** it routes 40 of 154
+  well-located frames, all of them `distorted`, and costs Tesseract +0.099 [0.050, 0.157] against
+  the card. Post-hoc (`test_posthoc.json`): bent cards are not quadrilaterals, so a correctly found
+  bent card has a large aspect error (mean 0.194 against 0.02 for flat ones); `low_light` frames are
+  never wrongly routed.
+- Chance floors on found frames stay 0.54-0.60 for every engine and input except Tesseract on the
+  raw photo (0.84 / 0.67); no comparison above is driven by matching luck.
+
 ## Known open issue: `19_esp_drvlic`
+**Diagnosed after the test pass (post-hoc, `results/phase_b/test_posthoc.json`):** it is neither a
+localization problem (5 of 30 frames mislocated, like the rest) nor a recognition problem (crop
+`tesseract:final` 0.346 against 0.329 for the other test types). It is Tesseract's own page layout
+analysis on this card: whole-image CER 0.571 on the cleaned card against 0.280 for the other types,
+while docTR (0.178 / 0.178) and Qwen (0.123 / 0.106) read it like any other card.
+
 `TS19_15` is located correctly (template match 0.854) yet every field reads as noise. This type
 is in the **test** split, so it is not inspected or fixed before the test run: doing so would
 tune the pipeline on test data. It stays in every benchmark number as it is. After the test run

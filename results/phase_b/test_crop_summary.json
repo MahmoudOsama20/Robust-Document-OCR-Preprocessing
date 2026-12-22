@@ -1,0 +1,605 @@
+{
+ "test": {
+  "settings": {
+   "doctr_crnn:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1796,
+    "cer_ci95": [
+     0.1485,
+     0.2127
+    ],
+    "exact_rate": 0.555,
+    "exact_ci95": [
+     0.5207,
+     0.5868
+    ]
+   },
+   "doctr_crnn:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1775,
+    "cer_ci95": [
+     0.1466,
+     0.2109
+    ],
+    "exact_rate": 0.5599,
+    "exact_ci95": [
+     0.5262,
+     0.5928
+    ]
+   },
+   "doctr_parseq:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1713,
+    "cer_ci95": [
+     0.1404,
+     0.2043
+    ],
+    "exact_rate": 0.5702,
+    "exact_ci95": [
+     0.5373,
+     0.6029
+    ]
+   },
+   "doctr_parseq:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1736,
+    "cer_ci95": [
+     0.1426,
+     0.2071
+    ],
+    "exact_rate": 0.5739,
+    "exact_ci95": [
+     0.5411,
+     0.6061
+    ]
+   },
+   "easyocr:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.4278,
+    "cer_ci95": [
+     0.3876,
+     0.4722
+    ],
+    "exact_rate": 0.267,
+    "exact_ci95": [
+     0.2335,
+     0.3018
+    ]
+   },
+   "easyocr:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.4143,
+    "cer_ci95": [
+     0.3736,
+     0.458
+    ],
+    "exact_rate": 0.2978,
+    "exact_ci95": [
+     0.2604,
+     0.3346
+    ]
+   },
+   "paddleocr_cpu:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.191,
+    "cer_ci95": [
+     0.1582,
+     0.2274
+    ],
+    "exact_rate": 0.5775,
+    "exact_ci95": [
+     0.5431,
+     0.6113
+    ]
+   },
+   "paddleocr_cpu:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1835,
+    "cer_ci95": [
+     0.1515,
+     0.2192
+    ],
+    "exact_rate": 0.5905,
+    "exact_ci95": [
+     0.5545,
+     0.6247
+    ]
+   },
+   "tesseract:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.3326,
+    "cer_ci95": [
+     0.2963,
+     0.3734
+    ],
+    "exact_rate": 0.4277,
+    "exact_ci95": [
+     0.3854,
+     0.4651
+    ]
+   },
+   "tesseract:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.3533,
+    "cer_ci95": [
+     0.3167,
+     0.3951
+    ],
+    "exact_rate": 0.4111,
+    "exact_ci95": [
+     0.3713,
+     0.4486
+    ]
+   },
+   "tesseract:final": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.33,
+    "cer_ci95": [
+     0.295,
+     0.3711
+    ],
+    "exact_rate": 0.4041,
+    "exact_ci95": [
+     0.3649,
+     0.4389
+    ]
+   }
+  },
+  "timing": {
+   "doctr_crnn:card_prep": {
+    "n": 3837,
+    "median_ms": 4.94,
+    "p95_ms": 13.69
+   },
+   "doctr_crnn:card_raw": {
+    "n": 3837,
+    "median_ms": 4.82,
+    "p95_ms": 13.68
+   },
+   "doctr_parseq:card_prep": {
+    "n": 3837,
+    "median_ms": 18.99,
+    "p95_ms": 33.61
+   },
+   "doctr_parseq:card_raw": {
+    "n": 3837,
+    "median_ms": 18.81,
+    "p95_ms": 34.16
+   },
+   "easyocr:card_prep": {
+    "n": 3837,
+    "median_ms": 14.39,
+    "p95_ms": 27.31
+   },
+   "easyocr:card_raw": {
+    "n": 3837,
+    "median_ms": 11.78,
+    "p95_ms": 27.28
+   },
+   "paddleocr_cpu:card_prep": {
+    "n": 3837,
+    "median_ms": 97.05,
+    "p95_ms": 253.32
+   },
+   "paddleocr_cpu:card_raw": {
+    "n": 3837,
+    "median_ms": 97.22,
+    "p95_ms": 255.51
+   },
+   "tesseract:card_prep": {
+    "n": 3837,
+    "median_ms": 118.58,
+    "p95_ms": 209.0
+   },
+   "tesseract:card_raw": {
+    "n": 3837,
+    "median_ms": 118.43,
+    "p95_ms": 202.73
+   },
+   "tesseract:final": {
+    "n": 3837,
+    "median_ms": 234.58,
+    "p95_ms": 375.49
+   }
+  },
+  "effects": {
+   "doctr_crnn:card_prep - doctr_crnn:card_raw": {
+    "a": "doctr_crnn:card_prep",
+    "b": "doctr_crnn:card_raw",
+    "n_fields": 3858,
+    "mean_diff": 0.0021,
+    "ci95": [
+     0.0003,
+     0.0038
+    ],
+    "verdict": "hurts"
+   },
+   "doctr_parseq:card_prep - doctr_parseq:card_raw": {
+    "a": "doctr_parseq:card_prep",
+    "b": "doctr_parseq:card_raw",
+    "n_fields": 3858,
+    "mean_diff": -0.0023,
+    "ci95": [
+     -0.0047,
+     0.0001
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "easyocr:card_prep - easyocr:card_raw": {
+    "a": "easyocr:card_prep",
+    "b": "easyocr:card_raw",
+    "n_fields": 3858,
+    "mean_diff": 0.0136,
+    "ci95": [
+     0.0089,
+     0.0185
+    ],
+    "verdict": "hurts"
+   },
+   "paddleocr_cpu:card_prep - paddleocr_cpu:card_raw": {
+    "a": "paddleocr_cpu:card_prep",
+    "b": "paddleocr_cpu:card_raw",
+    "n_fields": 3858,
+    "mean_diff": 0.0075,
+    "ci95": [
+     0.0047,
+     0.0105
+    ],
+    "verdict": "hurts"
+   },
+   "tesseract:card_prep - tesseract:card_raw": {
+    "a": "tesseract:card_prep",
+    "b": "tesseract:card_raw",
+    "n_fields": 3858,
+    "mean_diff": -0.0207,
+    "ci95": [
+     -0.0275,
+     -0.0137
+    ],
+    "verdict": "helps"
+   },
+   "tesseract:final - tesseract:card_raw": {
+    "a": "tesseract:final",
+    "b": "tesseract:card_raw",
+    "n_fields": 3858,
+    "mean_diff": -0.0233,
+    "ci95": [
+     -0.0311,
+     -0.0152
+    ],
+    "verdict": "helps"
+   }
+  }
+ },
+ "midv2019": {
+  "settings": {
+   "doctr_crnn:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.2317,
+    "cer_ci95": [
+     0.177,
+     0.2945
+    ],
+    "exact_rate": 0.4714,
+    "exact_ci95": [
+     0.4125,
+     0.534
+    ]
+   },
+   "doctr_crnn:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.2234,
+    "cer_ci95": [
+     0.1708,
+     0.2843
+    ],
+    "exact_rate": 0.4818,
+    "exact_ci95": [
+     0.4223,
+     0.543
+    ]
+   },
+   "doctr_parseq:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.2175,
+    "cer_ci95": [
+     0.1658,
+     0.2775
+    ],
+    "exact_rate": 0.4927,
+    "exact_ci95": [
+     0.4351,
+     0.5526
+    ]
+   },
+   "doctr_parseq:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.222,
+    "cer_ci95": [
+     0.1693,
+     0.2831
+    ],
+    "exact_rate": 0.4994,
+    "exact_ci95": [
+     0.4424,
+     0.5589
+    ]
+   },
+   "easyocr:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.5063,
+    "cer_ci95": [
+     0.4328,
+     0.5802
+    ],
+    "exact_rate": 0.2086,
+    "exact_ci95": [
+     0.1421,
+     0.2784
+    ]
+   },
+   "easyocr:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.5208,
+    "cer_ci95": [
+     0.4446,
+     0.5961
+    ],
+    "exact_rate": 0.2117,
+    "exact_ci95": [
+     0.1437,
+     0.2839
+    ]
+   },
+   "paddleocr_cpu:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.278,
+    "cer_ci95": [
+     0.2139,
+     0.3452
+    ],
+    "exact_rate": 0.4544,
+    "exact_ci95": [
+     0.3875,
+     0.526
+    ]
+   },
+   "paddleocr_cpu:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.258,
+    "cer_ci95": [
+     0.1983,
+     0.3227
+    ],
+    "exact_rate": 0.472,
+    "exact_ci95": [
+     0.4087,
+     0.5385
+    ]
+   },
+   "tesseract:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.4572,
+    "cer_ci95": [
+     0.3823,
+     0.5308
+    ],
+    "exact_rate": 0.2987,
+    "exact_ci95": [
+     0.2282,
+     0.3695
+    ]
+   },
+   "tesseract:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.4789,
+    "cer_ci95": [
+     0.4047,
+     0.5526
+    ],
+    "exact_rate": 0.2762,
+    "exact_ci95": [
+     0.2092,
+     0.3461
+    ]
+   },
+   "tesseract:final": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.4539,
+    "cer_ci95": [
+     0.3842,
+     0.5254
+    ],
+    "exact_rate": 0.2725,
+    "exact_ci95": [
+     0.207,
+     0.3409
+    ]
+   }
+  },
+  "timing": {
+   "doctr_crnn:card_prep": {
+    "n": 1623,
+    "median_ms": 4.95,
+    "p95_ms": 17.2
+   },
+   "doctr_crnn:card_raw": {
+    "n": 1623,
+    "median_ms": 4.81,
+    "p95_ms": 17.83
+   },
+   "doctr_parseq:card_prep": {
+    "n": 1623,
+    "median_ms": 18.84,
+    "p95_ms": 51.1
+   },
+   "doctr_parseq:card_raw": {
+    "n": 1623,
+    "median_ms": 18.76,
+    "p95_ms": 44.34
+   },
+   "easyocr:card_prep": {
+    "n": 1623,
+    "median_ms": 16.53,
+    "p95_ms": 37.65
+   },
+   "easyocr:card_raw": {
+    "n": 1623,
+    "median_ms": 17.73,
+    "p95_ms": 36.19
+   },
+   "paddleocr_cpu:card_prep": {
+    "n": 1623,
+    "median_ms": 97.4,
+    "p95_ms": 273.95
+   },
+   "paddleocr_cpu:card_raw": {
+    "n": 1623,
+    "median_ms": 97.45,
+    "p95_ms": 282.86
+   },
+   "tesseract:card_prep": {
+    "n": 1623,
+    "median_ms": 119.12,
+    "p95_ms": 212.2
+   },
+   "tesseract:card_raw": {
+    "n": 1623,
+    "median_ms": 118.73,
+    "p95_ms": 206.96
+   },
+   "tesseract:final": {
+    "n": 1623,
+    "median_ms": 236.96,
+    "p95_ms": 379.2
+   }
+  },
+  "effects": {
+   "doctr_crnn:card_prep - doctr_crnn:card_raw": {
+    "a": "doctr_crnn:card_prep",
+    "b": "doctr_crnn:card_raw",
+    "n_fields": 1644,
+    "mean_diff": 0.0083,
+    "ci95": [
+     0.0037,
+     0.0135
+    ],
+    "verdict": "hurts"
+   },
+   "doctr_parseq:card_prep - doctr_parseq:card_raw": {
+    "a": "doctr_parseq:card_prep",
+    "b": "doctr_parseq:card_raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0045,
+    "ci95": [
+     -0.0097,
+     0.0006
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "easyocr:card_prep - easyocr:card_raw": {
+    "a": "easyocr:card_prep",
+    "b": "easyocr:card_raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0145,
+    "ci95": [
+     -0.0274,
+     -0.0029
+    ],
+    "verdict": "helps"
+   },
+   "paddleocr_cpu:card_prep - paddleocr_cpu:card_raw": {
+    "a": "paddleocr_cpu:card_prep",
+    "b": "paddleocr_cpu:card_raw",
+    "n_fields": 1644,
+    "mean_diff": 0.02,
+    "ci95": [
+     0.0113,
+     0.0294
+    ],
+    "verdict": "hurts"
+   },
+   "tesseract:card_prep - tesseract:card_raw": {
+    "a": "tesseract:card_prep",
+    "b": "tesseract:card_raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0218,
+    "ci95": [
+     -0.0346,
+     -0.0109
+    ],
+    "verdict": "helps"
+   },
+   "tesseract:final - tesseract:card_raw": {
+    "a": "tesseract:final",
+    "b": "tesseract:card_raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0251,
+    "ci95": [
+     -0.0408,
+     -0.0112
+    ],
+    "verdict": "helps"
+   }
+  }
+ },
+ "engines": [
+  {
+   "engine": "tesseract",
+   "load_s": 0.0,
+   "device": "cpu",
+   "gpu_mb_nvidia_smi_delta": 0,
+   "torch_peak_alloc_mb": 0
+  },
+  {
+   "engine": "easyocr",
+   "load_s": 10.7,
+   "device": "gpu",
+   "gpu_mb_nvidia_smi_delta": 776,
+   "torch_peak_alloc_mb": 135
+  },
+  {
+   "engine": "doctr_crnn",
+   "load_s": 7.1,
+   "device": "gpu",
+   "gpu_mb_nvidia_smi_delta": 178,
+   "torch_peak_alloc_mb": 160
+  },
+  {
+   "engine": "doctr_parseq",
+   "load_s": 2.5,
+   "device": "gpu",
+   "gpu_mb_nvidia_smi_delta": 124,
+   "torch_peak_alloc_mb": 120
+  },
+  {
+   "engine": "paddleocr",
+   "load_s": 48.6,
+   "device": "cpu",
+   "gpu_mb_nvidia_smi_delta": 0,
+   "torch_peak_alloc_mb": null
+  }
+ ]
+}

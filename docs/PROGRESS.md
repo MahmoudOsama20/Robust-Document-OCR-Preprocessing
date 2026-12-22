@@ -1005,3 +1005,19 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   - `docs/PHASE_B.md`, section "Frozen for the single test pass": every setting, and the procedure.
   - Tests: 76 passed, 1 skipped here (the localization test needs a template the repo sample lacks;
     run against a complete sample it passes, 3 / 3).
+- **Single test pass done (2026-12-21).** Signals on the PC (`loc_signals_test.jsonl`: 420 frames,
+  413 located, all scored; `loc_signals_midv2019.jsonl`: 168 / 165), then the three notebooks once
+  on Kaggle in `TEST_ONLY` mode at repo commit `03935147` (crop, whole photo, Qwen with
+  `float16_vf32` + `P1`; the frozen precision passed its canary with 0 / 24 degenerate, and none of
+  the 1744 Qwen test generations is degenerate). Checks: every summary recomputed from its fields
+  CSV with 0 mismatches; every setting has 3858 test and 1644 MIDV-2019 fields; Qwen images
+  1246 / 498 as expected. Routed numbers by the pre-written `scripts/route_report.py`.
+  Results and verdicts: `docs/PHASE_B.md`, section "Test results". In short: Tesseract needs the
+  pipeline; docTR, EasyOCR and PaddleOCR are hurt by it; Qwen is neutral to it, and with the
+  localization-confidence rule the pipeline gives Qwen a measurable gain (routed 0.097 vs raw 0.118,
+  -0.021 [-0.041, -0.006]), the lowest error of all. Of the dev verdicts, two did not repeat
+  (docTR parseq crop "helps" -> no difference; Tesseract routed vs card "hurts" -> no difference).
+  The rule does not transfer to bent cards (MIDV-2019 `distorted`), found post-hoc.
+  `19_esp_drvlic` diagnosed post-hoc: Tesseract page segmentation on that layout, not localization.
+  - Next: Phase E (trust layer: MRZ check digits, validators, and a curvature-aware localization
+    confidence, to be checked on fresh data, not this test set), then C, D, F, G.

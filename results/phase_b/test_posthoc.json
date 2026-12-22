@@ -1,0 +1,96 @@
+{
+ "_note": "Post-hoc analyses of the single test pass (2026-12-21), chosen after seeing test results; descriptive only, no verdict was pre-declared for them.",
+ "midv2019_routing_by_condition": {
+  "distorted": {
+   "located": 82,
+   "mislocated": 8,
+   "well_located_routed": 40,
+   "mean_pack_aspect_err": 0.194
+  },
+  "low_light": {
+   "located": 83,
+   "mislocated": 3,
+   "well_located_routed": 0,
+   "mean_pack_aspect_err": 0.02
+  },
+  "test_well_located_mean_pack_aspect_err": 0.021
+ },
+ "qwen_vs_doctr_parseq_paired": {
+  "test": {
+   "qwen:raw - doctr_parseq:raw": [
+    -0.0211,
+    [
+     -0.0392,
+     -0.0
+    ],
+    "not distinguishable from zero"
+   ],
+   "qwen:card_prep - doctr_parseq:raw": [
+    -0.0313,
+    [
+     -0.0457,
+     -0.016
+    ],
+    "helps"
+   ]
+  },
+  "midv2019": {
+   "qwen:raw - doctr_parseq:raw": [
+    -0.049,
+    [
+     -0.0887,
+     -0.0173
+    ],
+    "helps"
+   ],
+   "qwen:card_prep - doctr_parseq:raw": [
+    -0.0505,
+    [
+     -0.0832,
+     -0.018
+    ],
+    "helps"
+   ]
+  }
+ },
+ "19_esp_drvlic_test": {
+  "fields": 282,
+  "page_cer": {
+   "tesseract:raw": [
+    0.558,
+    0.649
+   ],
+   "tesseract:card_prep": [
+    0.571,
+    0.28
+   ],
+   "doctr_parseq:raw": [
+    0.169,
+    0.137
+   ],
+   "doctr_parseq:card_prep": [
+    0.178,
+    0.178
+   ],
+   "qwen25vl3b:raw": [
+    0.165,
+    0.114
+   ],
+   "qwen25vl3b:card_prep": [
+    0.123,
+    0.106
+   ]
+  },
+  "pairs_are": "[this doc type, all other test doc types]",
+  "crop_tesseract_final": [
+   0.346,
+   0.329
+  ],
+  "localization": {
+   "located": 30,
+   "mislocated": 5,
+   "mean_pack_score": 0.66
+  },
+  "reading": "not a localization or crop-recognition problem: Tesseract's own page layout analysis fails on this card even when it is rectified and cleaned; docTR and Qwen read it like other cards"
+ }
+}

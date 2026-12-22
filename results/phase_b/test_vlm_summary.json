@@ -1,0 +1,428 @@
+{
+ "prompt_id": "P1",
+ "model": {
+  "id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "dtype": "float16_vf32",
+  "batch_size": 8,
+  "load": [
+   {
+    "dtype": "float16_vf32",
+    "load_s": 69.7,
+    "ok": true,
+    "text": "PASSPORT\nSMITH ANNA\nNo 4821 7365\nDATE OF BIRTH 14.03.1987",
+    "n_visual_tokens": 828,
+    "seconds": 9.93,
+    "canary": {
+     "n": 24,
+     "degenerate": 0,
+     "dtype": "float16_vf32",
+     "median_visual_tokens": 1222
+    }
+   }
+  ],
+  "max_pixels": 1003520,
+  "min_pixels": 200704,
+  "max_new_tokens": 384,
+  "repetition_penalty": 1.05,
+  "transformers": "4.57.1",
+  "torch": "2.11.0+cu130",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "test": {
+  "settings": {
+   "qwen25vl3b:card_prep": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1076,
+    "cer_ci95": [
+     0.0845,
+     0.1319
+    ],
+    "exact_rate": 0.7271,
+    "exact_ci95": [
+     0.6936,
+     0.76
+    ]
+   },
+   "qwen25vl3b:card_raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1037,
+    "cer_ci95": [
+     0.0814,
+     0.1285
+    ],
+    "exact_rate": 0.7294,
+    "exact_ci95": [
+     0.6974,
+     0.7618
+    ]
+   },
+   "qwen25vl3b:raw": {
+    "n_fields": 3858,
+    "n_clips": 130,
+    "mean_cer": 0.1178,
+    "cer_ci95": [
+     0.094,
+     0.1439
+    ],
+    "exact_rate": 0.6949,
+    "exact_ci95": [
+     0.6596,
+     0.728
+    ]
+   }
+  },
+  "effects": {
+   "qwen25vl3b:card_prep - qwen25vl3b:raw": {
+    "a": "qwen25vl3b:card_prep",
+    "b": "qwen25vl3b:raw",
+    "n_fields": 3858,
+    "mean_diff": -0.0103,
+    "ci95": [
+     -0.0319,
+     0.0089
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "qwen25vl3b:card_raw - qwen25vl3b:raw": {
+    "a": "qwen25vl3b:card_raw",
+    "b": "qwen25vl3b:raw",
+    "n_fields": 3858,
+    "mean_diff": -0.0141,
+    "ci95": [
+     -0.0359,
+     0.0062
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "qwen25vl3b:card_prep - qwen25vl3b:card_raw": {
+    "a": "qwen25vl3b:card_prep",
+    "b": "qwen25vl3b:card_raw",
+    "n_fields": 3858,
+    "mean_diff": 0.0039,
+    "ci95": [
+     -0.0032,
+     0.011
+    ],
+    "verdict": "not distinguishable from zero"
+   }
+  },
+  "on_located_frames_only": {
+   "settings": {
+    "qwen25vl3b:card_prep": {
+     "n_fields": 3837,
+     "n_clips": 130,
+     "mean_cer": 0.1027,
+     "cer_ci95": [
+      0.0812,
+      0.1255
+     ],
+     "exact_rate": 0.731,
+     "exact_ci95": [
+      0.6991,
+      0.7628
+     ]
+    },
+    "qwen25vl3b:card_raw": {
+     "n_fields": 3837,
+     "n_clips": 130,
+     "mean_cer": 0.0988,
+     "cer_ci95": [
+      0.0776,
+      0.1222
+     ],
+     "exact_rate": 0.7334,
+     "exact_ci95": [
+      0.7017,
+      0.7649
+     ]
+    },
+    "qwen25vl3b:raw": {
+     "n_fields": 3837,
+     "n_clips": 130,
+     "mean_cer": 0.1151,
+     "cer_ci95": [
+      0.0913,
+      0.1409
+     ],
+     "exact_rate": 0.6985,
+     "exact_ci95": [
+      0.6639,
+      0.7317
+     ]
+    }
+   },
+   "effects": {
+    "qwen25vl3b:card_prep - qwen25vl3b:raw": {
+     "a": "qwen25vl3b:card_prep",
+     "b": "qwen25vl3b:raw",
+     "n_fields": 3837,
+     "mean_diff": -0.0123,
+     "ci95": [
+      -0.0337,
+      0.0064
+     ],
+     "verdict": "not distinguishable from zero"
+    },
+    "qwen25vl3b:card_raw - qwen25vl3b:raw": {
+     "a": "qwen25vl3b:card_raw",
+     "b": "qwen25vl3b:raw",
+     "n_fields": 3837,
+     "mean_diff": -0.0162,
+     "ci95": [
+      -0.0379,
+      0.0036
+     ],
+     "verdict": "not distinguishable from zero"
+    },
+    "qwen25vl3b:card_prep - qwen25vl3b:card_raw": {
+     "a": "qwen25vl3b:card_prep",
+     "b": "qwen25vl3b:card_raw",
+     "n_fields": 3837,
+     "mean_diff": 0.0039,
+     "ci95": [
+      -0.0032,
+      0.0111
+     ],
+     "verdict": "not distinguishable from zero"
+    }
+   }
+  },
+  "chance_control": {
+   "null_cer": {
+    "qwen25vl3b:card_prep:null": [
+     0.5795,
+     [
+      0.5542,
+      0.6071
+     ]
+    ],
+    "qwen25vl3b:card_raw:null": [
+     0.5765,
+     [
+      0.5503,
+      0.6048
+     ]
+    ],
+    "qwen25vl3b:raw:null": [
+     0.5861,
+     [
+      0.5631,
+      0.611
+     ]
+    ]
+   },
+   "median_chars": {
+    "qwen25vl3b:card_prep": 201,
+    "qwen25vl3b:card_raw": 207,
+    "qwen25vl3b:raw": 191
+   }
+  },
+  "generation": {
+   "images": 1246,
+   "truncated": 80,
+   "empty_text": 6
+  }
+ },
+ "midv2019": {
+  "settings": {
+   "qwen25vl3b:card_prep": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.1323,
+    "cer_ci95": [
+     0.0982,
+     0.1705
+    ],
+    "exact_rate": 0.663,
+    "exact_ci95": [
+     0.6063,
+     0.7196
+    ]
+   },
+   "qwen25vl3b:card_raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.1406,
+    "cer_ci95": [
+     0.1048,
+     0.1804
+    ],
+    "exact_rate": 0.649,
+    "exact_ci95": [
+     0.5952,
+     0.7045
+    ]
+   },
+   "qwen25vl3b:raw": {
+    "n_fields": 1644,
+    "n_clips": 52,
+    "mean_cer": 0.1338,
+    "cer_ci95": [
+     0.1047,
+     0.1661
+    ],
+    "exact_rate": 0.6265,
+    "exact_ci95": [
+     0.5769,
+     0.6781
+    ]
+   }
+  },
+  "effects": {
+   "qwen25vl3b:card_prep - qwen25vl3b:raw": {
+    "a": "qwen25vl3b:card_prep",
+    "b": "qwen25vl3b:raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0015,
+    "ci95": [
+     -0.0269,
+     0.0279
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "qwen25vl3b:card_raw - qwen25vl3b:raw": {
+    "a": "qwen25vl3b:card_raw",
+    "b": "qwen25vl3b:raw",
+    "n_fields": 1644,
+    "mean_diff": 0.0069,
+    "ci95": [
+     -0.0224,
+     0.0389
+    ],
+    "verdict": "not distinguishable from zero"
+   },
+   "qwen25vl3b:card_prep - qwen25vl3b:card_raw": {
+    "a": "qwen25vl3b:card_prep",
+    "b": "qwen25vl3b:card_raw",
+    "n_fields": 1644,
+    "mean_diff": -0.0084,
+    "ci95": [
+     -0.0313,
+     0.0146
+    ],
+    "verdict": "not distinguishable from zero"
+   }
+  },
+  "on_located_frames_only": {
+   "settings": {
+    "qwen25vl3b:card_prep": {
+     "n_fields": 1623,
+     "n_clips": 52,
+     "mean_cer": 0.121,
+     "cer_ci95": [
+      0.0886,
+      0.1589
+     ],
+     "exact_rate": 0.6716,
+     "exact_ci95": [
+      0.615,
+      0.7283
+     ]
+    },
+    "qwen25vl3b:card_raw": {
+     "n_fields": 1623,
+     "n_clips": 52,
+     "mean_cer": 0.1295,
+     "cer_ci95": [
+      0.0953,
+      0.1677
+     ],
+     "exact_rate": 0.6574,
+     "exact_ci95": [
+      0.6041,
+      0.7125
+     ]
+    },
+    "qwen25vl3b:raw": {
+     "n_fields": 1623,
+     "n_clips": 52,
+     "mean_cer": 0.1344,
+     "cer_ci95": [
+      0.1055,
+      0.1669
+     ],
+     "exact_rate": 0.6254,
+     "exact_ci95": [
+      0.5742,
+      0.6775
+     ]
+    }
+   },
+   "effects": {
+    "qwen25vl3b:card_prep - qwen25vl3b:raw": {
+     "a": "qwen25vl3b:card_prep",
+     "b": "qwen25vl3b:raw",
+     "n_fields": 1623,
+     "mean_diff": -0.0134,
+     "ci95": [
+      -0.0378,
+      0.0114
+     ],
+     "verdict": "not distinguishable from zero"
+    },
+    "qwen25vl3b:card_raw - qwen25vl3b:raw": {
+     "a": "qwen25vl3b:card_raw",
+     "b": "qwen25vl3b:raw",
+     "n_fields": 1623,
+     "mean_diff": -0.0049,
+     "ci95": [
+      -0.0344,
+      0.025
+     ],
+     "verdict": "not distinguishable from zero"
+    },
+    "qwen25vl3b:card_prep - qwen25vl3b:card_raw": {
+     "a": "qwen25vl3b:card_prep",
+     "b": "qwen25vl3b:card_raw",
+     "n_fields": 1623,
+     "mean_diff": -0.0085,
+     "ci95": [
+      -0.0318,
+      0.0149
+     ],
+     "verdict": "not distinguishable from zero"
+    }
+   }
+  },
+  "chance_control": {
+   "null_cer": {
+    "qwen25vl3b:card_prep:null": [
+     0.5706,
+     [
+      0.5277,
+      0.6158
+     ]
+    ],
+    "qwen25vl3b:card_raw:null": [
+     0.5776,
+     [
+      0.535,
+      0.622
+     ]
+    ],
+    "qwen25vl3b:raw:null": [
+     0.6074,
+     [
+      0.5675,
+      0.6497
+     ]
+    ]
+   },
+   "median_chars": {
+    "qwen25vl3b:card_prep": 196,
+    "qwen25vl3b:card_raw": 188,
+    "qwen25vl3b:raw": 168
+   }
+  },
+  "generation": {
+   "images": 498,
+   "truncated": 36,
+   "empty_text": 0
+  }
+ }
+}
