@@ -1029,3 +1029,12 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
 - **README covers Phase B (2026-12-22).** New section "Does it help modern OCR too?" with the
   test table, the fallback and where it fails; the reuse of the 14 test types is stated there and in
   `docs/PHASE_B.md`, which no longer calls them "unseen".
+- **Phase E part 1 (2026-12-22): perspective-aware card-position check, designed, not yet confirmed.**
+  Rules in `docs/PHASE_E.md`, written first. `route.view_error` asks whether four corners can be a
+  flat card of the template's proportions seen by a phone camera. First threshold (Youden on dev,
+  0.02495) still doubted 23 of 74 good steep cards on the seen MIDV-2019 photos, so rule 2 was
+  revised in writing to a threshold from simulated steep cards with dev locating errors: 0.0556.
+  Descriptive: good steep cards doubted 40 -> 1 of 74; MIDV-2019 Tesseract with fallback
+  0.482 -> 0.390, Qwen 0.130 -> 0.114. Phase B's reported numbers are unchanged (old rule).
+  Next: `scripts/confirm_view_rule.py` on MIDV-2019 photos of the 35 dev types (~4.6 GB, never
+  downloaded before). Tests: 79 passed, 1 skipped.

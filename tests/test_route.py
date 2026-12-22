@@ -1,6 +1,8 @@
 """docprep.route: rule choice from localization alone, and the routed setting."""
 import random
 
+import numpy as np
+
 from docprep import route
 
 
@@ -41,3 +43,23 @@ def test_trusted_needs_a_found_card_and_routed_rows_pick_one_input_per_frame():
             for fr, (a, b) in (("F1", (0.5, 0.1)), ("F2", (0.2, 0.9))) for s, c in (("raw", a), ("card_prep", b))]
     out = route.routed_rows(rows, "e", {("d", "d/CA", "F1"): True, ("d", "d/CA", "F2"): False})
     assert [(r["frame"], r["cer"], r["setting"]) for r in out] == [("F1", 0.1, "e:routed"), ("F2", 0.2, "e:routed")]
+
+
+def _view(aspect, tilt_deg, turn_deg, focal, size=(1080, 1920)):
+    """Corners of a flat card of width `aspect`, height 1, seen by a pinhole camera."""
+    t, p = np.radians([tilt_deg, turn_deg])
+    rx = np.array([[1, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]])
+    ry = np.array([[np.cos(p), 0, np.sin(p)], [0, 1, 0], [-np.sin(p), 0, np.cos(p)]])
+    c = np.array([[-aspect / 2, -.5, 0], [aspect / 2, -.5, 0], [aspect / 2, .5, 0], [-aspect / 2, .5, 0]])
+    x = c @ (rx @ ry).T + [0.1, 0.2, 4.0]
+    return x[:, :2] / x[:, 2:] * focal * max(size) + np.array(size) / 2
+
+
+def test_view_error_accepts_steep_cards_and_rejects_wrong_shapes():
+    for tilt, turn in ((0, 0), (50, 0), (0, 55), (40, 35)):
+        for focal in (0.7, 1.0, 1.3):
+            assert route.view_error(_view(1.586, tilt, turn, focal), (1080, 1920), 1.586) < 0.02
+    flat = _view(1.586, 0, 0, 1.0)
+    cut = flat.copy()
+    cut[[1, 2], 0] -= 0.35 * (flat[1, 0] - flat[0, 0])            # a third of the card missed
+    assert route.view_error(cut, (1080, 1920), 1.586) > 0.3

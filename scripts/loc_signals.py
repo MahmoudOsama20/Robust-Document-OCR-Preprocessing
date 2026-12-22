@@ -14,6 +14,7 @@ Signals per located frame:
   agree          largest corner distance between the two candidates / card diagonal (None if one)
   area_frac      card area / photo area
   aspect_err     |log(quad aspect / template aspect)|
+  view_err       how far the corners are from any flat card seen in perspective (docs/PHASE_E.md)
   min_angle      smallest interior corner angle, degrees
   outside_frac   largest distance of a corner outside the photo / card diagonal (0 if all inside)
 
@@ -53,6 +54,7 @@ from docprep.geometry import (
 )
 from docprep.midv import MIDV500_DIR, MIDV2019_DIR, list_frames, load_template
 from docprep.paths import REPO_ROOT
+from docprep.route import view_error
 
 
 def corner_error(quad: np.ndarray, gt: np.ndarray) -> float:
@@ -77,6 +79,7 @@ def geometry_signals(quad: np.ndarray, shape: tuple[int, ...], tpl_aspect: float
     out = np.maximum(np.maximum(-q[:, 0], q[:, 0] - (w - 1)), np.maximum(-q[:, 1], q[:, 1] - (h - 1)))
     return {"area_frac": round(area / (w * h), 4),
             "aspect_err": round(abs(float(np.log(aspect / tpl_aspect))), 4),
+            "view_err": round(view_error(q, (w, h), tpl_aspect), 4),
             "min_angle": round(min(angles), 2),
             "outside_frac": round(max(0.0, float(out.max())) / max(diag, 1e-6), 4)}
 

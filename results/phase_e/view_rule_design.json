@@ -1,0 +1,633 @@
+{
+ "_note": "2026-12-22. DESCRIPTIVE: the test split and its MIDV-2019 photos were already seen when this rule was designed. Counts are [mislocated caught, mislocated, well-located doubted, well-located].",
+ "frozen_rule": "doubt the card if view_err > 0.0556",
+ "first_threshold_rule_2": 0.02495,
+ "seen_with_first_threshold": {
+  "dev": {
+   "old": {
+    "mislocated_caught": [
+     32,
+     36
+    ],
+    "well_located_doubted": [
+     3,
+     306
+    ]
+   },
+   "new": {
+    "mislocated_caught": [
+     34,
+     36
+    ],
+    "well_located_doubted": [
+     9,
+     306
+    ]
+   }
+  },
+  "test": {
+   "old": {
+    "mislocated_caught": [
+     32,
+     45
+    ],
+    "well_located_doubted": [
+     4,
+     368
+    ]
+   },
+   "new": {
+    "mislocated_caught": [
+     40,
+     45
+    ],
+    "well_located_doubted": [
+     10,
+     368
+    ]
+   }
+  },
+  "midv2019:distorted": {
+   "old": {
+    "mislocated_caught": [
+     8,
+     8
+    ],
+    "well_located_doubted": [
+     40,
+     74
+    ]
+   },
+   "new": {
+    "mislocated_caught": [
+     8,
+     8
+    ],
+    "well_located_doubted": [
+     23,
+     74
+    ]
+   }
+  },
+  "midv2019:low_light": {
+   "old": {
+    "mislocated_caught": [
+     2,
+     3
+    ],
+    "well_located_doubted": [
+     0,
+     80
+    ]
+   },
+   "new": {
+    "mislocated_caught": [
+     3,
+     3
+    ],
+    "well_located_doubted": [
+     6,
+     80
+    ]
+   }
+  }
+ },
+ "seen_with_frozen_threshold": {
+  "dev:None": [
+   33,
+   36,
+   4,
+   306
+  ],
+  "test:None": [
+   38,
+   45,
+   2,
+   368
+  ],
+  "midv2019:distorted": [
+   7,
+   8,
+   1,
+   74
+  ],
+  "midv2019:low_light": [
+   3,
+   3,
+   1,
+   80
+  ]
+ },
+ "reading": {
+  "dev/qwen25vl3b": {
+   "cer": {
+    "card_prep": 0.1469,
+    "new": 0.1299,
+    "old": 0.131,
+    "raw": 0.153
+   },
+   "effects": {
+    "qwen25vl3b:new - qwen25vl3b:raw": [
+     -0.0231,
+     [
+      -0.0355,
+      -0.0116
+     ],
+     "helps"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:old": [
+     -0.0011,
+     [
+      -0.0029,
+      -0.0
+     ],
+     "not distinguishable from zero"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:card_prep": [
+     -0.017,
+     [
+      -0.0255,
+      -0.0087
+     ],
+     "helps"
+    ]
+   }
+  },
+  "dev/doctr_parseq": {
+   "cer": {
+    "card_prep": 0.2098,
+    "new": 0.1939,
+    "old": 0.1958,
+    "raw": 0.1807
+   },
+   "effects": {
+    "doctr_parseq:new - doctr_parseq:raw": [
+     0.0132,
+     [
+      0.0054,
+      0.0213
+     ],
+     "hurts"
+    ],
+    "doctr_parseq:new - doctr_parseq:old": [
+     -0.0019,
+     [
+      -0.0051,
+      0.0003
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_parseq:new - doctr_parseq:card_prep": [
+     -0.0159,
+     [
+      -0.0254,
+      -0.0074
+     ],
+     "helps"
+    ]
+   }
+  },
+  "dev/doctr_crnn": {
+   "cer": {
+    "card_prep": 0.2175,
+    "new": 0.202,
+    "old": 0.204,
+    "raw": 0.1859
+   },
+   "effects": {
+    "doctr_crnn:new - doctr_crnn:raw": [
+     0.016,
+     [
+      0.0079,
+      0.024
+     ],
+     "hurts"
+    ],
+    "doctr_crnn:new - doctr_crnn:old": [
+     -0.002,
+     [
+      -0.0061,
+      0.0008
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_crnn:new - doctr_crnn:card_prep": [
+     -0.0155,
+     [
+      -0.0242,
+      -0.0076
+     ],
+     "helps"
+    ]
+   }
+  },
+  "dev/easyocr": {
+   "cer": {
+    "card_prep": 0.3652,
+    "new": 0.3537,
+    "old": 0.3551,
+    "raw": 0.3516
+   },
+   "effects": {
+    "easyocr:new - easyocr:raw": [
+     0.0021,
+     [
+      -0.0067,
+      0.0104
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:new - easyocr:old": [
+     -0.0014,
+     [
+      -0.0038,
+      0.0003
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:new - easyocr:card_prep": [
+     -0.0114,
+     [
+      -0.0179,
+      -0.0058
+     ],
+     "helps"
+    ]
+   }
+  },
+  "dev/tesseract": {
+   "cer": {
+    "card_prep": 0.3386,
+    "new": 0.3462,
+    "old": 0.3454,
+    "raw": 0.6814
+   },
+   "effects": {
+    "tesseract:new - tesseract:raw": [
+     -0.3352,
+     [
+      -0.371,
+      -0.298
+     ],
+     "helps"
+    ],
+    "tesseract:new - tesseract:old": [
+     0.0008,
+     [
+      -0.0034,
+      0.0053
+     ],
+     "not distinguishable from zero"
+    ],
+    "tesseract:new - tesseract:card_prep": [
+     0.0076,
+     [
+      0.0016,
+      0.0147
+     ],
+     "hurts"
+    ]
+   }
+  },
+  "test/qwen25vl3b": {
+   "cer": {
+    "card_prep": 0.1076,
+    "new": 0.0947,
+    "old": 0.0966,
+    "raw": 0.1178
+   },
+   "effects": {
+    "qwen25vl3b:new - qwen25vl3b:raw": [
+     -0.0231,
+     [
+      -0.0429,
+      -0.0078
+     ],
+     "helps"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:old": [
+     -0.0019,
+     [
+      -0.0056,
+      0.0011
+     ],
+     "not distinguishable from zero"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:card_prep": [
+     -0.0129,
+     [
+      -0.0242,
+      -0.0043
+     ],
+     "helps"
+    ]
+   }
+  },
+  "test/doctr_parseq": {
+   "cer": {
+    "card_prep": 0.1784,
+    "new": 0.1565,
+    "old": 0.1582,
+    "raw": 0.1389
+   },
+   "effects": {
+    "doctr_parseq:new - doctr_parseq:raw": [
+     0.0176,
+     [
+      0.0096,
+      0.0257
+     ],
+     "hurts"
+    ],
+    "doctr_parseq:new - doctr_parseq:old": [
+     -0.0017,
+     [
+      -0.0049,
+      0.0004
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_parseq:new - doctr_parseq:card_prep": [
+     -0.0219,
+     [
+      -0.039,
+      -0.0083
+     ],
+     "helps"
+    ]
+   }
+  },
+  "test/doctr_crnn": {
+   "cer": {
+    "card_prep": 0.1845,
+    "new": 0.1617,
+    "old": 0.1634,
+    "raw": 0.143
+   },
+   "effects": {
+    "doctr_crnn:new - doctr_crnn:raw": [
+     0.0187,
+     [
+      0.0107,
+      0.0265
+     ],
+     "hurts"
+    ],
+    "doctr_crnn:new - doctr_crnn:old": [
+     -0.0017,
+     [
+      -0.0048,
+      0.0003
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_crnn:new - doctr_crnn:card_prep": [
+     -0.0228,
+     [
+      -0.0401,
+      -0.0087
+     ],
+     "helps"
+    ]
+   }
+  },
+  "test/easyocr": {
+   "cer": {
+    "card_prep": 0.311,
+    "new": 0.2929,
+    "old": 0.2948,
+    "raw": 0.2948
+   },
+   "effects": {
+    "easyocr:new - easyocr:raw": [
+     -0.0019,
+     [
+      -0.0109,
+      0.0071
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:new - easyocr:old": [
+     -0.0019,
+     [
+      -0.0049,
+      0.0001
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:new - easyocr:card_prep": [
+     -0.0181,
+     [
+      -0.0314,
+      -0.0074
+     ],
+     "helps"
+    ]
+   }
+  },
+  "test/tesseract": {
+   "cer": {
+    "card_prep": 0.3016,
+    "new": 0.3029,
+    "old": 0.305,
+    "raw": 0.6428
+   },
+   "effects": {
+    "tesseract:new - tesseract:raw": [
+     -0.3399,
+     [
+      -0.3869,
+      -0.2909
+     ],
+     "helps"
+    ],
+    "tesseract:new - tesseract:old": [
+     -0.0021,
+     [
+      -0.0069,
+      0.0013
+     ],
+     "not distinguishable from zero"
+    ],
+    "tesseract:new - tesseract:card_prep": [
+     0.0013,
+     [
+      -0.0088,
+      0.0129
+     ],
+     "not distinguishable from zero"
+    ]
+   }
+  },
+  "midv2019/qwen25vl3b": {
+   "cer": {
+    "card_prep": 0.1323,
+    "new": 0.1143,
+    "old": 0.1295,
+    "raw": 0.1338
+   },
+   "effects": {
+    "qwen25vl3b:new - qwen25vl3b:raw": [
+     -0.0194,
+     [
+      -0.0406,
+      0.0032
+     ],
+     "not distinguishable from zero"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:old": [
+     -0.0151,
+     [
+      -0.0252,
+      -0.0066
+     ],
+     "helps"
+    ],
+    "qwen25vl3b:new - qwen25vl3b:card_prep": [
+     -0.018,
+     [
+      -0.0381,
+      -0.0028
+     ],
+     "helps"
+    ]
+   }
+  },
+  "midv2019/doctr_parseq": {
+   "cer": {
+    "card_prep": 0.2331,
+    "new": 0.2038,
+    "old": 0.2058,
+    "raw": 0.1828
+   },
+   "effects": {
+    "doctr_parseq:new - doctr_parseq:raw": [
+     0.021,
+     [
+      -0.0058,
+      0.0488
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_parseq:new - doctr_parseq:old": [
+     -0.002,
+     [
+      -0.0134,
+      0.0108
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_parseq:new - doctr_parseq:card_prep": [
+     -0.0293,
+     [
+      -0.0571,
+      -0.0093
+     ],
+     "helps"
+    ]
+   }
+  },
+  "midv2019/doctr_crnn": {
+   "cer": {
+    "card_prep": 0.2447,
+    "new": 0.2151,
+    "old": 0.2169,
+    "raw": 0.1881
+   },
+   "effects": {
+    "doctr_crnn:new - doctr_crnn:raw": [
+     0.027,
+     [
+      0.0022,
+      0.054
+     ],
+     "hurts"
+    ],
+    "doctr_crnn:new - doctr_crnn:old": [
+     -0.0017,
+     [
+      -0.0132,
+      0.0113
+     ],
+     "not distinguishable from zero"
+    ],
+    "doctr_crnn:new - doctr_crnn:card_prep": [
+     -0.0295,
+     [
+      -0.0573,
+      -0.0096
+     ],
+     "helps"
+    ]
+   }
+  },
+  "midv2019/easyocr": {
+   "cer": {
+    "card_prep": 0.3554,
+    "new": 0.3281,
+    "old": 0.3381,
+    "raw": 0.35
+   },
+   "effects": {
+    "easyocr:new - easyocr:raw": [
+     -0.0219,
+     [
+      -0.0375,
+      -0.0056
+     ],
+     "helps"
+    ],
+    "easyocr:new - easyocr:old": [
+     -0.01,
+     [
+      -0.0194,
+      0.0
+     ],
+     "not distinguishable from zero"
+    ],
+    "easyocr:new - easyocr:card_prep": [
+     -0.0274,
+     [
+      -0.0511,
+      -0.0075
+     ],
+     "helps"
+    ]
+   }
+  },
+  "midv2019/tesseract": {
+   "cer": {
+    "card_prep": 0.3827,
+    "new": 0.3901,
+    "old": 0.4816,
+    "raw": 0.7166
+   },
+   "effects": {
+    "tesseract:new - tesseract:raw": [
+     -0.3265,
+     [
+      -0.3974,
+      -0.2487
+     ],
+     "helps"
+    ],
+    "tesseract:new - tesseract:old": [
+     -0.0915,
+     [
+      -0.1448,
+      -0.0439
+     ],
+     "helps"
+    ],
+    "tesseract:new - tesseract:card_prep": [
+     0.0074,
+     [
+      -0.0079,
+      0.0271
+     ],
+     "not distinguishable from zero"
+    ]
+   }
+  }
+ }
+}
