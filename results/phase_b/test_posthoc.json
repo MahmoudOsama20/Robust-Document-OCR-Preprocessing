@@ -13,7 +13,28 @@
    "well_located_routed": 0,
    "mean_pack_aspect_err": 0.02
   },
-  "test_well_located_mean_pack_aspect_err": 0.021
+  "test_well_located_mean_pack_aspect_err": 0.021,
+  "reading": "flat cards under strong perspective, not bent cards: the aspect signal uses side lengths measured in the photo and ignores perspective (corrected 2026-12-22)",
+  "well_located_only": {
+   "distorted": {
+    "n": 74,
+    "routed": 40,
+    "median_aspect_err": 0.127,
+    "median_opposite_side_ratio_annotated": 1.228
+   },
+   "low_light": {
+    "n": 80,
+    "routed": 0,
+    "median_aspect_err": 0.012,
+    "median_opposite_side_ratio_annotated": 1.044
+   },
+   "test": {
+    "n": 368,
+    "routed": 4,
+    "median_aspect_err": 0.014,
+    "median_opposite_side_ratio_annotated": 1.063
+   }
+  }
  },
  "qwen_vs_doctr_parseq_paired": {
   "test": {

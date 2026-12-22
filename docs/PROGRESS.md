@@ -1017,7 +1017,13 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   localization-confidence rule the pipeline gives Qwen a measurable gain (routed 0.097 vs raw 0.118,
   -0.021 [-0.041, -0.006]), the lowest error of all. Of the dev verdicts, two did not repeat
   (docTR parseq crop "helps" -> no difference; Tesseract routed vs card "hurts" -> no difference).
-  The rule does not transfer to bent cards (MIDV-2019 `distorted`), found post-hoc.
+  The rule does not transfer to steep camera angles (MIDV-2019 `distorted`), found post-hoc.
   `19_esp_drvlic` diagnosed post-hoc: Tesseract page segmentation on that layout, not localization.
-  - Next: Phase E (trust layer: MRZ check digits, validators, and a curvature-aware localization
+  - Next: Phase E (trust layer: MRZ check digits, validators, and a perspective-aware localization
     confidence, to be checked on fresh data, not this test set), then C, D, F, G.
+- **Check after the test pass (2026-12-22).** GitHub `774f447` matches the workspace; 88 passed,
+  1 skipped on a fresh clone. **Correction:** the write-up blamed the confidence rule's MIDV-2019
+  failure on bent cards. That was an unchecked guess and is wrong: the `distorted` clips are flat
+  cards under strong perspective, and the annotated corners show it (opposite-side length ratio
+  median 1.23 against 1.06 on test). No number or verdict changes, only the explanation.
+  The README does not mention Phase B yet.

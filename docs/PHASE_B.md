@@ -233,9 +233,13 @@ Verdicts (rule 1) and whether they repeat the dev verdict:
 - **MIDV-2019:** Tesseract still gains a lot from the pipeline (-0.334); docTR is still hurt; Qwen
   and EasyOCR show no difference. **The confidence rule does not transfer:** it routes 40 of 154
   well-located frames, all of them `distorted`, and costs Tesseract +0.099 [0.050, 0.157] against
-  the card. Post-hoc (`test_posthoc.json`): bent cards are not quadrilaterals, so a correctly found
-  bent card has a large aspect error (mean 0.194 against 0.02 for flat ones); `low_light` frames are
-  never wrongly routed.
+  the card. Post-hoc (`test_posthoc.json`): these are flat cards shot at a steep
+  angle (strong projective distortion, arXiv 1910.04009), not bent ones. `pack_aspect_err` compares
+  side lengths measured in the photo, and perspective shortens the far sides, so a correctly found
+  card looks wrongly shaped: median aspect error 0.127 on the 74 well-located `distorted` frames
+  against 0.014 on the test split and 0.012 on `low_light`, where none is wrongly routed. The signal
+  ignores perspective; correcting that is a Phase E item. (Corrected 2026-12-22: this paragraph
+  first blamed bent cards, without checking.)
 - Chance floors on found frames stay 0.54-0.60 for every engine and input except Tesseract on the
   raw photo (0.84 / 0.67); no comparison above is driven by matching luck.
 
