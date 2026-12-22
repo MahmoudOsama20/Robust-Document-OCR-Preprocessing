@@ -1026,4 +1026,6 @@ what each costs. Rules are in `docs/PHASE_B.md`, written before any engine was r
   failure on bent cards. That was an unchecked guess and is wrong: the `distorted` clips are flat
   cards under strong perspective, and the annotated corners show it (opposite-side length ratio
   median 1.23 against 1.06 on test). No number or verdict changes, only the explanation.
-  The README does not mention Phase B yet.
+- **README covers Phase B (2026-12-22).** New section "Does it help modern OCR too?" with the
+  test table, the fallback and where it fails; the reuse of the 14 test types is stated there and in
+  `docs/PHASE_B.md`, which no longer calls them "unseen".

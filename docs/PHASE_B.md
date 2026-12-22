@@ -204,9 +204,11 @@ on the sample pack its summary is identical to the old dev-then-test flow (all t
 
 ## Test results: the single pass (2026-12-21)
 Run once with everything above frozen (Kaggle, repo commit `03935147`, `TEST_ONLY` sessions);
-every summary recomputed from its fields CSV with 0 mismatches. Test = 14 unseen MIDV-500 document
-types, 420 frames, 3858 fields; MIDV-2019 = the same types under distortion and low light, 168
+every summary recomputed from its fields CSV with 0 mismatches. Test = the 14 MIDV-500 document
+types never used for tuning, 420 frames, 3858 fields; MIDV-2019 = the same types under distortion and low light, 168
 frames, 1644 fields. Page CER (whole image, best-matching substring) unless marked crop.
+The types are not completely fresh: Tesseract and the pipeline were already run on them once in
+Stage 8, and localization needs each type's template image. Nothing was tuned on them.
 Files: `results/phase_b/test_{crop,page,vlm}_summary.json`, `route_{test,midv2019}.json`.
 
 | Whole image, test | raw photo | pipeline card | card with confidence rule |
@@ -225,7 +227,7 @@ Verdicts (rule 1) and whether they repeat the dev verdict:
   -0.0023 [-0.0047, 0.0001] is not distinguishable from zero (dev said "helps": **not repeated**).
 - **Qwen2.5-VL-3B:** pipeline alone not distinguishable from zero (-0.010 [-0.032, 0.009]), as on dev.
   **With the confidence rule it helps:** routed vs raw -0.021 [-0.041, -0.006], routed vs card
-  -0.011 [-0.022, -0.003]. Same verdicts as dev; the rule's main claim holds on unseen documents.
+  -0.011 [-0.022, -0.003]. Same verdicts as dev; the rule's main claim holds on types never used for tuning.
 - **Confidence rule, other engines:** it recovers most of the card penalty (routed vs card helps for
   docTR -0.021 / -0.020 and EasyOCR -0.016) but docTR is still better on the raw photo; for Tesseract
   routed vs card is not distinguishable from zero (+0.004; dev said "hurts"). Localization: 32 of 45

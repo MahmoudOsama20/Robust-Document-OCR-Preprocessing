@@ -8,7 +8,12 @@
 **Halves Tesseract's field error on phone photos of ID cards, on document types the pipeline was
 never tuned on: CER 0.636 → 0.329 on the held-out MIDV-500 split.**
 [Try the live demo](https://docprep-demo-production.up.railway.app) (free instance: may take a few seconds to wake) · [why no external thresholding](docs/threshold_decision.md) ·
-[lab notebook](docs/PROGRESS.md)
+[does it help modern OCR?](#does-it-help-modern-ocr-too) · [lab notebook](docs/PROGRESS.md)
+
+**Then tested on five modern readers, where the pipeline alone does not help.** docTR and
+EasyOCR read the untouched photo better. Qwen2.5-VL gains only when the pipeline also checks
+whether it found the card correctly and falls back to the original photo when in doubt:
+error 0.118 → 0.097.
 
 ![A held-out photo: card found, straightened, lighting evened out, fields read](docs/demo.png)
 
@@ -105,6 +110,42 @@ processing. The bottom row is a real low-light MIDV-2019 photo: the card is reco
 geometrically, but the text stays grainy and many fields are still misread. That is the
 main open problem (see Limitations).
 
+## Does it help modern OCR too?
+
+The same frozen pipeline was tested with stronger readers: two docTR models, EasyOCR and the
+vision-language model Qwen2.5-VL-3B. Each reads a whole image, with no field boxes. Mean field
+error on the 14 test types (420 photos, 3,858 fields; lower is better):
+
+| Reader | Raw photo | Pipeline card | Card, or raw photo when in doubt | Pipeline card vs raw photo [95% CI] |
+| :-- | :-- | :-- | :-- | :-- |
+| Qwen2.5-VL-3B | 0.118 | 0.108 | **0.097** | -0.010 [-0.032, +0.009], no clear effect |
+| docTR (PARSeq) | **0.139** | 0.178 | 0.158 | +0.040 [+0.023, +0.057], hurts |
+| docTR (CRNN) | **0.143** | 0.185 | 0.163 | +0.042 [+0.025, +0.060], hurts |
+| EasyOCR | **0.295** | 0.311 | **0.295** | +0.016 [+0.002, +0.033], hurts |
+| Tesseract | 0.643 | **0.302** | 0.305 | -0.341 [-0.390, -0.292], helps |
+
+A field counts by its best-matching piece of the page text, so these numbers are not comparable
+with the field-crop numbers above. PaddleOCR was tested on field crops only, where cleaning
+hurt it slightly (+0.008 [+0.005, +0.011]).
+
+**Knowing when the card was found wrongly.** On dev, about half of docTR's loss came from the
+one card in ten that was located in the wrong place. The fallback compares the found card's
+shape with its template and reads the raw photo when they disagree or no card was found. It was
+chosen on dev from card positions alone, without looking at any OCR result, then frozen. On test:
+- It caught 32 of 45 wrongly located cards and doubted 4 of 368 good ones.
+- Qwen improved by 0.021 over the raw photo [0.006, 0.041], to the lowest error of all readers.
+- docTR recovered about half its loss, but is still better off with the raw photo.
+
+**Where the fallback fails.** On MIDV-2019 photos taken at a steep angle it doubted 40 of 74
+correctly located cards, because it ignores perspective. For Tesseract on MIDV-2019 that cost
++0.099 [+0.050, +0.157] against always using the card. Qwen gained nothing there.
+
+**Cost.** Qwen is the most accurate and by far the slowest: about 9 s per photo on a T4 GPU,
+against about 0.4 s for docTR (medians, one image at a time, on dev).
+
+Rules, dev results and every verdict: [`docs/PHASE_B.md`](docs/PHASE_B.md). Numbers:
+[`results/phase_b/`](results/phase_b/).
+
 ## How it was evaluated
 
 - **Data.** 50 MIDV-500 document types; 3 frames per video clip (frames 05, 15, 25),
@@ -112,7 +153,9 @@ main open problem (see Limitations).
   Downloaded without the full ~45 GB of zips, by reading only the needed files from each
   remote zip (`scripts/stage2_download.py`).
 - **Split by document type** (`configs/splits.json`): 35 dev types for every decision and
-  14 test types run once at the end (Stage 8). `09_chn_id` is excluded (no Latin-script
+  14 test types run once at the end of the Tesseract study (Stage 8). The modern readers and
+  the fallback were later run once on the same 14 types, so that second test is not on
+  completely fresh data. `09_chn_id` is excluded (no Latin-script
   fields).
 - **Metric.** Field CER on Latin-script fields fully inside the photo, upper-cased with
   diacritics removed. This is goal-directed evaluation (Trier & Jain, 1995): a preprocessing
@@ -175,6 +218,8 @@ offers no `auto` document type.
 | 6 Denoising | `scripts/stage6_denoise.py --phase all`, `scripts/stage6b_gated_denoise.py` | `results/stage6*` |
 | 7 Reading | `scripts/stage7_fieldocr.py --phase all` | `results/stage7_*` |
 | 8 Test (once) | `scripts/stage2_download.py --dataset midv2019 --types <test types>`, `scripts/stage8_final_test.py --final-test-run`, `scripts/stage8_rescore.py` | `results/stage8_*` |
+| Phase B, modern readers | `scripts/pack_for_kaggle.py`, then `notebooks/phase_b_*.ipynb` on Kaggle (GPU T4 x2) | `results/phase_b/` |
+| Phase B, fallback | `scripts/loc_signals.py`, `scripts/route_report.py` | `results/phase_b/loc_signals_*`, `route_*` |
 | Figures | `scripts/make_stage5_figures.py`, `scripts/make_stage9_figures.py`, `scripts/make_demo_figure.py` | `results/figures/`, `docs/demo.png` |
 
 Run each with `uv run python ...`. Every script prints its own runtime, and each stage's
@@ -185,13 +230,14 @@ entry in `docs/PROGRESS.md` records the machine and Tesseract version.
 ```
 src/docprep/     pipeline code: midv (data), localize + geometry + rectify (Stage 1/3),
                  photometric (4), binarize (5), denoise (6), fieldocr (7), pipeline (frozen),
-                 evaluation + stats (CIs), stress, cli
+                 evaluation + stats (CIs), stress, cli; bench, vlm, route (Phase B)
 scripts/         one script per stage, plus figure scripts
+notebooks/       Kaggle GPU notebooks for the modern readers (Phase B)
 tests/           unit tests (uv run pytest -q), run by GitHub Actions on every push
 space/           Gradio demo (app.py) with its Dockerfile
 configs/         splits.json (frozen dev/test split)
 results/         every number and figure quoted in the docs
-docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md
+docs/            PLAN.md, PROGRESS.md (full lab notebook), threshold_decision.md, PHASE_B.md
 data/raw/        downloaded data (not in git, except one MIT-licensed sample frame)
 ```
 
@@ -206,6 +252,8 @@ data/raw/        downloaded data (not in git, except one MIT-licensed sample fra
 - **Known document type.** Localization needs the document type and a template image.
   `--doctype auto` tries every template. In MIDV-500 the template is the printed specimen
   itself; personal regions are masked so only the static design is used.
+- **The wrong-card check ignores perspective**, so it doubts good cards shot at a steep angle
+  (see above). It is a research result: `docprep read` and the demo do not use it yet.
 - **Latin script and `eng` only.** The 43 non-Latin template fields and placeholder fields (`*`, `-`)
   are not scored.
 - **Six of seven classical thresholding methods ended tuning on a grid edge**, so they may
